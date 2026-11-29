@@ -1,0 +1,86 @@
+下载管理	Download manager
+安装	Install
+全部	All
+任务中	Tasks
+图形	Graphics
+字体	Fonts
+音频	Audio
+工具	Tools
+没有符合筛选条件的组件	No components match these filters
+ · 可选	 · Optional
+ · 必需	 · Required
+%d 已就绪 · %d 未安装 · %d 个任务	%d ready · %d missing · %d tasks
+%d 个任务等待网络恢复 · 部分数据已保留，可继续下载	%d tasks waiting for network · Progress saved; downloads can resume
+组件状态每秒更新 · 下载完成后会校验并原子安装	Status updates every second · Downloads are verified before installation
+最近网络异常：	Latest network error: 
+已安装 · 完整性由组件校验策略确认	Installed · Verified by the component's integrity policy
+正在下载	Downloading
+等待网络恢复 · 进度已保留	Waiting for network · Progress saved
+校验 / 安装中	Verifying / installing
+已安装 · 重启后生效	Installed · Restart required
+需要处理	Needs attention
+平台不支持	Unsupported platform
+汽水签名后端	Qishui signing backend
+Windows x64 专用	Windows x64 only
+完整取流需要 · 41.7 MB	Required for full playback · 41.7 MB
+网易云打卡压缩组件	NetEase check-in compression
+zstd-jni slim · 登录网易云后按需下载	zstd-jni slim · Downloaded as needed after NetEase sign-in
+LX 脚本转译器	LX script transpiler
+Closure Compiler · 自定义源可选	Closure Compiler · Optional for custom sources
+动态封面解码器 · 可选	Animated artwork decoder · Optional
+智能混音 · 可选模型/运行组件	Smart mixing · Optional models / runtime
+系统字体	System fonts
+我的文件	My files
+内置	Built-in
+个性化 / TYPOGRAPHY	PERSONALIZE / TYPOGRAPHY
+让文字，也合你心意	Make the type your own
+关闭字体选择（Esc）	Close font picker (Esc)
+搜索字体名称或英文族名	Search font name or family
+清空搜索	Clear search
+重新扫描系统字体与字体目录	Rescan system fonts and font folder
+当前字体 · 实时预览	Current font · Live preview
+好音乐，	Great music,
+也要好字形。	great type.
+中文与拉丁字形，随你选择。	Choose CJK and Latin letterforms.
+这款字体缺少中文，已用内置补齐。	Built-in fallback provides missing CJK glyphs.
+点选即应用 · 无需重启	Select to apply · No restart
+好音乐，也要好字形。  Aa 0123	Great music, great type.  Aa 0123
+正在扫描字体目录…  现有字体仍可选用	Scanning fonts… Existing fonts remain available
+可选字体 %d 款 · 点选即应用	%d fonts available · Select to apply
+找到 %d 款字体 · 中文名与英文族名均可搜索	%d fonts found · Search by name or family
+没有找到这款字体	No matching fonts
+字体正在路上	Fonts are on their way
+带上你喜欢的字体	Bring your favorite fonts
+暂时没有可选字体	No fonts available yet
+试试更短的名称，或切换到「全部」。	Try a shorter name or switch to All.
+选择字体文件导入，或打开字体目录。	Import a font file or open the font folder.
+扫描完成后自动更新，也可导入字体文件。	Updates after scanning. You can also import font files.
+选择字体文件	Choose font file
+字体目录	Font folder
+恢复内置	Restore built-in
+当前使用：	Current font: 
+内置字体	Built-in font
+Noto Sans + Noto Sans CJK · 随 mod 打包	Noto Sans + Noto Sans CJK · Bundled
+字体文件	Font file
+含中文	Includes CJK
+中文由内置补齐	Built-in CJK fallback
+ · 有粗体	 · Bold available
+ · 模拟粗体	 · Simulated bold
+无中文（中文走内置字体）	No CJK (uses built-in fallback)
+ · 粗体由描边模拟	 · Bold simulated with outlines
+上次选的字体已经找不到了，先用内置字体	Saved font not found; using the built-in font
+上次选的字体读不出来，先用内置字体	Saved font could not be read; using the built-in font
+已回到内置字体	Built-in font restored
+已打开系统文件选择框，请在窗口里挑一个字体文件	Choose a font file in the system file picker
+没有选择字体文件	No font file selected
+正在加载 %s…	Loading %s…
+已换成 %s	Switched to %s
+已换成 %s（这款字体没有汉字，中文仍由内置字体绘制）	Switched to %s (CJK uses the built-in font)
+无法读取字体 %s	Cannot read font %s
+%s 不是能用的字体文件	%s is not a supported font file
+无法打开文件选择框；请把字体文件放进 %s 再刷新	File picker unavailable; put font files in %s and rescan
+枚举系统字体失败：	Cannot list system fonts: 
+导入失败：	Import failed: 
+建不了目录 	Cannot create folder: 
+字体目录：	Font folder: 
+打不开目录，路径是 	Cannot open folder: 

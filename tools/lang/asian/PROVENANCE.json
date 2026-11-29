@@ -1,0 +1,28 @@
+{
+  "model": "JustFrederik/nllb-200-distilled-600M-ct2-int8",
+  "revision": "302d78f00e6fdb50a1064059df7c392b735e9d05",
+  "modelSha256": "ed1beaf75134de7505315a5223162f56acff397eff6b50638a500d3936fe707b",
+  "toolVersions": {
+    "ctranslate2": "4.6.2",
+    "sentencepiece": "0.2.1"
+  },
+  "inputSha256": "0ce32876a9fb1149d3d6c48039b1c503c5fe9e45bdcbdb7d8bc668692a4e3e53",
+  "offlineInference": true,
+  "uiTextUploaded": false,
+  "nativeSpeakerReviewed": false,
+  "seedEntriesPerLocale": 1406,
+  "reviewedTerminologyRows": 664,
+  "reviewedTerminologySha256": "598ba5e19521e7e222e80956a39081b8f55d2cc0d492f2cfce8782dd01f11293",
+  "existingReviewedNavigationRetained": true,
+  "formatArgumentsReviewed": true,
+  "modelLicense": "CC-BY-NC-4.0 (model weights are not distributed)",
+  "modelSource": "https://huggingface.co/JustFrederik/nllb-200-distilled-600M-ct2-int8/tree/302d78f00e6fdb50a1064059df7c392b735e9d05",
+  "sourceModel": "https://huggingface.co/facebook/nllb-200-distilled-600M",
+  "releaseBoundary": "Initial translations of registered UI strings; no native-speaker approval",
+  "seedSha256": {
+    "ja-JP": "86e5f1c504be123dc615f8ea4508cfde7b0fe090e84916d64793a1047fc5e8b1",
+    "ko-KR": "725e3a80240222b24de2dd5e772fedb74ad5a14941f5b03cc1aaef2a39f908aa",
+    "id-ID": "3f6c4095c390752a9597983d88ffe00aa5a1ac121aabecbd1e5b3a13a1dc2bf0",
+    "vi-VN": "f8e148e13e477d56da40c6b6e7c04a3789fba58e077e1aa8f1102853c24b69d3"
+  }
+}

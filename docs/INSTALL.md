@@ -2,7 +2,7 @@
 
 公開發布 **0.20.2**（同步上游 2.6.1），提供完整包及更新包，不包含 ModMenuBE。
 
-2026-11-28：LeviLamina 包已整合載入誤拒熱修復，維護者回報可用。原版包保持原檔案。
+2026-11-28：LeviLamina 包已整合載入誤拒熱修復，維護者回報可用。原版四版本與 LeviLamina 包均已整合語言更新。
 詳見 [熱修復說明](HOTFIX-0.20.2-20261128.md)。
 
 1. 完全退出 Minecraft。原版四版本使用同一個 vanilla 更新包；LeviLamina
@@ -45,3 +45,9 @@ Install the loader separately. Workspace requires a separately installed ModMenu
 The historical local3 Configure fallback remains. Both ZIP
 types preserve settings, accounts and playlists. No game is bundled or installed.
 Ordinary/distance voice were user-confirmed. Extra physical microphone testing for the new gain control was explicitly skipped; offline checks do not cover all devices or networks.
+
+## 介面語言 / UI language
+
+HUD 編輯 → 介面與主題 → 設定介面 → 介面語言。切換後重開頁面即可；不需刪除字型快取，不停止音樂。
+
+HUD editor → Interface and themes → Settings interface → UI language. Reopen existing pages to apply. Music continues; font caches can be kept. See [language packs](LANGUAGE-PACKS.md).

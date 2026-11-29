@@ -48,12 +48,15 @@ tasks.withType(Test).configureEach {
     if (project.hasProperty('bundledRuntime')) executable = file('../build/bundled-runtime-21/bin/java.exe').absolutePath
     // Optional isolated fixture runtime; never copied into a release.
     if (project.hasProperty('fixtureJava')) executable = file(project.property('fixtureJava')).absolutePath
+    if (project.hasProperty('voiceCodec')) systemProperty 'muonium.voice.codecPath', file(project.property('voiceCodec')).absolutePath
     systemProperty 'muonium.lx.transpilerDownload', 'false'
     systemProperty 'muonium.bschat.fixture', file('../build/windows/x64/release/mailbox-tests.exe').absolutePath
 }
 def reusedSources = files(
             fileTree(commonRoot) {
                 exclude overlays
+                exclude 'com/muoniumplayer/core/screens/**'
+                exclude 'com/muoniumplayer/core/ncm/music/MusicPlatform.java'
                 exclude 'com/muoniumplayer/core/update/AnnouncementChecker.java'
                 exclude 'com/muoniumplayer/core/ncm/music/MuoniumVoicechatPlugin.java'
                 exclude 'com/muoniumplayer/core/ncm/music/VoicechatBroadcast.java'
@@ -95,6 +98,10 @@ tasks.register('preparePlatform', Exec) {
     inputs.file '../tools/cine_schedule_overlay.py'
     inputs.file '../tools/cine_motion_overlay.py'
     inputs.file '../tools/ui_presentation_overlay.py'
+    inputs.file '../tools/language_overlay.py'
+    inputs.dir 'src/main/resources/muonium/lang'
+    inputs.files 'src/main/java/com/muoniumplayer/bedrock/CacheManagerScreen.java', 'src/main/java/com/muoniumplayer/bedrock/HostToolsScreen.java', 'src/main/java/com/muoniumplayer/bedrock/RoomProxyScreen.java'
+    inputs.file 'src/main/java/com/muoniumplayer/bedrock/RoomVoice.java'
     inputs.file '../tools/settings_appearance_overlay.py'
     inputs.file '../tools/voice_broadcast_overlay.py'
     inputs.file '../tools/room_latency_overlay.py'
@@ -112,6 +119,9 @@ tasks.register('preparePlatform', Exec) {
 sourceSets {
     main {
         java.srcDirs = ['src/main/java', 'build/generated/platform']
+        java.exclude { entry -> entry.file.parentFile.name == 'bedrock' &&
+                entry.file.toPath().startsWith(file('src/main/java').toPath()) &&
+                entry.file.name in ['CacheManagerScreen.java', 'HostToolsScreen.java', 'RoomProxyScreen.java', 'RoomVoice.java'] }
         resources.srcDirs = []
         resources.srcDir 'src/main/resources'
         resources.srcDir(new File(reference, 'muonium-common/src/main/resources'))
@@ -168,6 +178,66 @@ sourceSets {
 tasks.named('compileJava', JavaCompile) {
     dependsOn 'preparePlatform'
     setSource(files(sourceSets.main.java, reusedSources))
+}
+
+tasks.register('languageTest', Test) {
+    useJUnitPlatform()
+    testClassesDirs = sourceSets.test.output.classesDirs
+    classpath = sourceSets.test.runtimeClasspath
+    include '**/UiLanguageTest.class', '**/UiLanguageIntegrationTest.class'
+    def fixtureRoot = layout.buildDirectory.dir('language-runtime').get().asFile
+    doFirst { fixtureRoot.mkdirs() }
+    workingDir fixtureRoot
+    systemProperty 'muonium.language.fixture', 'true'
+    systemProperty 'muonium.language.classpath', sourceSets.test.runtimeClasspath.asPath
+}
+
+tasks.register('languageRenderTest', Test) {
+    useJUnitPlatform()
+    // Each GL fixture owns a fresh client singleton and native context.
+    forkEvery = 1
+    testClassesDirs = sourceSets.test.output.classesDirs
+    classpath = sourceSets.test.runtimeClasspath
+    include '**/UiLanguageRenderTest.class', '**/UiLanguageDropdownRenderTest.class'
+    def fixtureRoot = layout.buildDirectory.dir('language-render-runtime').get().asFile
+    doFirst { fixtureRoot.mkdirs() }
+    workingDir fixtureRoot
+    systemProperty 'muonium.language.fixture', 'true'
+    systemProperty 'muonium.skija.autoDownload', 'false'
+}
+
+tasks.register('languageCandidateTest', Test) {
+    useJUnitPlatform()
+    forkEvery = 1
+    testClassesDirs = sourceSets.test.output.classesDirs
+    def candidate = file('build/language-candidate/MuoniumBedrockHost.jar')
+    // Load production classes from the packaged candidate, never classes/main.
+    classpath = files(candidate, sourceSets.test.output, configurations.testRuntimeClasspath)
+    include '**/UiLanguageTest.class', '**/UiLanguageIntegrationTest.class', '**/UiLanguageRenderTest.class', '**/UiLanguageDropdownRenderTest.class'
+    def fixtureRoot = layout.buildDirectory.dir('language-candidate-runtime').get().asFile
+    doFirst {
+        if (!candidate.isFile()) throw new GradleException('Run tools/package_language_candidate.py first')
+        fixtureRoot.mkdirs()
+    }
+    workingDir fixtureRoot
+    systemProperty 'muonium.language.fixture', 'true'
+    systemProperty 'muonium.language.classpath', classpath.asPath
+    systemProperty 'muonium.skija.autoDownload', 'false'
+}
+
+tasks.register('languageRegressionTest', Test) {
+    useJUnitPlatform()
+    testClassesDirs = sourceSets.test.output.classesDirs
+    classpath = sourceSets.test.runtimeClasspath
+    include '**/ExternalScreenLifecycleTest.class', '**/OverlayFocusInputTest.class',
+            '**/HostSettingsTest.class', '**/HostSettingsRefinementTest.class',
+            '**/CacheManagementTest.class', '**/RoomVoice*Test.class',
+            '**/VoiceBroadcastTest.class', '**/VoiceBroadcastHudTest.class'
+    exclude '**/RoomVoiceRenderTest.class'
+    def fixtureRoot = layout.buildDirectory.dir('language-regression-runtime').get().asFile
+    doFirst { fixtureRoot.mkdirs() }
+    workingDir fixtureRoot
+    systemProperty 'muonium.bedrock.roomLoopbackOnly', 'true'
 }
 tasks.named('compileTestJava', JavaCompile) {
     setSource(sourceSets.test.java.filter { it != new File(reference, 'muonium-common/src/test/java/com/muoniumplayer/testsupport/ProjectPaths.java') })
@@ -276,6 +346,8 @@ test {
     // Initializes the real font/module globals; isolate from upstream atlas tests.
     exclude '**/PlaybackRetryTest.class'
     exclude '**/UiPresentationRenderTest.class'
+    exclude '**/UiLanguageRenderTest.class'
+    exclude '**/UiLanguageIntegrationTest.class'
     exclude '**/HudLayoutSettingsTest.class'
     exclude '**/StageRenderTest.class'
     exclude '**/CoverRenderTest.class'

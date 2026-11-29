@@ -20,8 +20,8 @@ class ExternalScreenLifecycleTest {
         try {
             var field=GuiScreen.class.getDeclaredField("buttonList");field.setAccessible(true);
             var buttons=(java.util.List<com.muoniumplayer.compat.mc.GuiButton>)field.get(screen);
-            assertTrue(buttons.stream().anyMatch(b->b.displayString.contains("打开播放器")),"The landing page needs a direct Player button");
-            assertTrue(buttons.stream().anyMatch(b->b.displayString.contains("普通设置")),"Native host settings must remain accessible");
+            assertTrue(buttons.stream().anyMatch(b->b.id==0&&b.displayString.equals(UiLanguage.tr("打开播放器"))),"The landing page needs a localized direct Player button");
+            assertTrue(buttons.stream().anyMatch(b->b.id==5&&b.displayString.equals(UiLanguage.tr("设置"))),"Native host settings must remain accessible in the selected language");
             assertTrue(buttons.stream().anyMatch(b->b.displayString.contains("HUD")));
             assertTrue(buttons.stream().noneMatch(b->b.displayString.contains("Apply")));
         }finally{client.gui.setScreen(null);}

@@ -6,7 +6,9 @@
 
 0.20.2 新增獨立**麥克風增益**：0～400%、每50%一檔、預設100%，即時生效並保存，只調整麥克風。入口為「一起聽 → 直連房間 → 房間語音」，HUD 編輯也能調整。[語音使用說明](docs/ROOM-VOICE.md) · [本版更新](docs/UPDATE-0.20.2.md) · [累計更新及已知限制](docs/RELEASE-0.20.2.md)。
 
-**2026-11-28 緊急熱修復：** 已更新 LeviLamina 完整包／更新包，修正同版遊戲因 GUI／控制台標記或校驗值差異被誤拒載入。維護者已回報測試可用，發布沿用驗收 DLL；原版四版本套件保持原樣。[熱修復說明與來源](docs/HOTFIX-0.20.2-20261128.md)。
+**2026-11-28 緊急熱修復：** 已更新 LeviLamina 完整包／更新包，修正同版遊戲因 GUI／控制台標記或校驗值差異被誤拒載入。維護者已回報測試可用，發布沿用驗收 DLL；原版四版本與 LeviLamina 套件均已整合語言更新。[熱修復說明與來源](docs/HOTFIX-0.20.2-20261128.md)。
+
+**介面語言：** 新增多語言選擇，補齊英語及日／韓／印尼／越南語的登錄設定文字、下載管理與字型選擇。從 HUD 編輯 → 介面與主題 → 設定介面 → 介面語言切換；已開頁面重開即可。部分專用對話框仍可能顯示中文。[語言包說明](docs/LANGUAGE-PACKS.md)。
 
 ## 安裝
 
@@ -51,7 +53,7 @@
 
 Emergency hotfix (2026-11-28): the LeviLamina full/update assets now include the
 maintainer-tested loading fix for checksum and GUI/console metadata differences.
-Vanilla assets are unchanged. See the [scope and matching source](docs/HOTFIX-0.20.2-20261128.md).
+Both vanilla and LeviLamina packages now include the language update. See the [scope and matching source](docs/HOTFIX-0.20.2-20261128.md).
 
 A Windows x64 client port of MuoniumPlayer for Minecraft Bedrock, retaining the upstream Java music engine and Skija UI with native D3D11/D3D12 composition. Thanks to the original author for support and technical guidance.
 

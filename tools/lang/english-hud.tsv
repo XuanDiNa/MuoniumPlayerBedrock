@@ -1,0 +1,502 @@
+樱红	Cherry red
+苍蓝	Sky blue
+翠绿	Emerald
+琥珀	Amber
+64 根	64 bars
+96 根	96 bars
+128 根	128 bars
+160 根	160 bars
+192 根	192 bars
+配色预设	Color presets
+点击色卡立即切换；左上角是页面底色，中间是强调色。	Click a swatch to apply it. The top left shows the background; the center shows the accent.
+动态封面 · 未检测到 ffmpeg	Animated artwork · ffmpeg not found
+动态封面	Animated artwork
+打开聊天栏自动展开	Expand when chat opens
+聊天栏点击灵动岛展开	Click the island in chat to expand
+桌面歌词样式	On-screen lyric style
+经典 = 逐行描边；Blossom = 毛玻璃卡片，逐字扫光。	Classic uses outlined lines. Blossom uses a frosted card with word highlighting.
+旧版逐行描边歌词。	Classic outlined lyric lines.
+毛玻璃卡片，逐字扫光。	Frosted card with word highlighting.
+动效风格	Lyric animation
+歌词的表现花样：无 / 逐词弹出 / 心象 / 绘光。后两种要先开「现代化渲染」。	Choose None, Word Pop, Cadenza or Huiguang. The last two require modern rendering.
+无	None
+逐词弹出	Word Pop
+静态歌词，不加动效。	Static lyrics without animation.
+Word Pop：词被唱到的瞬间弹一下。	Word Pop: each word pops as it is sung.
+Cadenza：整行分块，每块随机出入场动画 + 呼吸 + 提亮脉冲。	Cadenza: animated line segments with varied entrances, breathing and light pulses.
+Huiguang：换句逐字飞行重排 + 发光径迹 + 卡拉OK点亮。	Huiguang: flying letters, glowing trails and karaoke highlighting between lines.
+灵动岛样式	Island style
+胶囊长什么样，六种风格任选。	Choose the capsule's visual style.
+信息卡背景	Track card background
+歌卡的底：默认封面糊底 / 液态玻璃 / 完全透明。	Choose blurred artwork, liquid glass or a transparent track card.
+播放器主题	Player theme
+一键换整套配色。	Apply a complete color scheme.
+频谱配色	Spectrum colors
+跟随主题，还是跟着专辑封面变色。	Use theme colors or colors from the album artwork.
+封面取色	From artwork
+跟随主题	Follow theme
+常用	General
+每块 HUD 的开关，以及最常换的几个样式	HUD visibility and frequently used styles
+显示开关	Visibility
+屏幕下方的逐字歌词。关掉后不再绘制，也不占采样。	Word-synced lyrics at the bottom of the screen. Disabling stops rendering and sampling.
+歌曲信息栏	Track information
+左上角那张歌卡（封面 + 歌名）的开关。	Show the track card with artwork and title in the top left.
+屏幕顶部的胶囊通知：切歌、音量、下载进度。	Capsule notifications for track changes, volume and downloads at the top of the screen.
+跟着音乐跳动的柱状频谱。隐藏时停止采样，不影响播放。	Audio spectrum bars. Hiding them stops sampling without affecting playback.
+3D 歌词	3D lyrics
+把歌词挂进游戏世界里，飘在玩家前方。	Place lyrics in the game world in front of the player.
+场景声学	Scene acoustics
+按听者所处环境实时修饰播放输出；关掉后输出直通，不付任何 DSP 成本。	Process audio for the listener's environment. Disabling bypasses the acoustic DSP.
+常用样式	Common styles
+歌词样式	Lyric style
+桌面歌词与全屏歌词的文字外观	Text appearance for on-screen and full-screen lyrics
+当前行	Current line
+当前歌词颜色	Current lyric color
+当前唱到的字的颜色。	Color of the words currently being sung.
+桌面歌词取色跟随封面	Use artwork colors for on-screen lyrics
+桌面歌词的颜色自动跟着专辑封面走。只对经典样式生效；开了它，上面两个颜色就暂时不管用。	Use album artwork colors for Classic lyrics. This overrides the two manual colors above.
+当前歌词特效	Current lyric effects
+唱到的字放大、发光。关掉就只剩换色。	Enlarge and illuminate the current words. Disable to change only their color.
+OSD 逐字强调	On-screen word emphasis
+桌面歌词跟着演唱进度逐字变大变亮。	Enlarge and brighten each on-screen word as it is sung.
+当前行比其它行大多少。桌面歌词和全屏歌词共用。	Size of the current line relative to other lines, shared by on-screen and full-screen lyrics.
+其它行	Other lines
+普通歌词颜色	Inactive lyric color
+没唱到的字的颜色。	Color of words not currently being sung.
+普通歌词特效	Inactive lyric effects
+没唱到的行也发一点光，方便看清位置。关掉就是纯文字。	Add a subtle glow to inactive lines. Disable for plain text.
+其它行的显眼程度，越低越不抢戏。	Opacity of inactive lines. Lower values keep attention on the current line.
+其它行的字号。	Font size of inactive lines.
+其它行的光晕强度。	Glow strength of inactive lines.
+发光	Glow
+正在唱的字的光晕强度。	Glow strength of the current words.
+全屏歌词的发光强度。	Glow strength of full-screen lyrics.
+光晕散开的范围。	Spread of the glow.
+逐字效果	Word effects
+已唱和未唱之间过渡多柔和。	Softness of the boundary between sung and unsung words.
+正在唱的字放大多少。要先把「OSD 逐字强调」打开。	Scale of the current words. Requires on-screen word emphasis.
+逐字动画跟手的柔和程度。	Smoothing of word animations.
+对唱歌词左右分开的距离，0 = 居中。	Horizontal separation of duet lines. Zero centers them.
+排版与滚动	Layout and scrolling
+上下两行隔多远。	Spacing between lyric lines.
+歌词往上滚的柔和程度。	Smoothing of upward lyric scrolling.
+翻译和罗马音的显眼程度。	Opacity of translations and romanization.
+边缘淡出	Edge fading
+太靠近上下边缘的歌词自动变淡消失。	Fade lyrics near the top and bottom edges.
+边缘淡出区有多大。	Size of the edge fade area.
+歌词挂进游戏世界，飘在玩家前方，转身跟着走	World-space lyrics that follow the player's view
+位置与形态	Position and shape
+3D 字幕帧率	3D lyric frame rate
+60 / 120 / 144 / 165 / 240 / 无上限。默认无上限，跟随可用游戏相机更新；仅限制被动 3D 歌词（同一浮层的 HUD 共用提交），不限制播放器操作页面。	60 / 120 / 144 / 165 / 240 / Unlimited. Defaults to Unlimited, following available camera updates. Limits passive 3D lyrics and HUD submissions, without limiting interactive player pages.
+把歌词挂进游戏世界里，而不是画在屏幕上。下面所有参数都要先开它。	Place lyrics in the world. Enable this before using the options below.
+歌词飘在眼前多远（格）。	Distance to the lyrics, in blocks.
+距离保持	Maintain distance
+走动时歌词跟着你，始终保持那么远。关掉就钉在原地；开着它，「自动避让」不生效。	Keep lyrics at a constant distance while moving. Disable to anchor them in place. This overrides automatic avoidance.
+朝向玩家	Face the player
+歌词永远正对你。关掉后转到侧面看是扁的。	Keep lyrics facing you. Otherwise they appear flat when viewed from the side.
+自动避让	Automatic avoidance
+快撞上歌词时它自动后退。	Move lyrics away when you get too close.
+多行歌词铺开的扇形角度。	Fan angle of multiple lyric lines.
+歌词整体大小。	Overall lyric scale.
+文字	Text
+回屏保持	Keep in view
+歌词跑出视野时自动滑回你面前，距离不变。	Slide lyrics back into view without changing their distance.
+不沉入地面	Stay above terrain
+歌词不会沉进地面和方块里。	Keep lyrics out of the ground and blocks.
+显示翻译	Show translation
+在歌词下方显示翻译/罗马音小字，可整行淡入或逐字点亮。	Show a translation or romanization below the lyrics with a line fade or word highlighting.
+逐字点亮	Word highlighting
+整行淡入	Line fade
+关	Off
+不显示翻译副行。	Hide the translation line.
+副行整行随主句进度淡入，亮度到主行一致。	Fade in the translation as the main line progresses, reaching the same brightness.
+副行扫光按主行演唱进度同步逐字点亮，唱到的字弹一下。	Highlight and pop translation words in sync with the main line.
+封面代表色	Artwork palette
+歌词配色来源：自动从当前封面提取最多四种彼此色相拉开的代表色，或手动设置四种颜色。提取在后台完成，换封面自动跟上。	Extract up to four distinct artwork colors in the background, or set four colors manually. Updates when the artwork changes.
+手动	Manual
+自动提取	Extract automatically
+用文字颜色设置里的颜色。	Use the configured text color.
+后台提取封面代表色（过滤零散杂色与暗部弱偏色），主色作整句色。	Extract representative artwork colors, filtering stray and dark colors. Use the dominant color for the line.
+用下面的手动色板（四个取色器逐色设置）。	Use the four manual palette colors below.
+封面渐变	Artwork gradient
+歌词与翻译行从左到右按代表色序列渐变：每个字的颜色由它在整句里的排版位置决定，弹出/微动/飞行不改变同一字的颜色。需要「封面代表色」非关。	Apply the palette from left to right across lyrics and translations. Word colors stay fixed during animation. Requires an artwork palette.
+色板 1	Palette color 1
+渐变起点色。	First gradient color.
+色板 2	Palette color 2
+渐变第二色。	Second gradient color.
+色板 3	Palette color 3
+渐变第三色。	Third gradient color.
+色板 4	Palette color 4
+渐变终点色。	Last gradient color.
+翻译副行特效	Translation effects
+「逐字点亮」档下，副行跟着扫光加光晕和飞入动画。最吃性能的一档，低帧率可关。	Add glow and flying letters to word-highlighted translations. Disable on slower systems.
+更激进的适配	Extended shader compatibility
+开光影时换一种画法保住歌词：绕开光影管线，观感与无光影一致，代价是歌词画在 HUD 之下。正常不用开。	Use an alternate lyric rendering path for shaders, below the HUD. Usually unnecessary.
+现代化渲染	Modern rendering
+新一代矢量字体渲染，更精致。「心象」「绘光」两种动效要先开它。	Use modern vector text rendering. Required for Cadenza and Huiguang effects.
+分割歌词行	Split lyric lines
+把「两句挤在一行」的歌词拆成两行分别显示。	Split lyrics containing two sentences into separate lines.
+文字颜色	Text color
+歌词的颜色。	Lyric text color.
+关键字染色	Keyword colors
+绘光动效里给关键词换色：预置几组「词→颜色」组合。关闭时整句同色。	Apply a keyword color preset in Huiguang. Disable for a single line color.
+整句同色，不染色。	Use one color for the entire line.
+花火/星/月/夜/梦 染樱红。	Tint the Chinese keywords for fireworks, stars, moon, night and dreams cherry red.
+光/闪/雷/风/翼 染苍蓝。	Tint the Chinese keywords for light, flash, thunder, wind and wings sky blue.
+草/风/森/叶/夏 染翠绿。	Tint the Chinese keywords for grass, wind, forest, leaves and summer emerald.
+日/炎/夏/阳/梦 染琥珀。	Tint the Chinese keywords for sun, flame, summer, sunlight and dreams amber.
+渲染画质	Rendering quality
+字形清晰度：越高，靠近看、4K 或望远镜下毛边越少。默认按分辨率自动；切换会重建字形图集。	Higher quality improves text edges up close, at 4K or when zoomed in. Defaults to automatic. Changing this rebuilds the glyph atlas.
+按渲染分辨率自动：1080p 标准、2K 高清、4K 极致。	Select automatically: Standard at 1080p, High at 2K and Ultra at 4K.
+4× 烘焙：低配省显存省 CPU，近看略糙。	4× baking: lower CPU and VRAM use, with rougher edges up close.
+5× 烘焙：默认档。	5× baking: default quality.
+6× 烘焙：2K 屏推荐，烘焙成本 +44%。	6× baking: recommended for 2K, with 44% more baking work.
+7× 烘焙：4K/望远镜党，烘焙成本 +96%，显存占用略增。	7× baking: for 4K or zooming, with 96% more baking work and slightly higher VRAM use.
+歌词带光晕。晕与字分离渲染：光晕加色混合真正照亮背景，字保持锐利。	Render glow separately from the text, lighting the background while keeping letters sharp.
+发光形态	Glow style
+两种并列的观感，二选一。经典：晕与字分离，逐字有贴边的亮环，字始终锐利。辉光：整行一团大范围柔光，字芯过曝发白、外圈保留字色 —— 光晕明显更大更「亮」，逐字亮环不再出现。	Classic keeps sharp letters and individual halos. Bloom uses a broad, soft line glow with bright white cores and colored edges.
+辉光	Bloom
+经典	Classic
+逐字晕格 + 贴字亮环，字保持锐利。	Individual halos and sharp letters.
+行级金字塔大光晕，字芯白热。	Broad line glow with bright white letter cores.
+发光质量	Glow quality
+辉光的分层管线：Standard 单层宽晕最省；High 默认 —— 柔晕+背景融合+贴字亮环（光从字里长出来，与字色自然过渡）；Ultra 加多尺度 Bloom 与白芯提亮，最华丽，烘焙开销约 1.5 倍。	Standard uses a simple broad glow. High balances soft glow, background blending and letter halos. Ultra adds multiscale bloom and white cores at about 1.5× the baking cost.
+单层宽晕，最省。	Simple broad glow, lowest cost.
+柔晕 + 背景融合 + 贴字亮环，最平衡（推荐）。	Soft glow, background blending and letter halos. Recommended balance.
+多尺度 Bloom + 白芯，最华丽。	Multiscale bloom and white cores, most elaborate.
+发光强度。	Glow intensity.
+光晕铺多远。	Glow radius.
+发光颜色	Glow color
+光晕的颜色来源：跟随字色（光从字里长出来，联动文字色/封面渐变/关键字染色），或独立色板。	Follow the text, artwork gradient and keyword colors, or use a separate glow color.
+跟随字色	Follow text color
+晕随每个字的颜色变：白字白晕、蓝字蓝晕，封面渐变下晕跟着渐变走。	Match each word's color, including artwork gradients.
+用下面的发光颜色取色器。	Use the glow color picker below.
+光晕的颜色。	Color of the glow.
+面板与卡片	Panels and cards
+桌面歌词的宽高与 Blossom 卡片	On-screen lyric size and Blossom cards
+样式与大小	Style and size
+桌面歌词占多宽，太长自动换行。	Width of on-screen lyrics. Long lines wrap automatically.
+桌面歌词的显示高度，放不下时优先保原文。	Height of on-screen lyrics. Original text takes priority when space is limited.
+卡片样式	Card style
+卡片里同时显示几行歌词。	Number of lyric lines visible in the card.
+毛玻璃卡片	Frosted card
+卡片背景糊不糊。	Blur the card background.
+卡片底色深不深。	Darkness of the card background.
+踩点描边	Beat outline
+边框跟着鼓点闪。要有「OSD 逐字强调」才有节拍。	Pulse the border with the beat. Requires on-screen word emphasis.
+边框闪多明显。	Strength of border pulses.
+顶部胶囊的外观、常驻内容和动画速度	Top capsule appearance, persistent content and animation speed
+外观与尺寸	Appearance and size
+下载灵动岛	Download island
+顶部那颗胶囊的总开关。	Enable the top capsule.
+胶囊整体大小。	Overall capsule scale.
+胶囊挂多高，越大越往下。	Capsule vertical offset. Higher values move it down.
+胶囊里的文字大小。	Text size inside the capsule.
+胶囊平时多宽，内容长了自己撑开。	Default capsule width. Long content expands it automatically.
+短歌词按内容自然伸展，长歌词到最大长度后滚动。	Expand short lyrics naturally; scroll long lyrics after reaching the maximum width.
+下载进度条的粗细。	Thickness of the download progress bar.
+启用后可通过工作页或「打开界面」中的岛内搜索打开；快捷键默认未绑定，可在 ModMenuBE 自行设置。	Open island search from the workspace or Open interfaces. Bind its shortcut in ModMenuBE; none is assigned by default.
+五款灵动岛展开音乐卡的整体大小。	Scale of the island's expanded music cards.
+音乐卡 · 显示歌词	Music card · show lyrics
+灵动岛歌曲行与音乐卡主文本显示当前歌词；关闭后显示歌名 - 歌手。	Show current lyrics in the island and music card. Disable to show title and artist.
+可交互展开	Interactive expansion
+打开聊天栏时可展开音乐卡，操作播放与收藏；关闭后保持收起。	Expand the music card in chat for playback and favorites. Disable to keep it collapsed.
+展开方式	Expansion behavior
+选择聊天栏中音乐卡的展开方式。	Choose how the music card expands in chat.
+通知	Notifications
+辅助通知	Extra notifications
+显示听歌上报、自动状态等辅助通知；下载进度等主要通知不受影响。	Show scrobbling and automatic status notices. Main notifications, such as downloads, are unaffected.
+常驻内容	Persistent content
+常驻灵动岛	Always show island
+没下载也没通知时胶囊也一直挂着。下面几项要先开它。	Keep the capsule visible without downloads or notifications. Required for the options below.
+常驻 · 帧率	Persistent · frame rate
+状态页显示当前帧率。	Show the current frame rate on the status page.
+常驻 · 延迟	Persistent · latency
+状态页显示服务器延迟。单机或未进服时显示两个短横。	Show server latency. Displays two dashes in single-player or while disconnected.
+常驻 · 时间	Persistent · clock
+状态页显示系统时间（时:分）。	Show system time as hours and minutes.
+常驻 · 正在播放	Persistent · now playing
+把当前歌曲作为一页参与轮换：左侧换成封面，右侧显示歌名与歌手。	Include a now-playing page with artwork, title and artist in the rotation.
+常驻 · 轮换显示	Persistent · rotate pages
+关掉之后固定停在状态页；状态三项全关时才固定显示正在播放页。	Disable to stay on the status page, or the now-playing page if all status items are disabled.
+状态页（帧率/延迟/时间）每次停留多久。三个数字扫一眼就够，可以短一些。	How long the status page stays visible in each rotation.
+正在播放页每次停留多久。要读完歌名与歌手，通常需要比状态页更久。	How long the now-playing page stays visible. Allow enough time to read the title and artist.
+动画速度	Animation speed
+下载完成后结果停留多久再收起。	How long download results remain visible before collapsing.
+排队的两条通知之间至少间隔多久。	Minimum gap between queued notifications.
+弹出 / 收起 / 内容切换三条动画共用一档速度；要各调各的就选自定义，下面才出现三条倍率。	Use one speed for expansion, collapse and content changes, or select Custom to adjust them separately.
+慢	Slow
+快	Fast
+更从容的出入场，适合常盯着岛看。	Slower, more relaxed entrances and exits.
+出厂节奏。	Default timing.
+更干脆的出入场。	Faster entrances and exits.
+分别微调弹出 / 收起 / 内容切换三条倍率。	Adjust expansion, collapse and content-change speeds separately.
+展开的速度倍率。	Expansion speed multiplier.
+收起的速度倍率。	Collapse speed multiplier.
+岛内内容交叉淡入的速度倍率。	Island content crossfade speed.
+入场动画的时长。	Entrance animation duration.
+入场结束时的回弹幅度，0 为不回弹。	Entrance overshoot. Zero disables bouncing.
+加载转子的转速倍率。	Loading spinner speed multiplier.
+两首歌自动衔接不断片，外加场景音效	Automatic track transitions and environmental audio
+场景声学总开关	Enable scene acoustics
+按听者所处声学环境实时修饰播放输出；关闭后输出直通，不付任何 DSP 成本。	Process audio for the listener's acoustic environment. Disable to bypass the acoustic DSP.
+水面之下	Underwater
+耳朵没进水里才算数；湿透的输出会在半秒内闷下来。	Muffle playback over about half a second when the listener goes underwater.
+封闭空间	Enclosed spaces
+头顶有遮挡添房间反射，四壁合围加重成洞窟回响。	Add room reflections under a roof and deeper echoes in enclosed spaces.
+降水天气	Precipitation
+雨雪雷暴时输出整体让路，给游戏的环境声腾位置。	Reduce playback during rain, snow and thunderstorms to leave room for game sounds.
+声场强度	Acoustic strength
+声场修饰的整体力度，四档百分比。	Overall acoustic effect strength, with four percentage presets.
+失焦压低音乐	Lower music when unfocused
+切屏、最小化或点到别的窗口时，音乐在一秒多里渐渐变小；回到游戏再渐渐恢复。不改你设的音量，也不碰系统播放器镜像。	Fade music down when switching windows or minimizing, and restore it on return. Keeps your volume setting and external player mirroring unchanged.
+压低到	Lower to
+失焦时音量降到原来的多少。选「静音」就是切出去听不到。	Volume while unfocused, relative to normal. Mute silences it until you return.
+无缝切换	Seamless transitions
+打开后提前解码下一首并交叉淡化；关掉则切歌时先停下再重新下载解码，中间有静音间隙。	Decode the next track early and crossfade. Disable for direct switching with a gap while the next track loads.
+处理方案	Mixing engine
+原版＝等功率淡化与低架处理；Folia＝本地模型分析结构、节奏与调性后选切拍与交接方式。效果发生在队列自动切歌的交接瞬间。	Original uses equal-power fading and bass processing. Folia analyzes structure, rhythm and key locally to plan automatic queue transitions.
+保留现有等功率淡化与低架处理。	Use the original equal-power fade and bass processing.
+普通 Folia 会联合搜索整曲接缝；Beat This 与分轨证据可进一步改善节拍和交接。	Folia searches for transitions across full tracks. Beat This and stem analysis can improve beat matching and handoff.
+进阶模式	Advanced mode
+开启队列「排列」和额外的出场侧人声让路。普通 Folia 的整曲配对选点默认启用，不受此开关影响；额外人声处理需要可用的整曲证据。	Enable queue arrangement and extra outgoing-vocal ducking. Folia's full-track pairing stays enabled independently. Extra vocal processing requires full-track analysis.
+智能动态均衡	Adaptive dynamic EQ
+使用 qplayer-next 风格的模型，根据两首歌交叠窗口的低、中、高频冲突动态压低进场曲；只在 Folia 有整曲证据时生效，结束后自动恢复。	Reduce incoming low, mid and high bands when tracks conflict in the overlap. Requires Folia full-track analysis; restores levels after the transition.
+过渡动画	Transition animation
+圆环保留中央交接提示；EQ 曲线在半透明灵动岛内滚动，衔接时小幅展开、结束后收回。曲线样式需要开启灵动岛；关闭动画不影响音频处理。	Show a ring or scrolling EQ curves during handoff. EQ curves require the island. Disabling visuals does not change audio processing.
+动画样式	Animation style
+圆环保留原样；EQ 曲线收进灵动岛，以两条半透明滚动包络和轻量低频伴线展示真实交接，不再弹出大面板。	Use the original ring or compact scrolling EQ curves in the island to show the actual transition.
+圆环	Ring
+EQ 曲线	EQ curves
+切点标记	Transition markers
+在游戏内歌曲信息条、播放页与歌词页的进度条上画出这次交接的位置：竖线是「从哪里开始切」，半透明带子是「这一段两首歌叠在一起」。只在系统真的排出了交接时才显示——还没预备好、或者一起听那一份计划还没到，就什么都不画，不猜一个位置。接缝本身照常发生，关掉只是看不见。	Mark planned transitions on track and lyric progress bars. A line marks the start; a shaded band marks the overlap. Only available plans are shown. Hiding markers does not affect mixing.
+原版重叠时长	Original overlap duration
+仅原版处理使用；Folia 会按拍数、结构与人声尾音动态决定重叠长度。	Applies to the Original engine. Folia chooses overlap length from beats, structure and vocal tails.
+跳过前奏	Skip intro
+打开后新歌从主体进来，跳掉没内容的前奏；关掉则一律从第 0 秒淡入，也就是旧版的平滑切换。前奏位置照样会被分析，关掉不影响对拍。	Start incoming tracks after sparse intros. Disable to fade in from zero. Intro analysis and beat alignment still work.
+小节对齐	Bar alignment
+把交接点挪到最近的小节线上，让两首歌的鼓点落在一起而不是互相错开。	Align transitions to nearby musical bars to keep beats together.
+低频交换	Bass swap
+重叠期间压掉一首的低频，两条鼓与贝斯叠在一起才不会糊成一团。	Reduce one track's bass during overlap to avoid clashing drums and bass lines.
+去人声淡入	Instrumental fade-in
+新歌淡入的前半段压掉中置人声只留伴奏，避免两首歌的人声同时在唱。	Reduce centered vocals during the first half of fade-in to avoid overlapping singers.
+节奏锁定	Tempo lock
+用 WSOLA 微调旧歌速度去追上新歌的 BPM，只改变速度、不改变音高；误差过大时保持原速。	Use WSOLA to adjust outgoing tempo without changing pitch. Keep original speed when the difference is too large.
+音高跳跃	Pitch snap
+仅原版处理使用的半音吸附；Folia 不会对整首歌做移调。	Semitone snapping for the Original engine. Folia does not transpose full tracks.
+模型推理状态	Model analysis status
+Folia 调用 Beat This! 或 HTDemucs 时，在动态岛显示推理中；成功后显示完成耗时，失败则提示已回退传统分析。	Show Beat This! and HTDemucs analysis in the island, including completion time or fallback to conventional analysis.
+Beat This! 拍点/小节模型。Folia 模式会在已安装时优先使用它，未安装则回退传统分析。	Beat This! beat and bar model. Folia uses it when installed, otherwise falling back to conventional analysis.
+HTDemucs 四轨分离模型。仅在开启表现模式时分析首尾窗口；关闭时不会推理，缺失时继续使用频段与增益处理。	HTDemucs four-stem separation. Analyzes intro and outro windows in performance mode. If unavailable, band and gain processing remain active.
+模型所需的运行组件（桌面是 Python，安卓是 ONNX 运行时）。安装 Beat This! 或 HTDemucs 前需要它。	Runtime required by the models: Python on desktop, ONNX on Android. Install before Beat This! or HTDemucs.
+从本机查找模型	Find local models
+扫描下载目录、桌面和游戏目录，校验文件名与 SHA-256 后导入。	Scan Downloads, Desktop and game folders, then verify filenames and SHA-256 before importing.
+当前模型与运行时位置；点击选择新目录，不改变已经下载的音频缓存。	Current model and runtime folder. Click to change it without moving downloaded audio.
+恢复默认模型位置	Reset model folder
+恢复为 config/muonium/models。	Restore config/muonium/models.
+删除所有模型	Delete all models
+删除 Beat This!、HTDemucs 和运行组件，不会删除歌曲缓存。	Delete Beat This!, HTDemucs and their runtimes. Keep cached music.
+电影化自动运镜：播放中挂机一阵后，镜头按音乐节拍在「环绕玩家 / 风景」之间切换，切点压在拍点上；任何输入后镜头平滑归还你的视角。开关与全部参数存在 cine.json。	Start cinematic shots after an idle period during playback. Alternate player and scenery shots on musical beats; input smoothly returns control. Settings are saved in cine.json.
+挂机多久启动	Idle delay
+播放中持续无输入多少秒后进入运镜。越长越接近屏保，越短越容易在你操作间隙突然接管。	How long to wait without input during playback before starting cinematic shots. Longer delays avoid taking over during brief pauses.
+ 秒	 s
+10 秒	10 s
+30 秒	30 s
+60 秒	60 s
+2 分钟	2 min
+5 分钟	5 min
+10 分钟	10 min
+分钟	min
+ 分钟	 min
+秒	s
+切换频率	Shot frequency
+每个镜头多久切一次。拍数越少切换越密（MV 快切感），越多越舒缓；实际时长受歌曲快慢与能量影响，但不会短于下面的「最短镜头」。仅参考节拍的会话生效。	Beats per shot: fewer means faster cuts. Duration follows tempo and energy but respects the minimum shot length. Applies when beat data is available.
+ 拍	 beats
+2 拍	2 beats
+4 拍	4 beats
+8 拍	8 beats
+16 拍	16 beats
+最短镜头	Minimum shot length
+再快的歌，单个镜头也不短于这个秒数：防快歌闪切看晕。默认 3 秒；调到 1 秒就是极限快切。	Minimum shot duration even in fast songs. Defaults to 3 seconds; 1 second allows very fast cuts.
+1 秒	1 s
+2 秒	2 s
+3 秒	3 s
+5 秒	5 s
+8 秒	8 s
+12 秒	12 s
+运镜速度	Camera speed
+镜头内环绕/推拉的速度乘数。0 = 机位冻结（只剩切镜），2 以上相当激进。	Orbit and dolly speed multiplier. Zero freezes shots; values above 2 move rapidly.
+追踪柔度	Tracking smoothness
+镜头跟随生物与机位转换的响应速度；数值越大越柔和。	Smoothing of entity tracking and camera transitions. Higher values are softer.
+%.1f 秒	%.1f s
+0.3 秒	0.3 s
+0.5 秒	0.5 s
+0.8 秒	0.8 s
+1.2 秒	1.2 s
+环境镜头比例	Scenery shot ratio
+自动切镜时分配给风景、天空、洞穴与昼夜构图的比例；不适合当前维度/群系的镜头会跳过，默认 50%。	Share of scenery, sky, cave and day/night shots. Unsuitable shots are skipped for the current biome or dimension. Defaults to 50%.
+隐藏 HUD	Hide HUD
+运镜时隐藏全部 HUD（退出时恢复原状）。注意：隐藏时转场遮罩与黑边仍会显示。	Hide the HUD during cinematic shots and restore it on exit. Transition masks and letterboxing remain visible.
+电影黑边	Cinematic letterboxing
+画面顶部与底部各加一条黑边（宽银幕造型）。每侧高度 13% ≈ 2.39:1。	Add black bars at the top and bottom. A 13% bar on each side gives approximately 2.39:1.
+转场效果	Transition effect
+切镜瞬间的全屏遮罩样式：黑淡 / 白淡 / 横擦 / 竖擦 / 光圈。循环选择；要混用多种去改 cine.json 的 transitionMask 位掩码。	Choose black or white fades, horizontal or vertical wipes, or an iris. To combine effects, edit transitionMask in cine.json.
+硬切	Cut
+黑淡	Fade to black
+白淡	Fade to white
+横擦	Horizontal wipe
+竖擦	Vertical wipe
+光圈	Iris
+全部随机	Randomize all
+自定义 	Custom 
+ 种	 effects
+内置＝只播本模组自己队列里的歌（默认）。	Built-in: play this mod's own queue (default). 
+系统镜像＝不发声，改由系统里正在播的外部播放器供态：曲名、进度、播放状态取自 Windows 的系统媒体控制，	System mirror: use track title, progress and playback state from Windows media controls without producing audio. 
+歌词与封面则按曲名歌手回本模组的曲库匹配，匹配上就与平常听歌完全一样（含全屏歌词页与逐字）。	Find matching lyrics and artwork by title and artist, including full-screen and word-synced lyrics. 
+镜像开着时本模组队列不会起播。	The mod's queue does not start while mirroring is enabled.
+手动选词那页弹窗的整体大小。它照抄的是网页的 CSS 像素，1.00× 就是「一个像素一个像素」地画，	Scale of the manual lyric picker. At 1.00× it uses web-style CSS pixels. 
+正文只有 14 像素、比播放器其它界面小一半；放大这一倍率，弹窗、文字、卡片、间距一起等比走，	Increase it to enlarge text, cards, spacing and the dialog together. 
+内部排版比例不变。注意超过约 1.5× 之后弹窗宽度会先撞上「面板的 85%」那一档，形状会更扁一些，	Above about 1.5×, the dialog reaches 85% of the panel width and becomes wider in proportion. 
+换来的是正文从 14 像素长到 21 像素。改完立刻生效，不用重开。	Changes take effect immediately without reopening.
+播放器界面打开与关闭那一下整屏淡入淡出的快慢，1.0 是默认速度。	Full-screen fade speed when opening and closing the player. Default: 1.0. 
+只影响这层淡入淡出，界面内部各元素的动画节奏保持原样。	Does not change individual animations inside the page.
+左侧导航换栏目时内容页的淡入缩放与选中指示条滑动的快慢。	Speed of content fades, scaling and the selection indicator when switching sidebar sections. 
+1.25 是出厂默认（比早期版本略快），1.0 是历史速度，越大越快。	Default: 1.25. Use 1.0 for the older timing; higher values are faster.
+实时采集游戏画面做折射，还原液态玻璃质感。	Capture the game image for refractive liquid glass. 
+要主题选「液态玻璃 / 琉璃」类才生效；关掉退回渐变高光，手机档整组不生效。	Requires a glass theme. Disable for gradient highlights. Unavailable in the mobile tier.
+顶部那颗岛也用真背景，八款样式里有七款吃这一档	Use the real background for supported island styles. 
+（回弹胶囊是纯色平面，保持原样）。岛面积小，折射读不出来，	The bounce capsule keeps its flat colors. On the small island, 
+吃到的是背景透色与边缘光。	background color and edge light are more visible than refraction.
+三套设置界面自己的面板也改成真玻璃。	Use real glass for settings panels. 
+那三块面板平时是不透明的，这一项同时决定它们压不压薄。	Also reduce their normally opaque background.
+真玻璃（实验·Mesa 渲染器）	Real glass (experimental · Mesa)
+只在手机上用 Mesa 真驱动渲染器	Available on mobile Mesa driver renderers 
+（Zink / VirGL / Freedreno / Panfrost）时出现。	(Zink / VirGL / Freedreno / Panfrost). 
+这些渲染器不是 GL 翻译层，真玻璃的采集与折射在语义上与桌面同族，	These use a desktop-like capture and refraction path. 
+但性能未经真机标定，默认关闭——卡了就关。	Device performance is unverified. Disabled by default; turn it off if it stutters. 
+MobileGlues / MobileGL 等翻译层渲染器上这一项无效。	Does not apply to MobileGlues or MobileGL translation layers.
+每一帧都重新采一次游戏画面，玻璃背后那一层就跟着画面一起走	Capture the game every frame for continuously moving glass backgrounds, 
+——走位、转视角、水波与树叶都是连续的，而不是默认那样最多 30Hz 更新、	including movement, camera turns, water and leaves, instead of the default 30 Hz limit. 
+动起来偶尔跳一帧。<b>这是给好电脑的</b>：采集本身只花一毫秒上下，	<b>Intended for faster computers.</b> Capture is inexpensive, 
+贵的是它逼着背后那张图每帧重糊一遍全屏。低配机开着会觉得整体掉帧，	but blurring the full background every frame can reduce performance. 
+关掉即可，玻璃其它参数不受影响。	Disable without changing other glass settings.
+每帧从游戏画面拷下来那张底按多大比例采。	Resolution scale of the captured game image. 
+越小越省，但放大回面板本身就带糊——低配机往小了调，	Lower values reduce cost and make the result softer. On slower systems, 
+比把下面的模糊拉低更划算。	this saves more work than reducing blur alone.
+玻璃自身颜色多浓。往 0 拖是干净透明，	Glass tint strength. Zero is clear and transparent; 
+往 1 拖背景基本看不见，字最好读。	near one, the background is hidden and text is easiest to read.
+播放器面板这一面的模糊倍率，乘在上面	Player panel blur multiplier, applied to 
+「玻璃模糊」之上。1 就是与全局同档；这一面通常是最大的那块玻璃，	the global glass blur. One uses the global amount. This is usually the largest panel. 
+所以拿它当基准。只在这一面开着时生效。	Applies only when glass is enabled for this surface.
+灵动岛的模糊倍率。岛只有几十像素高，	Island blur multiplier. The island is only a few dozen pixels high; 
+糊到与面板同档会把轮廓一起吃掉（边缘光与折射都读不出来），	too much blur obscures its outline, edge light and refraction. 
+所以默认比面板轻一档。只在这一面开着时生效。	Defaults to less blur than the panel. Requires glass on this surface.
+桌面歌词卡片的模糊倍率。卡片背后通常是	Lyric card blur multiplier. The background is often 
+亮天空与树叶，糊得重一点字才立得住。只在这一面开着时生效。	bright sky or foliage, so stronger blur improves readability. Requires glass on this surface.
+HUD 编辑器面板的模糊倍率。	HUD editor blur multiplier. 
+编辑器里要看的是控件本身，往低了调会更清楚。只在这一面开着时生效。	Lower values keep controls clearer. Requires glass on this surface.
+恢复默认位置与缩放	Reset positions and scale
+把信息栏放回左上、歌词放回底部中间，缩放都回到 100%。在界面外的空白处直接拖动也可以调整位置，滚轮调缩放。	Restore track info to the top left, lyrics to the bottom center and scale to 100%. Drag HUD elements outside the panel to move them; scroll to scale.
+歌卡和全屏页用会动的封面（MP4 / GIF）。没装 ffmpeg 或关掉就用静图。	Use MP4 or GIF artwork on track cards and full-screen pages. Fall back to still images if disabled or ffmpeg is unavailable.
+标签语言	Badge language
+音源 / 音质 / 歌词类型那排小标签用中文还是英文。	Language of source, quality and lyric-type badges. 
+英文在小胶囊里更清楚，中文更直观。	Choose English for compact badges or Chinese for Chinese labels.
+更直观。	Chinese labels.
+胶囊里更清楚。	More compact in small badges.
+管理模板预设	Manage presets
+打开独立预设页：内置风格、我的模板与分享删除。	Open presets to browse built-in styles, manage your templates, share or delete.
+保存当前为模板	Save current as preset
+选择外观与音效分面，命名后保存当前设置。	Choose appearance and audio sections, name the preset and save current settings.
+撤销上次套用	Undo last preset
+回到上一次套用前的本地备份，结果显示在预设页。	Restore the backup from before the last preset. Results appear on the presets page.
+导入模板	Import preset
+从剪贴板分享码或 .mpreset.json 文件导入，确认后再套用。	Import from a clipboard code or .mpreset.json file, then confirm before applying.
+预先下载下一首	Preload next track
+默认关闭。后台下载下一首；智能混音开启时也会在大小限制内补完当前歌曲供分析。关闭后不再自动预备，自动无缝混音也需开启此项。	Disabled by default. Download the next track in the background; smart mixing may also complete the current track within size limits for analysis. Required for automatic seamless mixing.
+保留音乐缓存	Keep music cache
+默认关闭。只保留完整曲目供下次重用，默认上限 1 GiB；位置与容量可自定义，关闭后停止读写。	Disabled by default. Keep complete tracks for reuse, up to 1 GiB by default. Folder and size are configurable. Disable to stop cache reads and writes.
+清理旧曲目的临时文件	Clean temporary files from old tracks
+临时播放文件退出后清理；不会清理主动保留的音乐缓存。歌词仍只放内存。	Remove temporary playback files on exit. Keep retained music cache. Lyrics remain in memory only.
+查看与自定义音乐缓存	View and customize music cache
+查看曲目与占用、单曲删除、自选存储文件夹及精确容量。更换位置保留原处文件。	View tracks and usage, delete individual tracks, choose a folder and set a size limit. Changing folders leaves existing files in place.
+清理保留的音乐缓存	Clear retained music cache
+只清理本播放器保留的音乐，不删除账号、歌单、模型或正在播放的临时文件。	Clear only retained music, keeping accounts, playlists, models and active temporary files.
+新版设置中心使用四张主题卡；旧版保留原有外观。选择立即预览并保存。	Choose from four theme cards for the new settings center. Preview and save immediately. Legacy settings keep their original appearance.
+按钮、开关与导航的强调色。支持取色及十六进制输入；不修改歌词颜色。	Accent for buttons, toggles and navigation. Use the picker or enter a hex color. Does not change lyrics.
+关闭后跳过设置页面的过渡、滚动缓动及控件弹动；保留原有动画风格选择。	Disable to skip settings transitions, smooth scrolling and control bounces while keeping the selected animation style.
+开启房间语音	Enable room voice
+默认关闭；开启后接收同房间语音。关闭页面或暂时失焦不会断开。	Disabled by default. Receive voice from the room. Closing this page or losing focus does not disconnect.
+开启麦克风	Enable microphone
+默认关闭；需同时开启房间语音并加入房间才收音。建议使用耳机，未提供回声消除。	Disabled by default. Requires room voice and an active room. Headphones are recommended; echo cancellation is unavailable.
+只放大麦克风。100%为原音量，收音较远可先试200%；也会放大环境噪声。即时生效并保存。	Microphone gain only. 100% is unchanged; try 200% for a distant microphone. Also amplifies noise. Applies and saves immediately.
+暂停收听、麦克风及音乐送出；解除后恢复原开关。快捷键可在 ModMenuBE 普通设置绑定。	Pause listening, microphone and music transmission. Restore previous toggles when undeafened. Bind a shortcut in ModMenuBE settings.
+距离音讯	Proximity audio
+双方在同一游戏世界开启：远近音量、左右方向和隔墙闷音。默认关闭；房间模式保留。坐标仅在距离模式传送。	Enable on both devices in the same world for distance, direction and wall muffling. Disabled by default. Coordinates are sent only in proximity mode.
+重新启用当前世界	Confirm current world again
+距离模式要求双方位于同一世界；无法自动核对服务器。切换世界后必须重新点击，开页不会自行确认。	Proximity mode requires the same world. Server identity cannot be checked automatically. Confirm again after switching worlds; opening this page does not confirm.
+传送距离	Transmission range
+仅影响自己送出的距离音讯；超出范围无声。未知方块区域保守降低音量。	Range of your outgoing proximity audio. Silent beyond this distance; unknown terrain reduces volume conservatively.
+ 格	 blocks
+8 格	8 blocks
+16 格	16 blocks
+32 格	32 blocks
+64 格	64 blocks
+麦克风输入装置	Microphone input device
+默认跟随系统；选择装置不会自动开麦。装置不可用时不会偷偷切到其他麦克风。	Use the system default or select a microphone. Selection does not unmute it. Unavailable devices are not silently replaced.
+耳机／喇叭输出装置	Headphone / speaker output device
+只调整房间语音的输出装置，不改变本机音乐播放器。	Output device for room voice only. Does not change local music output.
+刷新音频装置	Refresh audio devices
+插拔耳机或麦克风后重新列出；不会开启收音。	Refresh after connecting or disconnecting devices. Does not start recording.
+默认关闭；只发送播放器最终音频，不采集系统声音。本机静音或暂停时停止音乐广播。	Disabled by default. Send only this player's final audio, without system audio capture. Stops music broadcasting while locally muted or paused.
+发送音量	Send volume
+调整发送的麦克风与音乐音量。	Volume of outgoing microphone and music audio.
+接收音量	Receive volume
+仅调整其他房间成员的语音和音乐音量。	Volume of incoming room voice and music only.
+状态：	Status: 
+房主需保持在线。最多八人语音；网络和穿透品质会影响延迟。	The host must stay online. Up to eight voice participants; network and tunnel quality affect latency.
+返回歌曲与歌单页面，保留当前播放。	Return to songs and playlists while keeping playback running.
+打开 HUD 编辑，可拖动和缩放各个界面。	Open the HUD editor to move and scale elements.
+打开模板预设管理；返回时回到此设置页。	Open presets and return here when finished.
+打开迷你播放控制，不改变 HUD 开关。	Open mini playback controls without changing HUD toggles.
+打开搜索框；输入并提交后才搜索。需先启用岛内搜索。	Open the search box. Search starts only after submitting text. Requires island search to be enabled.
+娱乐	Entertainment
+立即清理 · 当前 	Clean now · current usage 
+立即清理	Clean now
+没有可回收的缓存 · 占用 	No reclaimable cache · used 
+回收 	Freed 
+ · 剩余 	 · remaining 
+无法访问缓存目录	Cannot access the cache folder
+桌面歌词对齐	On-screen lyric alignment
+每行歌词在歌词框里靠哪边。经典与 Blossom 卡片都适用；对唱行仍按左右分列。	Align lines inside the lyric area. Applies to Classic and Blossom; duet lines keep their left and right columns.
+每行贴内容区左边缘。	Align each line to the left edge.
+每行居中（默认，与加这个设置之前一致）。	Center each line (default).
+每行贴内容区右边缘。	Align each line to the right edge.
+原始	Original
+一半	Half
+四分之一	Quarter
+默认	Default
+液态玻璃	Liquid glass
+完全透明	Transparent
+模型安装完成	Model installed
+模型安装失败	Model installation failed
+没有找到	Not found
+模型扫描完成	Model scan complete
+模型扫描未找到	No models found
+模型已删除	Models deleted
+Folia 模型与运行组件已删除	Folia models and runtimes deleted
+1.5 秒	1.5 s
+4 秒	4 s
+6 秒	6 s
+中文	Chinese
+不限制	Unlimited
+系统镜像（仅 Windows）	System mirror (Windows only)
+系统镜像 · 	System mirror · 
+镜像	Mirror
+已交给系统里正在播的外部播放器	Following the external system player
+已切回内置播放器	Switched to the built-in player
+正在重新探测系统媒体助手	Detecting the system media helper again
+可用	Available
+·回退 MuoniumConfig）	 · falling back to MuoniumConfig)
+MuoniumConfig（未安装·回退自绘）	MuoniumConfig (not installed · using built-in UI)
+ 行	 lines
+ 根	 bars

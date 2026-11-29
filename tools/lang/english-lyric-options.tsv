@@ -1,0 +1,153 @@
+高品质	High quality
+极高	Very high
+无损	Lossless
+高清环绕	HD surround
+沉浸音质	Immersive
+母带	Master
+随机播放	Shuffle
+列表循环	Repeat playlist
+单曲循环	Repeat one
+顺序播放	Sequential
+逐行滚动	Scrolling lines
+律动词云 · 心象	Word cloud · Cadenza
+浮名	Fume
+流光	Luminous
+云阶	Partita
+群唱	Cappella
+倾诉	Tilt
+镜台	Diorama
+时计	Pendolo
+苹果	Apple
+流光 · 原版	Luminous · Original
+当前主题	Current theme
+封面跟随	Follow artwork
+Pixi 四层	Pixi four layers
+AMLL 网格	AMLL mesh
+抖动层	Dither layer
+星空层	Starfield layer
+流体饱和度	Fluid saturation
+律动强度	Rhythm intensity
+互换	Swap
+全强调	All accent
+全主色	All primary
+封面+我的头像	Artwork + my avatar
+主题色	Theme color
+内置头像	Built-in avatar
+字词旋转	Word rotation
+指示线	Guide lines
+背景几何体	Background geometry
+头像来源	Avatar source
+表情气泡	Emoji bubbles
+配色方案	Color scheme
+浮尘	Dust
+齿轮装饰	Gear decoration
+色相	Hue
+饱和	Saturation
+明度	Brightness
+歌词显示	Lyric display
+背景	Background
+未到行模糊	Blur upcoming lines
+流体模式	Fluid mode
+静态	Static
+动态	Animated
+主题配色	Theme colors
+流体算法	Fluid algorithm
+ 参数	 settings
+歌词同步	Lyric synchronization
+流体背景	Fluid background
+背景层叠	Background layers
+背景配色	Background colors
+歌词来源	Lyric source
+手动选词	Choose lyrics
+重新匹配	Match again
+再取一次	Reload
+元素取色	Sample colors
+颜色数量	Color count
+ 色	 colors
+ · 未命中	 · no match
+搜索匹配…	Finding a match…
+换色节拍	Color change interval
+每 	Every 
+时间偏移	Timing offset
+背景样式	Background style
+隐现 · 图层与取色	Latent · layers and colors
+隐现 · 像素层	Latent · pixel layer
+隐现 · 流体层	Latent · fluid layer
+漫游 · 图片与叠色	Nomand · image and overlay
+漫游 · 效果参数	Nomand · effect settings
+通用 · 封面与几何	General · artwork and geometry
+嵌入 · 图片源	Embed · image sources
+全局	Global
+歌词背景	Lyric background
+QPlayer 流体	QPlayer fluid
+模糊封面	Blurred artwork
+Folia 背景	Folia background
+静态（省电）	Static (power saving)
+音频响应	Audio response
+恢复全部默认	Reset all defaults
+封面色流体	Artwork-colored fluid
+底色遮罩	Background overlay
+关闭几何图形	Disable geometry
+关闭暗角	Disable vignette
+显示图层	Visible layers
+像素	Pixels
+流体	Fluid
+混合	Mixed
+颜色来源	Color source
+封面与主题	Artwork and theme
+仅封面取色	Artwork colors only
+仅播放页动态	Animate only on the player page
+增强节拍响应	Enhanced beat response
+可读性叠色	Readability overlay
+叠色透明度	Overlay opacity
+像素基础速度	Pixel base speed
+像素音频速度	Pixel audio speed
+像素尺寸	Pixel size
+像素层透明度	Pixel layer opacity
+流体基础速度	Fluid base speed
+流体音频速度	Fluid audio speed
+流体扭曲	Fluid distortion
+流体旋涡	Fluid swirl
+图片来源	Image source
+封面	Artwork
+自定义图片	Custom image
+效果	Effect
+像素画	Pixel art
+纹理玻璃	Textured glass
+纸张纹理	Paper texture
+半调网点	Halftone
+镜头畸变	Lens distortion
+像素画图案	Pixel pattern
+网点尺寸	Dot size
+色阶数量	Color levels
+保留图片原色	Keep original image colors
+反转图片明度	Invert image brightness
+纹理尺寸	Texture size
+扭曲	Distortion
+模糊	Blur
+对比度	Contrast
+粗糙度	Roughness
+纤维	Fibers
+网点半径	Dot radius
+色彩分离	Color separation
+镜头膨胀	Lens expansion
+色彩色散	Chromatic aberration
+图片源列表	Image sources
+上一个图片源	Previous image source
+下一个图片源	Next image source
+从剪贴板添加链接	Add URL from clipboard
+删除当前图片源	Remove current image source
+清空图片源列表	Clear image sources
+恢复本样式默认	Reset this style
+ 级	 levels
+点击	Click
+重新选择…	Choose again…
+选择图片…	Choose image…
+列表为空	List empty
+未选中	Not selected
+ · 共 	 · total 
+选择 Folia 背景图片	Choose a Folia background image
+通用	General
+隐现	Latent
+漫游	Nomand
+嵌入	Embed

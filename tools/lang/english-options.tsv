@@ -1,0 +1,107 @@
+3D歌词 发光强度	3D lyric glow strength
+3D歌词 发光扩散	3D lyric glow spread
+3D歌词 散开角	3D lyric fan angle
+3D歌词 缩放	3D lyric scale
+3D歌词 距离	3D lyric distance
+OSD动画平滑	Word animation smoothing
+OSD填涂过渡	Word highlight softness
+OSD对唱分列	Duet separation
+OSD逐字放大	Word emphasis scale
+入场回弹	Entrance bounce
+入场时长(ms)	Entrance duration (ms)
+全屏逐字发光	Full-screen word glow
+其它行发光	Inactive line glow
+内容切换速度	Content transition speed
+副歌词透明	Translation opacity
+加载转速	Loading spinner speed
+午夜石墨	Midnight Graphite
+丝绒玫瑰	Velvet Rose
+原版智能淡化	Original smart fade
+发光扩散	Glow spread
+可见行数	Visible lines
+右靠	Right
+回弹胶囊	Bounce capsule
+完成停留	Result display time
+居中	Center
+左靠	Left
+常驻歌曲时长(s)	Now-playing page duration (s)
+常驻状态时长(s)	Status page duration (s)
+弹出速度	Expansion speed
+弹窗界面缩放	Dialog scale
+当前行发光	Current line glow
+排队间隔	Notification interval
+收起速度	Collapse speed
+整行缩放	Current line scale
+普通缩放	Inactive line scale
+普通透明度	Inactive line opacity
+智能混音	Smart mixing
+暮色琥珀	Twilight Amber
+曜石红	Obsidian Red
+极光海	Aurora Sea
+极光霜蓝	Aurora Frost
+桌面歌词宽度	On-screen lyric width
+桌面歌词高度	On-screen lyric height
+歌词卡模糊倍率	Lyric card blur multiplier
+歌词间距	Line spacing
+沧溟玉釉	Ocean Jade
+淡出高度	Fade height
+滚动柔和	Scroll smoothing
+灵动岛位置	Island position
+灵动岛基础宽度	Island base width
+灵动岛大小	Island scale
+灵动岛字体	Island font size
+灵动岛模糊倍率	Island blur multiplier
+玫瑰月白	Rose Moonlight
+玻璃模糊	Glass blur
+玻璃浓度	Glass tint
+玻璃边缘光	Glass edge light
+珍珠晨曦	Pearl Dawn
+琉璃	Crystal glass
+瓷白墨	Porcelain Ink
+界面切换动画速度	Page transition speed
+界面淡入淡出速度	Player fade speed
+系统镜像 外推窗口(ms)	System mirror extrapolation (ms)
+系统镜像 延迟补偿(ms)	System mirror latency compensation (ms)
+紧凑状态	Compact status
+经典胶囊	Classic capsule
+缃云晴川	Golden Clouds
+编辑器模糊倍率	Editor blur multiplier
+自定义频谱柱数	Custom spectrum bar count
+进度条粗细	Progress bar thickness
+霜纨岫烟	Frosted Mist
+青岚云脂	Cloud Jade
+面板底色	Panel background
+面板模糊	Panel blur
+面板模糊倍率	Panel blur multiplier
+音乐卡缩放	Music card scale
+音乐胶囊	Music capsule
+音乐胶囊最大长度	Music capsule maximum width
+频谱透明度	Spectrum opacity
+频谱高度	Spectrum height
+鼠尾草雾	Sage Mist
+Beat This! · 未安装	Beat This! · not installed
+HTDemucs · 未安装	HTDemucs · not installed
+必要组件 · 未安装	Required runtime · not installed
+必要组件	Required runtime
+ONNX 运行时	ONNX Runtime
+未安装	Not installed
+已安装	Installed
+正在安装	Installing
+下载中 	Downloading 
+模型位置: 	Model folder: 
+HUD 编辑器面板的模糊倍率。编辑器里要看的是控件本身，往低了调会更清楚。只在这一面开着时生效。	HUD editor blur multiplier. Lower values keep controls clearer. Requires glass on this surface.
+三套设置界面自己的面板也改成真玻璃。那三块面板平时是不透明的，这一项同时决定它们压不压薄。	Use real glass for settings panels and reduce their normally opaque background.
+内置＝只播本模组自己队列里的歌（默认）。系统镜像＝不发声，改由系统里正在播的外部播放器供态：曲名、进度、播放状态取自 Windows 的系统媒体控制，歌词与封面则按曲名歌手回本模组的曲库匹配，匹配上就与平常听歌完全一样（含全屏歌词页与逐字）。镜像开着时本模组队列不会起播。	Built-in plays this mod's own queue (default). System mirror follows track title, progress and playback state from Windows media controls without producing audio. Lyrics and artwork are matched by title and artist. The mod's queue does not start while mirroring is enabled.
+只在手机上用 Mesa 真驱动渲染器（Zink / VirGL / Freedreno / Panfrost）时出现。这些渲染器不是 GL 翻译层，真玻璃的采集与折射在语义上与桌面同族，但性能未经真机标定，默认关闭——卡了就关。MobileGlues / MobileGL 等翻译层渲染器上这一项无效。	Available on mobile Mesa drivers (Zink, VirGL, Freedreno or Panfrost). Device performance is unverified; disabled by default. Disable if it stutters. Does not apply to MobileGlues or MobileGL translation layers.
+实时采集游戏画面做折射，还原液态玻璃质感。要主题选「液态玻璃 / 琉璃」类才生效；关掉退回渐变高光，手机档整组不生效。	Capture the game for refractive liquid glass. Requires a glass theme. Disable for gradient highlights. Unavailable in the mobile tier.
+左侧导航换栏目时内容页的淡入缩放与选中指示条滑动的快慢。1.25 是出厂默认（比早期版本略快），1.0 是历史速度，越大越快。	Speed of page fades, scaling and the sidebar selection indicator. Default: 1.25. Use 1.0 for the older timing; higher values are faster.
+手动选词那页弹窗的整体大小。它照抄的是网页的 CSS 像素，1.00× 就是「一个像素一个像素」地画，正文只有 14 像素、比播放器其它界面小一半；放大这一倍率，弹窗、文字、卡片、间距一起等比走，内部排版比例不变。注意超过约 1.5× 之后弹窗宽度会先撞上「面板的 85%」那一档，形状会更扁一些，换来的是正文从 14 像素长到 21 像素。改完立刻生效，不用重开。	Scale of the manual lyric picker. Increase it to enlarge text, cards, spacing and the dialog together. Above about 1.5×, the dialog reaches 85% of the panel width. Changes apply immediately.
+播放器界面打开与关闭那一下整屏淡入淡出的快慢，1.0 是默认速度。只影响这层淡入淡出，界面内部各元素的动画节奏保持原样。	Fade speed when opening and closing the player. Default: 1.0. Does not change animations inside the page.
+播放器面板这一面的模糊倍率，乘在上面「玻璃模糊」之上。1 就是与全局同档；这一面通常是最大的那块玻璃，所以拿它当基准。只在这一面开着时生效。	Player panel blur multiplier, applied to global glass blur. One uses the global amount. Requires glass on this surface.
+桌面歌词卡片的模糊倍率。卡片背后通常是亮天空与树叶，糊得重一点字才立得住。只在这一面开着时生效。	Lyric card blur multiplier. Stronger blur improves readability against bright sky or foliage. Requires glass on this surface.
+每一帧都重新采一次游戏画面，玻璃背后那一层就跟着画面一起走——走位、转视角、水波与树叶都是连续的，而不是默认那样最多 30Hz 更新、动起来偶尔跳一帧。<b>这是给好电脑的</b>：采集本身只花一毫秒上下，贵的是它逼着背后那张图每帧重糊一遍全屏。低配机开着会觉得整体掉帧，关掉即可，玻璃其它参数不受影响。	Capture the game every frame instead of the default 30 Hz limit for continuous glass backgrounds. <b>Intended for faster computers.</b> Blurring every frame can reduce performance. Disable without changing other glass settings.
+每帧从游戏画面拷下来那张底按多大比例采。越小越省，但放大回面板本身就带糊——低配机往小了调，比把下面的模糊拉低更划算。	Resolution scale of the captured game image. Lower values save work and soften the image. On slower systems, this saves more than reducing blur alone.
+灵动岛的模糊倍率。岛只有几十像素高，糊到与面板同档会把轮廓一起吃掉（边缘光与折射都读不出来），所以默认比面板轻一档。只在这一面开着时生效。	Island blur multiplier. Too much blur obscures the small island's outline, edge light and refraction. Defaults to less than the panel. Requires glass on this surface.
+玻璃自身颜色多浓。往 0 拖是干净透明，往 1 拖背景基本看不见，字最好读。	Glass tint strength. Zero is transparent; near one, the background is hidden and text is easiest to read.
+音源 / 音质 / 歌词类型那排小标签用中文还是英文。英文在小胶囊里更清楚，中文更直观。	Language of source, quality and lyric-type badges. Choose English for compact badges or Chinese for Chinese labels.
+顶部那颗岛也用真背景，八款样式里有七款吃这一档（回弹胶囊是纯色平面，保持原样）。岛面积小，折射读不出来，吃到的是背景透色与边缘光。	Use the game background for supported island styles. The bounce capsule keeps its flat colors. Background color and edge light are more noticeable than refraction on this small surface.

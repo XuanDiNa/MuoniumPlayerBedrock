@@ -693,6 +693,12 @@ for tree, names in SOURCES.items():
         elif name.endswith('FontManager.java'):
             new = new.replace('FontAssetDownload.ensureFonts();',
                               'com.muoniumplayer.bedrock.HostPolicy.optionalFontDownload();')
+            new = method_body(new, 'private static Font koreanFontOrNull(boolean bold)', '''        // Public Noto CJK Korean is bundled. No optional/proprietary font
+        // downloader or account/network operation is needed to display Korean.
+        // Keep the registered Font identity for both fallback weights. Deriving
+        // an AWT bold handle loses SkijaText's identity-based registration and
+        // leaves bold Korean blank when an existing CJK cache lacks Hangul.
+        return readFont("/muonium/fonts/notosanskr_regular.otf");''')
         elif name.endswith('GLStateManagerImpl.java') or name.startswith('compat/gl/'):
             calls = {
                 '_deleteTexture': 'org.lwjgl.opengl.GL11.glDeleteTextures',
@@ -1071,5 +1077,7 @@ report.append({'source': src.relative_to(ROOT).as_posix(), 'output': dst.relativ
                'adapted_sha256': hashlib.sha256(dst.read_bytes()).hexdigest()})
 from streaming_formats_overlay import generate as streaming_formats_generate
 streaming_formats_generate(REF, OUT, ROOT, report)
+from language_overlay import generate as language_generate
+language_generate(ROOT, REF, OUT, report)
 (OUT / 'adaptation-report.json').write_text(json.dumps(report, indent=2), encoding='utf-8')
 print(f'Prepared {len(report)} platform overlays; reference sources unchanged.')

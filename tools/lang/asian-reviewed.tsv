@@ -1,0 +1,665 @@
+# Chinese key / Japanese / Korean / Indonesian / Vietnamese
+界面语言	表示言語	인터페이스 언어	Bahasa antarmuka	Ngôn ngữ giao diện
+跟随系统或手动选择。重新打开界面后生效，不停止音乐；缺少翻译时回退英语。	システム設定に従うか、言語を選択します。画面を開き直すと音楽を止めずに適用されます。未翻訳の項目は英語で表示します。	시스템 언어를 따르거나 직접 선택합니다. 음악을 멈추지 않고 화면을 다시 열면 적용됩니다. 번역이 없으면 영어로 표시합니다.	Ikuti bahasa sistem atau pilih sendiri. Buka kembali halaman untuk menerapkan tanpa menghentikan musik. Teks yang belum diterjemahkan memakai bahasa Inggris.	Theo ngôn ngữ hệ thống hoặc tự chọn. Mở lại giao diện để áp dụng mà không dừng nhạc. Nội dung chưa dịch sẽ dùng tiếng Anh.
+界面与主题	表示とテーマ	인터페이스 및 테마	Antarmuka dan tema	Giao diện và chủ đề
+设置界面	設定画面	설정 화면	Antarmuka pengaturan	Giao diện cài đặt
+音乐 HUD 设置	音楽 HUD 設定	음악 HUD 설정	Pengaturan HUD musik	Cài đặt HUD nhạc
+Muonium 设置中心	Muonium 設定	Muonium 설정	Pengaturan Muonium	Cài đặt Muonium
+打开界面	画面を開く	화면 열기	Buka antarmuka	Mở giao diện
+播放器工具	プレーヤーツール	플레이어 도구	Alat pemutar	Công cụ trình phát
+预设管理	プリセット管理	프리셋 관리	Pengelola preset	Quản lý thiết lập sẵn
+迷你播放器	ミニプレーヤー	미니 플레이어	Pemutar mini	Trình phát thu nhỏ
+岛内搜索	アイランド内検索	아일랜드 검색	Pencarian dalam Island	Tìm kiếm trong Island
+设置页主题	設定画面のテーマ	설정 화면 테마	Tema pengaturan	Chủ đề trang cài đặt
+设置页外观	設定画面の外観	설정 화면 모양	Tampilan pengaturan	Giao diện trang cài đặt
+设置页主色	設定画面のアクセント色	설정 화면 강조색	Warna aksen pengaturan	Màu nhấn trang cài đặt
+设置页动画	設定画面のアニメーション	설정 화면 애니메이션	Animasi pengaturan	Hoạt ảnh trang cài đặt
+设置界面样式	設定画面のレイアウト	설정 화면 배치	Tata letak pengaturan	Bố cục cài đặt
+设置界面动画	設定画面の動き	설정 화면 동작 효과	Gerakan pengaturan	Hiệu ứng chuyển động cài đặt
+旧版浮动面板	従来のフローティングパネル	기존 플로팅 패널	Panel mengambang klasik	Bảng nổi cổ điển
+新版设置中心	新しい設定画面	새 설정 화면	Pusat pengaturan baru	Trung tâm cài đặt mới
+原版动画	従来のアニメーション	기존 애니메이션	Animasi asli	Hoạt ảnh gốc
+新版分层动画	階層アニメーション	계층형 애니메이션	Animasi berlapis	Hoạt ảnh nhiều lớp
+减少动态	動きを抑える	동작 줄이기	Kurangi gerakan	Giảm chuyển động
+音乐频谱	音楽スペクトラム	음악 스펙트럼	Spektrum musik	Phổ âm nhạc
+外部播放器	外部プレーヤー	외부 플레이어	Pemutar eksternal	Trình phát bên ngoài
+窗口与缩放	ウィンドウと表示倍率	창 및 배율	Jendela dan skala	Cửa sổ và tỷ lệ
+动画	アニメーション	애니메이션	Animasi	Hoạt ảnh
+配色	配色	색 구성	Warna	Phối màu
+真玻璃材质	ガラス表現	유리 효과	Tampilan kaca	Hiệu ứng kính
+信息栏与封面	曲情報とジャケット	곡 정보 및 표지	Info lagu dan sampul	Thông tin bài hát và ảnh bìa
+摆放	配置	배치	Posisi	Vị trí
+封面与标签	ジャケットとタグ	표지 및 태그	Sampul dan label	Ảnh bìa và nhãn
+模板预设	プリセット	프리셋	Preset	Thiết lập sẵn
+模板管理	プリセット管理	프리셋 관리	Kelola preset	Quản lý thiết lập sẵn
+导入与恢复	インポートと復元	가져오기 및 복원	Impor dan pemulihan	Nhập và khôi phục
+临时文件	一時ファイル	임시 파일	File sementara	Tệp tạm thời
+临时播放文件	再生用一時ファイル	재생용 임시 파일	File pemutaran sementara	Tệp phát nhạc tạm thời
+语音与音乐广播	ボイスと音楽配信	음성 및 음악 송출	Suara dan siaran musik	Thoại và phát nhạc
+运镜	シネマティックカメラ	시네마틱 카메라	Kamera sinematik	Máy quay điện ảnh
+卡点运镜	ビート同期カメラ	비트 동기화 카메라	Kamera mengikuti ketukan	Máy quay theo nhịp
+基本设置	基本設定	기본 설정	Pengaturan umum	Cài đặt chung
+衔接手法	トランジション方式	전환 방식	Gaya transisi	Kiểu chuyển tiếp
+人声分离模型	ボーカル分離モデル	보컬 분리 모델	Model pemisahan vokal	Mô hình tách giọng hát
+切出游戏时	ゲームが非アクティブのとき	게임이 포커스를 잃을 때	Saat game kehilangan fokus	Khi chuyển khỏi trò chơi
+启用	有効にする	사용	Aktifkan	Bật
+搜索设置	設定を検索	설정 검색	Cari pengaturan	Tìm cài đặt
+搜索设置项…	設定を検索…	설정 검색…	Cari pengaturan…	Tìm cài đặt…
+实时预览 · 自动保存 · 拖动标题栏可移动	リアルタイムプレビュー · 自動保存 · タイトルバーをドラッグして移動	실시간 미리 보기 · 자동 저장 · 제목 표시줄을 끌어서 이동	Pratinjau langsung · Tersimpan otomatis · Seret bilah judul untuk memindahkan	Xem trước trực tiếp · Tự động lưu · Kéo thanh tiêu đề để di chuyển
+恢复默认	初期設定に戻す	기본값 복원	Pulihkan bawaan	Khôi phục mặc định
+恢复默认设置？	初期設定に戻しますか？	기본 설정으로 복원할까요?	Pulihkan pengaturan bawaan?	Khôi phục cài đặt mặc định?
+执行	実行	실행	Jalankan	Thực hiện
+无上限	無制限	제한 없음	Tanpa batas	Không giới hạn
+系统播放器	システムプレーヤー	시스템 플레이어	Pemutar sistem	Trình phát hệ thống
+本地音乐	ローカル音楽	로컬 음악	Musik lokal	Nhạc cục bộ
+正在读取缓存…	キャッシュを読み込み中…	캐시 읽는 중…	Membaca cache…	Đang đọc bộ nhớ đệm…
+位置：	場所：	위치: 	Lokasi: 	Vị trí: 
+选择存储文件夹	保存先フォルダーを選択	저장 폴더 선택	Pilih folder penyimpanan	Chọn thư mục lưu trữ
+打开文件夹	フォルダーを開く	폴더 열기	Buka folder	Mở thư mục
+恢复默认位置	既定の保存先に戻す	기본 저장 위치 복원	Gunakan lokasi bawaan	Khôi phục vị trí mặc định
+已切换默认位置；旧文件留在原处	既定の保存先に変更しました。既存のファイルは移動されません。	기본 저장 위치로 변경했습니다. 기존 파일은 원래 위치에 남습니다.	Lokasi bawaan dipilih; file lama tetap di tempat semula.	Đã đổi về vị trí mặc định; tệp cũ vẫn ở nguyên chỗ.
+切换位置不搬移或删除旧文件；默认不保留音乐。完整曲目才会保存。	保存先を変えても既存ファイルは移動・削除されません。音楽の保持は既定でオフです。完全な曲だけを保存します。	위치를 바꿔도 기존 파일을 이동하거나 삭제하지 않습니다. 음악 보관은 기본적으로 꺼져 있으며 완전한 곡만 저장됩니다.	Mengganti lokasi tidak memindahkan atau menghapus file lama. Penyimpanan musik nonaktif secara bawaan; hanya lagu lengkap yang disimpan.	Đổi vị trí không di chuyển hay xóa tệp cũ. Mặc định không giữ nhạc; chỉ lưu bài hát hoàn chỉnh.
+保存后超额时优先删除最久未使用的完整缓存；正在读取的曲目会跳过。	上限を超えると、使用されていない期間が長い完全なキャッシュから削除します。読み込み中の曲は除外します。	용량을 초과하면 가장 오래 사용하지 않은 완전한 캐시부터 삭제합니다. 현재 읽는 곡은 건너뜁니다.	Jika kapasitas terlampaui, cache lagu lengkap yang paling lama tidak dipakai dihapus terlebih dahulu. Lagu yang sedang dibaca dilewati.	Khi vượt giới hạn, xóa bộ nhớ đệm hoàn chỉnh lâu không dùng nhất trước. Bỏ qua bài hát đang được đọc.
+保存容量	容量を保存	용량 저장	Simpan kapasitas	Lưu giới hạn dung lượng
+刷新列表	一覧を更新	목록 새로 고침	Muat ulang daftar	Làm mới danh sách
+删除	削除	삭제	Hapus	Xóa
+已删除一首缓存	曲のキャッシュを削除しました	곡 캐시를 삭제했습니다	Cache lagu dihapus	Đã xóa bộ nhớ đệm của bài hát
+缓存已不存在	キャッシュは既にありません	캐시가 더 이상 없습니다	Cache sudah tidak ada	Bộ nhớ đệm không còn tồn tại
+正在处理…	処理中…	처리 중…	Memproses…	Đang xử lý…
+操作失败：	操作に失敗しました：	작업 실패: 	Operasi gagal: 	Thao tác thất bại: 
+已读取缓存	キャッシュを読み込みました	캐시를 읽었습니다	Cache dimuat	Đã đọc bộ nhớ đệm
+容量已保存	容量を保存しました	용량을 저장했습니다	Kapasitas disimpan	Đã lưu giới hạn dung lượng
+已切换位置；旧文件留在原处	保存先を変更しました。既存ファイルは移動されません。	저장 위치를 변경했습니다. 기존 파일은 원래 위치에 남습니다.	Lokasi penyimpanan diubah; file lama tetap di tempat semula.	Đã đổi vị trí lưu; tệp cũ vẫn ở nguyên chỗ.
+已打开缓存文件夹	キャッシュフォルダーを開きました	캐시 폴더를 열었습니다	Folder cache dibuka	Đã mở thư mục bộ nhớ đệm
+麦克风增益	マイクゲイン	마이크 증폭	Penguatan mikrofon	Độ khuếch đại micrô
+拒听	受信・送信ミュート	듣기 및 송출 중지	Bisukan penerimaan dan pengiriman	Tắt nghe và truyền âm
+静音	ミュート	음소거	Bisukan	Tắt tiếng
+广播当前音乐	再生中の音楽を配信	현재 음악 송출	Siarkan musik saat ini	Phát bài nhạc hiện tại
+连接代理	接続プロキシ	연결 프록시	Proksi koneksi	Proxy kết nối
+喜欢的音乐	お気に入りの曲	좋아요 표시한 음악	Lagu yang disukai	Bài hát yêu thích
+音效	音響効果	음향 효과	Efek audio	Hiệu ứng âm thanh
+搜索音乐	音楽を検索	음악 검색	Cari musik	Tìm nhạc
+搜索歌曲、歌手、专辑	曲・アーティスト・アルバムを検索	곡, 아티스트, 앨범 검색	Cari lagu, artis, dan album	Tìm bài hát, nghệ sĩ và album
+歌曲	曲	곡	Lagu	Bài hát
+歌手	アーティスト	아티스트	Artis	Nghệ sĩ
+专辑	アルバム	앨범	Album	Album
+音质	音質	음질	Kualitas audio	Chất lượng âm thanh
+无损	ロスレス	무손실	Lossless	Không mất dữ liệu
+标准	標準	표준	Standar	Tiêu chuẩn
+流畅	低帯域幅	낮은 대역폭	Hemat bandwidth	Tiết kiệm băng thông
+高清	高音質	고음질	Kualitas tinggi	Chất lượng cao
+极致	最高音質	최고 음질	Kualitas maksimal	Chất lượng tối đa
+系统默认	システム既定	시스템 기본값	Bawaan sistem	Mặc định hệ thống
+无法列出音频设备	音声デバイスの一覧を取得できません	오디오 장치 목록을 불러올 수 없습니다	Tidak dapat menampilkan perangkat audio	Không thể liệt kê thiết bị âm thanh
+装置不可用（请重新选择）	デバイスを利用できません（選択し直してください）	장치를 사용할 수 없습니다(다시 선택하세요)	Perangkat tidak tersedia (pilih kembali)	Thiết bị không khả dụng (hãy chọn lại)
+房间语音已关闭	ルームボイスはオフです	방 음성이 꺼져 있습니다	Suara ruang nonaktif	Thoại trong phòng đã tắt
+已拒听 · 麦克风及音乐送出已暂停	受信・送信ミュート中 · マイクと音楽配信を一時停止	듣기 및 송출 중지 · 마이크와 음악 전송 일시 중지	Penerimaan dibisukan · Mikrofon dan siaran musik dijeda	Đã tắt nghe · Tạm dừng truyền micrô và nhạc
+下载管理	ダウンロード管理	다운로드 관리	Pengelola unduhan	Quản lý tải xuống
+安装	インストール	설치	Pasang	Cài đặt
+全部	すべて	전체	Semua	Tất cả
+任务中	タスク	작업	Tugas	Tác vụ
+图形	グラフィックス	그래픽	Grafis	Đồ họa
+字体	フォント	글꼴	Font	Phông chữ
+音频	オーディオ	오디오	Audio	Âm thanh
+工具	ツール	도구	Alat	Công cụ
+没有符合筛选条件的组件	条件に一致するコンポーネントはありません	필터와 일치하는 구성 요소가 없습니다	Tidak ada komponen yang sesuai filter	Không có thành phần phù hợp bộ lọc
+ · 可选	 · 任意	 · 선택 사항	 · Opsional	 · Tùy chọn
+ · 必需	 · 必須	 · 필수	 · Wajib	 · Bắt buộc
+%d 已就绪 · %d 未安装 · %d 个任务	準備完了 %d · 未インストール %d · タスク %d	준비됨 %d · 미설치 %d · 작업 %d	%d siap · %d belum terpasang · %d tugas	%d sẵn sàng · %d chưa cài · %d tác vụ
+%d 个任务等待网络恢复 · 部分数据已保留，可继续下载	%d 件のタスクがネットワークの回復を待機中 · 進行状況を保持して再開可能	작업 %d개가 네트워크 복구 대기 중 · 진행 상태가 보존되어 다시 시작할 수 있습니다	%d tugas menunggu jaringan pulih · Progres disimpan agar unduhan bisa dilanjutkan	%d tác vụ đang chờ mạng khôi phục · Đã giữ tiến độ để tải tiếp
+组件状态每秒更新 · 下载完成后会校验并原子安装	状態は毎秒更新 · ダウンロード後に検証してからインストール	상태는 매초 갱신 · 다운로드 후 검증한 다음 설치합니다	Status diperbarui setiap detik · Unduhan diverifikasi sebelum dipasang	Cập nhật trạng thái mỗi giây · Kiểm tra tải xuống trước khi cài đặt
+最近网络异常：	最近のネットワークエラー：	최근 네트워크 오류: 	Kesalahan jaringan terakhir: 	Lỗi mạng gần nhất: 
+已安装 · 完整性由组件校验策略确认	インストール済み · 整合性は各コンポーネントの方針に基づき検証	설치됨 · 구성 요소의 무결성 정책에 따라 검증됨	Terpasang · Diperiksa sesuai kebijakan integritas komponen	Đã cài · Được xác minh theo chính sách toàn vẹn của thành phần
+正在下载	ダウンロード中	다운로드 중	Mengunduh	Đang tải xuống
+等待网络恢复 · 进度已保留	ネットワークの回復を待機中 · 進行状況は保持済み	네트워크 복구 대기 중 · 진행 상태 보존됨	Menunggu jaringan pulih · Progres disimpan	Chờ mạng khôi phục · Đã lưu tiến độ
+校验 / 安装中	検証・インストール中	검증 / 설치 중	Memverifikasi / memasang	Đang kiểm tra / cài đặt
+已安装 · 重启后生效	インストール済み · 再起動後に適用	설치됨 · 다시 시작 후 적용	Terpasang · Berlaku setelah dimulai ulang	Đã cài · Có hiệu lực sau khi khởi động lại
+已安装	インストール済み	설치됨	Terpasang	Đã cài đặt
+未安装	未インストール	설치되지 않음	Belum terpasang	Chưa cài đặt
+需要处理	対応が必要	확인 필요	Perlu ditangani	Cần xử lý
+平台不支持	非対応のプラットフォーム	지원하지 않는 플랫폼	Platform tidak didukung	Nền tảng không được hỗ trợ
+系统字体	システムフォント	시스템 글꼴	Font sistem	Phông chữ hệ thống
+我的文件	自分のファイル	내 파일	File saya	Tệp của tôi
+内置	内蔵	내장	Bawaan	Tích hợp
+个性化 / TYPOGRAPHY	カスタマイズ / 書体	개인 설정 / 글꼴	PERSONALISASI / TIPOGRAFI	CÁ NHÂN HÓA / KIỂU CHỮ
+让文字，也合你心意	文字も、自分らしく	글꼴도 내 취향대로	Sesuaikan tampilan tulisan	Chọn kiểu chữ theo ý bạn
+关闭字体选择（Esc）	フォント選択を閉じる（Esc）	글꼴 선택 닫기(Esc)	Tutup pemilih font (Esc)	Đóng trình chọn phông chữ (Esc)
+搜索字体名称或英文族名	フォント名・英語のファミリー名を検索	글꼴 이름 또는 영문 패밀리명 검색	Cari nama atau keluarga font	Tìm tên phông chữ hoặc họ phông
+清空搜索	検索をクリア	검색 지우기	Hapus pencarian	Xóa tìm kiếm
+重新扫描系统字体与字体目录	システムフォントとフォルダーを再スキャン	시스템 글꼴 및 글꼴 폴더 다시 검색	Pindai ulang font sistem dan folder font	Quét lại phông chữ hệ thống và thư mục phông
+当前字体 · 实时预览	現在のフォント · ライブプレビュー	현재 글꼴 · 실시간 미리 보기	Font saat ini · Pratinjau langsung	Phông chữ hiện tại · Xem trước trực tiếp
+好音乐，	良い音楽に、	좋은 음악에	Musik yang bagus,	Nhạc hay,
+也要好字形。	良い文字を。	좋은 글꼴을.	font yang indah.	chữ cũng đẹp.
+中文与拉丁字形，随你选择。	CJK・ラテン文字もお好みで。	CJK와 라틴 글꼴을 선택하세요.	Pilih bentuk huruf CJK dan Latin.	Tùy chọn kiểu chữ CJK và Latinh.
+这款字体缺少中文，已用内置补齐。	不足する CJK 文字は内蔵フォントで補います。	빠진 CJK 문자는 내장 글꼴로 보완합니다.	Karakter CJK yang tidak tersedia memakai font bawaan.	Ký tự CJK bị thiếu sẽ dùng phông chữ tích hợp.
+点选即应用 · 无需重启	選択すると適用 · 再起動不要	선택 즉시 적용 · 재시작 불필요	Pilih untuk menerapkan · Tanpa mulai ulang	Chọn để áp dụng · Không cần khởi động lại
+好音乐，也要好字形。  Aa 0123	良い音楽に、良い文字を。  Aa 0123	좋은 음악에 좋은 글꼴을.  Aa 0123	Musik bagus, font indah.  Aa 0123	Nhạc hay, chữ đẹp.  Aa 0123
+正在扫描字体目录…  现有字体仍可选用	フォントをスキャン中… 既存フォントは選択できます	글꼴 검색 중… 기존 글꼴은 계속 선택할 수 있습니다	Memindai font… Font yang ada tetap dapat dipilih	Đang quét phông chữ… Vẫn có thể chọn phông hiện có
+可选字体 %d 款 · 点选即应用	%d 個のフォント · 選択すると適用	글꼴 %d개 · 선택 즉시 적용	%d font tersedia · Pilih untuk menerapkan	Có %d phông chữ · Chọn để áp dụng
+找到 %d 款字体 · 中文名与英文族名均可搜索	%d 個のフォントが見つかりました · 名前・ファミリー名で検索可能	글꼴 %d개 찾음 · 이름 및 패밀리명으로 검색 가능	%d font ditemukan · Cari berdasarkan nama atau keluarga	Tìm thấy %d phông chữ · Tìm theo tên hoặc họ phông
+没有找到这款字体	一致するフォントはありません	일치하는 글꼴이 없습니다	Font tidak ditemukan	Không tìm thấy phông chữ phù hợp
+字体正在路上	フォントを準備中	글꼴 준비 중	Menyiapkan font	Đang chuẩn bị phông chữ
+带上你喜欢的字体	好きなフォントを追加	좋아하는 글꼴 추가	Tambahkan font favorit	Thêm phông chữ yêu thích
+暂时没有可选字体	利用できるフォントはまだありません	아직 사용 가능한 글꼴이 없습니다	Belum ada font tersedia	Chưa có phông chữ khả dụng
+试试更短的名称，或切换到「全部」。	名前を短くするか「すべて」に切り替えてください。	더 짧은 이름을 입력하거나 전체로 전환하세요.	Coba nama yang lebih singkat atau pilih Semua.	Thử tên ngắn hơn hoặc chuyển sang Tất cả.
+选择字体文件导入，或打开字体目录。	フォントファイルをインポートするか、フォルダーを開いてください。	글꼴 파일을 가져오거나 글꼴 폴더를 여세요.	Impor file font atau buka folder font.	Nhập tệp phông chữ hoặc mở thư mục phông.
+扫描完成后自动更新，也可导入字体文件。	スキャン後に自動更新します。フォントファイルのインポートも可能です。	검색이 끝나면 자동 갱신됩니다. 글꼴 파일을 가져올 수도 있습니다.	Diperbarui setelah pemindaian. Anda juga bisa mengimpor file font.	Tự cập nhật khi quét xong. Bạn cũng có thể nhập tệp phông chữ.
+选择字体文件	フォントファイルを選択	글꼴 파일 선택	Pilih file font	Chọn tệp phông chữ
+字体目录	フォントフォルダー	글꼴 폴더	Folder font	Thư mục phông chữ
+恢复内置	内蔵フォントに戻す	내장 글꼴로 복원	Pulihkan font bawaan	Khôi phục phông chữ tích hợp
+当前使用：	使用中：	현재 글꼴: 	Font saat ini: 	Đang dùng: 
+内置字体	内蔵フォント	내장 글꼴	Font bawaan	Phông chữ tích hợp
+Noto Sans + Noto Sans CJK · 随 mod 打包	Noto Sans + Noto Sans CJK · 同梱	Noto Sans + Noto Sans CJK · 기본 제공	Noto Sans + Noto Sans CJK · Disertakan	Noto Sans + Noto Sans CJK · Đi kèm
+字体文件	フォントファイル	글꼴 파일	File font	Tệp phông chữ
+含中文	CJK 文字対応	CJK 지원	Mendukung CJK	Hỗ trợ CJK
+中文由内置补齐	CJK は内蔵フォントで補完	CJK는 내장 글꼴로 보완	CJK memakai font bawaan	CJK dùng phông chữ tích hợp
+ · 有粗体	 · 太字あり	 · 굵은 글꼴 지원	 · Mendukung tebal	 · Có chữ đậm
+ · 模拟粗体	 · 擬似太字	 · 모의 굵게	 · Tebal buatan	 · Đậm mô phỏng
+无中文（中文走内置字体）	CJK 非対応（内蔵フォントで補完）	CJK 미지원(내장 글꼴로 보완)	Tanpa CJK (memakai font bawaan)	Không có CJK (dùng phông tích hợp)
+ · 粗体由描边模拟	 · 輪郭線による擬似太字	 · 윤곽선으로 굵게 표현	 · Tebal disimulasikan dengan garis tepi	 · Mô phỏng chữ đậm bằng nét viền
+上次选的字体已经找不到了，先用内置字体	保存したフォントが見つかりません。内蔵フォントを使用します。	저장된 글꼴을 찾을 수 없어 내장 글꼴을 사용합니다.	Font tersimpan tidak ditemukan; memakai font bawaan.	Không tìm thấy phông chữ đã lưu; đang dùng phông tích hợp.
+上次选的字体读不出来，先用内置字体	保存したフォントを読み込めません。内蔵フォントを使用します。	저장된 글꼴을 읽을 수 없어 내장 글꼴을 사용합니다.	Font tersimpan tidak dapat dibaca; memakai font bawaan.	Không đọc được phông chữ đã lưu; đang dùng phông tích hợp.
+已回到内置字体	内蔵フォントに戻しました	내장 글꼴로 복원했습니다	Font bawaan dipulihkan	Đã khôi phục phông chữ tích hợp
+已打开系统文件选择框，请在窗口里挑一个字体文件	システムのファイル選択画面でフォントファイルを選んでください	시스템 파일 선택 창에서 글꼴 파일을 선택하세요	Pilih file font di dialog pemilihan file sistem	Chọn tệp phông chữ trong hộp thoại chọn tệp hệ thống
+没有选择字体文件	フォントファイルは選択されませんでした	글꼴 파일을 선택하지 않았습니다	Tidak ada file font yang dipilih	Chưa chọn tệp phông chữ
+正在加载 %s…	%s を読み込み中…	%s 불러오는 중…	Memuat %s…	Đang tải %s…
+已换成 %s	%s に変更しました	%s(으)로 변경했습니다	Beralih ke %s	Đã đổi sang %s
+已换成 %s（这款字体没有汉字，中文仍由内置字体绘制）	%s に変更しました（CJK は内蔵フォントを使用）	%s(으)로 변경했습니다(CJK는 내장 글꼴 사용)	Beralih ke %s (CJK memakai font bawaan)	Đã đổi sang %s (CJK dùng phông chữ tích hợp)
+无法读取字体 %s	フォント %s を読み込めません	글꼴 %s을(를) 읽을 수 없습니다	Tidak dapat membaca font %s	Không thể đọc phông chữ %s
+%s 不是能用的字体文件	%s は対応するフォントファイルではありません	%s은(는) 지원하는 글꼴 파일이 아닙니다	%s bukan file font yang didukung	%s không phải tệp phông chữ được hỗ trợ
+无法打开文件选择框；请把字体文件放进 %s 再刷新	選択画面を開けません。フォントを %s に入れて再スキャンしてください	파일 선택 창을 열 수 없습니다. 글꼴을 %s에 넣고 다시 검색하세요	Dialog file tidak tersedia; taruh font di %s lalu pindai ulang	Không mở được hộp chọn tệp; đặt phông chữ vào %s rồi quét lại
+枚举系统字体失败：	システムフォントを取得できません：	시스템 글꼴 목록 조회 실패: 	Gagal menampilkan font sistem: 	Không thể liệt kê phông chữ hệ thống: 
+导入失败：	インポート失敗：	가져오기 실패: 	Impor gagal: 	Nhập thất bại: 
+建不了目录 	フォルダーを作成できません：	폴더를 만들 수 없습니다: 	Tidak dapat membuat folder: 	Không thể tạo thư mục: 
+字体目录：	フォントフォルダー：	글꼴 폴더: 	Folder font: 	Thư mục phông chữ: 
+打不开目录，路径是 	フォルダーを開けません：	폴더를 열 수 없습니다: 	Tidak dapat membuka folder: 	Không thể mở thư mục: 
+%.1f 秒	%.1f 秒	%.1f초	%.1f dtk	%.1f giây
+重叠 %.1fs · 下一首将提前解码	%.1f 秒の重なり · 次の曲を事前デコード	%.1f초 겹침 · 다음 곡을 미리 디코딩	Tumpang tindih %.1f dtk · Lagu berikutnya didekode lebih awal	Chồng lấn %.1f giây · Giải mã trước bài tiếp theo
+此平台主要面向中国大陆；部分歌曲可能受地区、账号或订阅限制。	主に中国本土向けのサービスです。一部の曲には地域・アカウント・契約の制限があります。	주로 중국 본토를 대상으로 하는 서비스입니다. 일부 곡은 지역, 계정 또는 구독 제한이 있습니다.	Layanan ini terutama ditujukan untuk Tiongkok daratan. Sebagian lagu dibatasi wilayah, akun, atau langganan.	Dịch vụ này chủ yếu dành cho Trung Quốc đại lục. Một số bài hát bị giới hạn theo khu vực, tài khoản hoặc gói đăng ký.
+Spotify 提供搜索与歌单；播放通过其他音源匹配，可能找不到对应曲目。	Spotify は検索とプレイリストに対応します。再生は他の音源から照合するため、対応する曲が見つからない場合があります。	Spotify는 검색과 재생목록을 제공합니다. 재생은 다른 음원에서 일치하는 곡을 찾으며, 대응하는 곡이 없을 수 있습니다.	Spotify menyediakan pencarian dan daftar putar. Pemutaran memakai kecocokan dari sumber lain; sebagian lagu mungkin tidak ditemukan.	Spotify cung cấp tìm kiếm và danh sách phát. Khi phát sẽ tìm bài tương ứng từ nguồn khác; có thể không tìm thấy một số bài.
+完整播放取决于账号、订阅及可用播放引擎；部分内容可能仅提供试听。	全曲再生の可否はアカウント・契約・再生エンジンによります。一部は試聴のみです。	전체 재생은 계정, 구독 및 사용 가능한 재생 엔진에 따라 달라집니다. 일부 콘텐츠는 미리 듣기만 제공됩니다.	Pemutaran lengkap bergantung pada akun, langganan, dan mesin pemutar yang tersedia. Sebagian konten hanya menyediakan pratinjau.	Khả năng phát đầy đủ tùy thuộc tài khoản, gói đăng ký và bộ phát khả dụng. Một số nội dung chỉ cho nghe thử.
+可用性取决于当地网络与 YouTube 服务；部分歌曲可能需要登录。	利用状況はネットワークと YouTube によります。一部の曲はログインが必要です。	이용 가능 여부는 네트워크와 YouTube 서비스에 따라 달라집니다. 일부 곡은 로그인이 필요합니다.	Ketersediaan bergantung pada jaringan dan layanan YouTube. Sebagian lagu memerlukan login.	Khả năng sử dụng tùy thuộc mạng và dịch vụ YouTube. Một số bài hát cần đăng nhập.
+距离模式已暂停：进入同一世界后点击重新启用	距離モードは一時停止中です。同じワールドに入ってから再度有効にしてください。	거리 모드가 일시 중지되었습니다. 같은 월드에 들어간 후 다시 켜세요.	Mode jarak dijeda. Masuk ke dunia yang sama lalu aktifkan kembali.	Chế độ khoảng cách đã tạm dừng. Vào cùng thế giới rồi bật lại.
+房主版本不支持距离语音，请升级房主	ホストのバージョンは距離ボイスに非対応です。ホストを更新してください。	호스트 버전이 거리 음성을 지원하지 않습니다. 호스트를 업데이트하세요.	Versi host tidak mendukung suara jarak dekat. Perbarui host.	Phiên bản chủ phòng chưa hỗ trợ thoại theo khoảng cách. Hãy cập nhật chủ phòng.
+等待支持语音的一起听房间	ボイス対応のリスニングルームを待機中	음성을 지원하는 함께 듣기 방 대기 중	Menunggu ruang dengar bersama yang mendukung suara	Đang chờ phòng nghe chung hỗ trợ thoại
+已连接	接続済み	연결됨	Terhubung	Đã kết nối
+ · 麦克风开启	 · マイクオン	 · 마이크 켜짐	 · Mikrofon aktif	 · Micrô bật
+ · 麦克风关闭	 · マイクオフ	 · 마이크 꺼짐	 · Mikrofon nonaktif	 · Micrô tắt
+ · 音乐广播开启	 · 音楽配信オン	 · 음악 송출 켜짐	 · Siaran musik aktif	 · Phát nhạc bật
+语音设备或编解码器不可用，请检查设备后重新开启	音声デバイスまたはコーデックを利用できません。デバイスを確認してボイスを有効にし直してください。	음성 장치 또는 코덱을 사용할 수 없습니다. 장치를 확인한 후 음성을 다시 켜세요.	Perangkat suara atau codec tidak tersedia. Periksa perangkat lalu aktifkan suara kembali.	Thiết bị thoại hoặc bộ mã hóa không khả dụng. Kiểm tra thiết bị rồi bật lại thoại.
+房间语音已停止，请重新开启	ルームボイスが停止しました。有効にし直して再接続してください。	방 음성이 중지되었습니다. 다시 켜서 연결하세요.	Suara ruang berhenti. Aktifkan kembali untuk menyambung.	Thoại trong phòng đã dừng. Bật lại để kết nối.
+纯客户端 · 加入一起听直连／公网房间 · 无需服务器插件	クライアントのみ · 直接接続・公開リスニングルームに参加 · サーバープラグイン不要	클라이언트 전용 · 직결/공개 함께 듣기 방 참가 · 서버 플러그인 불필요	Khusus klien · Gabung ruang dengar langsung/publik · Tanpa plugin server	Chỉ phía máy khách · Tham gia phòng nghe trực tiếp/công khai · Không cần plugin máy chủ
+仅点击后打开；不会自动播放、登录或下载	選択したときだけ開きます。再生・ログイン・ダウンロードは自動実行しません。	선택할 때만 열립니다. 재생, 로그인, 다운로드를 자동으로 시작하지 않습니다.	Hanya dibuka saat dipilih. Tidak otomatis memutar, login, atau mengunduh.	Chỉ mở khi được chọn. Không tự phát nhạc, đăng nhập hay tải xuống.
+仅本机画面的闲置自动镜头；任何输入恢复玩家视角	ローカル画面の待機時カメラです。入力するとプレイヤー視点に戻ります。	내 화면에서만 작동하는 대기 카메라입니다. 입력하면 플레이어 시점으로 돌아갑니다.	Kamera saat tidak aktif, hanya di layar lokal. Input apa pun mengembalikan sudut pandang pemain.	Máy quay khi không thao tác, chỉ trên màn hình cục bộ. Mọi đầu vào sẽ trả về góc nhìn người chơi.
+地区／账号限制	地域・アカウント制限	지역/계정 제한	Batas wilayah/akun	Giới hạn khu vực/tài khoản
+播放态来源	再生状態の取得元	재생 상태 출처	Sumber status pemutaran	Nguồn trạng thái phát
+内置播放器	内蔵プレーヤー	내장 플레이어	Pemutar bawaan	Trình phát tích hợp
+系统播放器镜像	システムプレーヤー連携	시스템 플레이어 연동	Pencerminan pemutar sistem	Đồng bộ trình phát hệ thống
+系统媒体状态	システムメディアの状態	시스템 미디어 상태	Status media sistem	Trạng thái phương tiện hệ thống
+窗口自适应缩放	ウィンドウに合わせて拡大縮小	창 크기에 맞춰 조절	Sesuaikan skala dengan jendela	Tự điều chỉnh tỷ lệ theo cửa sổ
+播放器面板	プレーヤーパネル	플레이어 패널	Panel pemutar	Bảng trình phát
+桌面歌词	画面上の歌詞	화면 가사	Lirik di layar	Lời bài hát trên màn hình
+HUD 设置界面	HUD 設定画面	HUD 설정 화면	Panel pengaturan HUD	Bảng cài đặt HUD
+实时背景采集	背景をリアルタイム取得	실시간 배경 캡처	Tangkap latar langsung	Chụp nền trực tiếp
+背景采集分辨率	背景取得の解像度	배경 캡처 해상도	Resolusi tangkapan latar	Độ phân giải chụp nền
+自定义	カスタム	사용자 지정	Kustom	Tùy chỉnh
+关闭界面	画面を閉じる	화면 닫기	Tutup antarmuka	Đóng giao diện
+保留音乐缓存	音楽キャッシュを保持	음악 캐시 보관	Simpan cache musik	Giữ bộ nhớ đệm nhạc
+单曲循环	1曲リピート	한 곡 반복	Ulangi satu lagu	Lặp một bài
+列表循环	リストリピート	목록 반복	Ulangi daftar	Lặp danh sách
+顺序播放	順番に再生	순서대로 재생	Putar berurutan	Phát theo thứ tự
+随机播放	シャッフル再生	무작위 재생	Putar acak	Phát ngẫu nhiên
+智能混音	スマートミックス	스마트 믹싱	Pencampuran cerdas	Trộn nhạc thông minh
+场景声学	環境音響	환경 음향	Akustik lingkungan	Âm học môi trường
+3D 歌词	3D 歌詞	3D 가사	Lirik 3D	Lời bài hát 3D
+3D 字幕帧率	3D 歌詞のフレームレート	3D 가사 프레임 속도	Laju bingkai lirik 3D	Tốc độ khung hình lời 3D
+歌词样式	歌詞スタイル	가사 스타일	Gaya lirik	Kiểu lời bài hát
+歌词显示方式	歌詞の表示方式	가사 표시 방식	Tampilan lirik	Cách hiển thị lời bài hát
+世界定位 3D 歌词	ワールド固定 3D 歌詞	월드 고정 3D 가사	Lirik 3D di posisi dunia	Lời 3D cố định trong thế giới
+跟随视角的 3D 舞台	視点追従 3D ステージ	시점 추적 3D 무대	Panggung 3D mengikuti pandangan	Sân khấu 3D theo góc nhìn
+普通歌词 HUD	通常の歌詞 HUD	일반 가사 HUD	HUD lirik biasa	HUD lời bài hát thông thường
+3D 歌词样式	3D 歌詞スタイル	3D 가사 스타일	Gaya lirik 3D	Kiểu lời bài hát 3D
+3D 歌词大小	3D 歌詞の大きさ	3D 가사 크기	Ukuran lirik 3D	Kích thước lời 3D
+3D 歌词展开角度	3D 歌詞の展開角度	3D 가사 펼침 각도	Sudut bentangan lirik 3D	Góc trải lời 3D
+距离保持	距離を維持	거리 유지	Pertahankan jarak	Giữ khoảng cách
+朝向玩家	プレイヤーの方を向く	플레이어 방향으로 표시	Hadap pemain	Hướng về người chơi
+自动避让	自動回避	자동 회피	Hindari otomatis	Tự động tránh
+启用世界固定音源	ワールド固定スピーカーを有効化	월드 고정 음원 사용	Aktifkan pengeras suara dunia	Bật nguồn âm cố định trong thế giới
+放置／移除音源	スピーカーを配置・撤去	음원 배치/제거	Tempatkan/hapus sumber suara	Đặt/gỡ nguồn âm
+方块歌词遮挡	ブロックによる歌詞の遮蔽	블록에 의한 가사 가림	Penghalangan lirik oleh blok	Che lời bài hát bằng khối
+按周围 33 格立方快照的已知前方完整方块局部裁切，可遮住半个字；未知几何不建立遮罩。不是游戏深度缓冲，非完整方块形状仍为近似。	周囲33ブロック立方の既知の完全ブロックに合わせて歌詞を部分的に切り抜きます。文字の一部も隠せます。未知の形状は遮蔽せず、ゲームの深度バッファーは使いません。不完全なブロック形状は近似です。	주변 33블록 정육면체 스냅샷에서 확인된 전방의 완전한 블록에 따라 글자 일부를 가립니다. 알 수 없는 형상에는 마스크를 만들지 않습니다. 게임 깊이 버퍼가 아니며 불완전한 블록 모양은 근사치입니다.	Memotong sebagian lirik berdasarkan blok penuh di depan yang diketahui dalam cuplikan kubus 33 blok. Geometri tidak diketahui tidak membuat masker. Ini bukan depth buffer game; bentuk blok tidak penuh masih diperkirakan.	Cắt một phần lời theo khối đầy đủ đã biết ở phía trước trong ảnh chụp khối lập phương 33 ô. Hình học chưa biết không tạo mặt nạ. Không dùng bộ đệm độ sâu trò chơi; hình khối không đầy đủ vẫn là xấp xỉ.
+选择平面歌词、跟随视角舞台或世界定位歌词。世界模式离开有效世界画面即隐藏；下方可启用近似方块遮挡。	平面歌詞、視点追従ステージ、ワールド固定歌詞から選べます。ワールド表示は有効なワールド画面以外では非表示になります。下で近似ブロック遮蔽を有効にできます。	평면 가사, 시점 추적 무대 또는 월드 고정 가사를 선택합니다. 월드 모드는 유효한 월드 화면 밖에서 숨겨집니다. 아래에서 근사 블록 가림을 켤 수 있습니다.	Pilih lirik datar, panggung mengikuti pandangan, atau lirik di posisi dunia. Mode dunia disembunyikan di luar tampilan dunia aktif. Penghalangan blok perkiraan dapat diaktifkan di bawah.	Chọn lời phẳng, sân khấu theo góc nhìn hoặc lời cố định trong thế giới. Chế độ thế giới sẽ ẩn ngoài màn hình thế giới đang hoạt động. Có thể bật che bằng khối xấp xỉ bên dưới.
+切换麦克风	マイクのオン・オフ	마이크 전환	Alihkan mikrofon	Bật/tắt micrô
+切换拒听	受信・送信ミュートを切り替え	듣기 및 송출 중지 전환	Alihkan bisu penerimaan dan pengiriman	Bật/tắt chế độ ngừng nghe và truyền
+默认无绑定，支持组合键。拒听暂停接收、麦克风及音乐发送，解除后恢复原设置。	既定では未割り当てです。キーの組み合わせに対応します。ミュート中は受信・マイク・音楽送信を停止し、解除すると以前の設定に戻ります。	기본적으로 지정되지 않으며 조합 키를 지원합니다. 듣기 중지는 수신, 마이크 및 음악 전송을 일시 중지하고 해제하면 이전 설정으로 복원합니다.	Secara bawaan tidak terikat; mendukung kombinasi tombol. Mode bisu menghentikan penerimaan, mikrofon, dan siaran musik sementara, lalu memulihkan pengaturan saat dinonaktifkan.	Mặc định chưa gán phím, hỗ trợ tổ hợp phím. Chế độ này tạm dừng nhận âm, micrô và truyền nhạc; khi tắt sẽ khôi phục cài đặt trước đó.
+ 秒	 秒	초	 dtk	 giây
+ 分钟	 分	분	 mnt	 phút
+ 拍	 拍	박	 ketukan	 nhịp
+ 格	 ブロック	블록	 blok	 khối
+ 行	 行	줄	 baris	 dòng
+ 根	 本	개	 batang	 thanh
+下载中 	ダウンロード中 	다운로드 중 	Mengunduh 	Đang tải 
+自定义 	カスタム 	사용자 지정 	Kustom 	Tùy chỉnh 
+ 种	 種類	종	 efek	 hiệu ứng
+色相	色相	색상	Rona warna	Sắc màu
+预先下载下一首	次の曲を事前ダウンロード	다음 곡 미리 다운로드	Unduh lagu berikutnya lebih awal	Tải trước bài hát tiếp theo
+默认关闭。后台下载下一首；智能混音开启时也会在大小限制内补完当前歌曲供分析。关闭后不再自动预备，自动无缝混音也需开启此项。	既定ではオフです。次の曲をバックグラウンドでダウンロードします。スマートミックス時は容量制限内で現在の曲も分析用に補完します。オフにすると事前準備しません。自動シームレスミックスにはこの設定が必要です。	기본적으로 꺼져 있습니다. 다음 곡을 백그라운드에서 다운로드합니다. 스마트 믹싱을 켜면 용량 제한 내에서 현재 곡도 분석용으로 완성합니다. 끄면 자동 준비하지 않습니다. 자동 무간격 믹싱에도 이 설정이 필요합니다.	Nonaktif secara bawaan. Mengunduh lagu berikutnya di latar belakang. Saat pencampuran cerdas aktif, lagu saat ini juga dilengkapi untuk analisis sesuai batas ukuran. Jika nonaktif, tidak ada persiapan otomatis. Pencampuran otomatis tanpa jeda memerlukan opsi ini.	Mặc định tắt. Tải bài tiếp theo ở nền. Khi bật trộn nhạc thông minh, bài hiện tại cũng được tải đủ để phân tích trong giới hạn dung lượng. Tắt sẽ ngừng chuẩn bị tự động. Trộn tự động liền mạch cũng cần tùy chọn này.
+此位置还没有完整曲目缓存；可在临时文件页启用保留音乐缓存。	完全な曲のキャッシュはまだありません。「一時ファイル」で音楽キャッシュの保持を有効にできます。	이 위치에 완전한 곡 캐시가 없습니다. 임시 파일 페이지에서 음악 캐시 보관을 켤 수 있습니다.	Belum ada cache lagu lengkap di lokasi ini. Aktifkan Simpan cache musik pada halaman File sementara.	Vị trí này chưa có bộ nhớ đệm bài hát hoàn chỉnh. Có thể bật Giữ bộ nhớ đệm nhạc trong trang Tệp tạm thời.
+开启麦克风	マイクを有効化	마이크 켜기	Aktifkan mikrofon	Bật micrô
+默认关闭；需同时开启房间语音并加入房间才收音。建议使用耳机，未提供回声消除。	既定ではオフです。ルームボイスを有効にしてルームに参加した場合のみ録音します。エコー除去はないため、ヘッドホンを推奨します。	기본적으로 꺼져 있습니다. 방 음성을 켜고 방에 참가해야 녹음됩니다. 에코 제거 기능이 없으므로 헤드폰을 권장합니다.	Nonaktif secara bawaan. Mikrofon hanya merekam jika suara ruang aktif dan Anda sudah bergabung. Disarankan memakai headphone; peredam gema tidak tersedia.	Mặc định tắt. Chỉ thu âm khi đã bật thoại trong phòng và tham gia phòng. Nên dùng tai nghe; chưa có khử tiếng vọng.
+只放大麦克风。100%为原音量，收音较远可先试200%；也会放大环境噪声。即时生效并保存。	マイクだけを増幅します。100% が元の音量です。マイクが遠い場合は 200% を試してください。周囲のノイズも増幅されます。すぐに適用・保存します。	마이크만 증폭합니다. 100%는 원래 음량이며 마이크가 멀면 200%부터 시도하세요. 주변 소음도 커집니다. 즉시 적용되고 저장됩니다.	Hanya memperkuat mikrofon. 100% adalah volume asli; coba 200% jika mikrofon jauh. Kebisingan sekitar juga diperkuat. Langsung diterapkan dan disimpan.	Chỉ khuếch đại micrô. 100% là âm lượng gốc; có thể thử 200% nếu micrô ở xa. Tiếng ồn xung quanh cũng tăng. Áp dụng và lưu ngay.
+暂停收听、麦克风及音乐送出；解除后恢复原开关。快捷键可在 ModMenuBE 普通设置绑定。	受信・マイク・音楽送信を一時停止し、解除すると以前の設定に戻します。ショートカットは ModMenuBE の通常設定で割り当てられます。	수신, 마이크 및 음악 전송을 일시 중지하고 해제 시 이전 설정으로 복원합니다. ModMenuBE 일반 설정에서 단축키를 지정할 수 있습니다.	Jeda penerimaan, mikrofon, dan siaran musik; pengaturan sebelumnya dipulihkan saat dinonaktifkan. Atur pintasan di pengaturan umum ModMenuBE.	Tạm dừng nghe, micrô và truyền nhạc; khi tắt sẽ khôi phục trạng thái trước. Có thể gán phím tắt trong cài đặt thông thường của ModMenuBE.
+麦克风输入装置	マイク入力デバイス	마이크 입력 장치	Perangkat input mikrofon	Thiết bị đầu vào micrô
+默认跟随系统；选择装置不会自动开麦。装置不可用时不会偷偷切到其他麦克风。	既定ではシステム設定に従います。デバイスの選択だけでマイクはオンになりません。利用できない場合も別のマイクに自動変更しません。	기본값은 시스템을 따릅니다. 장치를 선택해도 마이크가 자동으로 켜지지 않습니다. 사용할 수 없어도 다른 마이크로 자동 변경하지 않습니다.	Secara bawaan mengikuti sistem. Memilih perangkat tidak otomatis menyalakan mikrofon. Perangkat yang tidak tersedia tidak diganti diam-diam dengan mikrofon lain.	Mặc định theo hệ thống. Chọn thiết bị không tự bật micrô. Khi không khả dụng sẽ không tự chuyển sang micrô khác.
+耳机／喇叭输出装置	ヘッドホン・スピーカー出力デバイス	헤드폰/스피커 출력 장치	Perangkat output headphone/pengeras suara	Thiết bị đầu ra tai nghe/loa
+插拔耳机或麦克风后重新列出；不会开启收音。	ヘッドホンやマイクの接続・取り外し後に一覧を更新します。録音は開始しません。	헤드폰이나 마이크를 연결 또는 해제한 후 목록을 갱신합니다. 녹음을 시작하지 않습니다.	Muat ulang daftar setelah memasang atau melepas perangkat. Tidak memulai perekaman.	Làm mới danh sách sau khi cắm hoặc rút tai nghe hay micrô. Không bắt đầu thu âm.
+调整发送的麦克风与音乐音量。	送信するマイクと音楽の音量を調整します。	전송하는 마이크와 음악 음량을 조절합니다.	Atur volume mikrofon dan musik yang dikirim.	Điều chỉnh âm lượng micrô và nhạc được truyền.
+歌词带光晕。晕与字分离渲染：光晕加色混合真正照亮背景，字保持锐利。	歌詞にグローを付けます。グローと文字は別々に描画します。加算合成で背景を照らし、文字の輪郭は鮮明に保ちます。	가사에 빛 번짐을 추가합니다. 빛과 글자를 따로 그려 가산 합성으로 배경을 밝히고 글자는 선명하게 유지합니다.	Tambahkan cahaya pada lirik. Cahaya dan teks dirender terpisah: pencampuran aditif menerangi latar sementara teks tetap tajam.	Thêm quầng sáng cho lời bài hát. Quầng sáng và chữ được vẽ riêng: hòa trộn cộng làm sáng nền trong khi chữ vẫn sắc nét.
+YouTube · 网络代理	YouTube · ネットワークプロキシ	YouTube · 네트워크 프록시	YouTube · Proksi jaringan	YouTube · Proxy mạng
+代理地址	プロキシアドレス	프록시 주소	Alamat proksi	Địa chỉ proxy
+YouTube · 登录	YouTube · ログイン	YouTube · 로그인	YouTube · Masuk	YouTube · Đăng nhập
+粘贴 Cookie	Cookie を貼り付け	쿠키 붙여넣기	Tempel cookie	Dán cookie
+填入剪贴板	クリップボードから貼り付け	클립보드에서 붙여넣기	Tempel dari papan klip	Dán từ bộ nhớ tạm
+剪贴板是空的	クリップボードは空です	클립보드가 비어 있습니다	Papan klip kosong	Bộ nhớ tạm trống
+浏览器登录中…	ブラウザでログイン中…	브라우저 로그인 중…	Masuk melalui browser…	Đang đăng nhập bằng trình duyệt…
+正在验证…	確認中…	확인 중…	Memverifikasi…	Đang xác minh…
+验证并登录	確認してログイン	확인 후 로그인	Verifikasi dan masuk	Xác minh và đăng nhập
+现在本来就是未登录状态	すでにログアウトしています	이미 로그아웃 상태입니다	Anda sudah keluar	Bạn chưa đăng nhập
+请先粘贴 Cookie	先に Cookie を貼り付けてください	먼저 쿠키를 붙여넣으세요	Tempel cookie terlebih dahulu	Vui lòng dán cookie trước
+正在验证 Cookie…	Cookie を確認中…	쿠키 확인 중…	Memverifikasi cookie…	Đang xác minh cookie…
+Cookie 登录失败：	Cookie ログイン失敗：	쿠키 로그인 실패: 	Gagal masuk dengan cookie: 	Đăng nhập bằng cookie thất bại: 
+已登录：	ログイン済み：	로그인됨: 	Sudah masuk: 	Đã đăng nhập: 
+Spotify · 登录	Spotify · ログイン	Spotify · 로그인	Spotify · Masuk	Spotify · Đăng nhập
+保存 Client ID	Client ID を保存	Client ID 저장	Simpan Client ID	Lưu Client ID
+等待授权…	認証待ち…	인증 대기 중…	Menunggu otorisasi…	Đang chờ cấp quyền…
+打开浏览器授权	ブラウザで認証	브라우저에서 인증	Beri izin di browser	Cấp quyền trong trình duyệt
+请先粘贴 Client ID	先に Client ID を貼り付けてください	먼저 Client ID를 붙여넣으세요	Tempel Client ID terlebih dahulu	Vui lòng dán Client ID trước
+ 被占用？）：	 が使用中の可能性）：	 사용 중일 수 있음): 	 mungkin sedang digunakan): 	 có thể đang được sử dụng): 
+授权失败：	認証失敗：	인증 실패: 	Otorisasi gagal: 	Cấp quyền thất bại: 
+启用 YouTube 代理	YouTube プロキシを有効化	YouTube 프록시 사용	Aktifkan proksi YouTube	Bật proxy YouTube
+保存并启用	保存して有効化	저장 및 활성화	Simpan dan aktifkan	Lưu và bật
+关闭并清空	無効にして消去	비활성화 및 지우기	Nonaktifkan dan hapus	Tắt và xóa
+灰色歌曲解灰	再生できない曲の代替音源を探す	재생 불가 곡의 대체 소스 찾기	Cari sumber lain untuk lagu yang tidak tersedia	Tìm nguồn khác cho bài hát không khả dụng
+跨平台自动换源	音楽サービス間で音源を自動照合	플랫폼 간 음원 자동 매칭	Pencocokan sumber otomatis	Tự động khớp nguồn nhạc
+使用中	使用中	사용 중	Aktif	Đang sử dụng
+已切换到「	切り替え先：「	전환됨: 「	Beralih ke 「	Đã chuyển sang 「
+」内容源	」の音源	」 소스	」 sebagai sumber	」 làm nguồn
+已关闭 GD音乐台 内容源	GD Music 音源を無効にしました	GD Music 소스를 비활성화했습니다	Sumber GD Music dinonaktifkan	Đã tắt nguồn GD Music
+已导入的脚本	インポート済みスクリプト	가져온 스크립트	Skrip yang diimpor	Tập lệnh đã nhập
+已导入的脚本（	インポート済みスクリプト（	가져온 스크립트 (	Skrip yang diimpor (	Tập lệnh đã nhập (
+运行状态	実行状態	실행 상태	Status eksekusi	Trạng thái chạy
+脚本权限	スクリプト権限	스크립트 권한	Izin skrip	Quyền tập lệnh
+从文件导入	ファイルからインポート	파일에서 가져오기	Impor dari berkas	Nhập từ tệp
+从剪贴板导入	クリップボードからインポート	클립보드에서 가져오기	Impor dari papan klip	Nhập từ bộ nhớ tạm
+从网址导入	URL からインポート	URL에서 가져오기	Impor dari URL	Nhập từ URL
+重新加载	再読み込み	다시 불러오기	Muat ulang	Tải lại
+导入	インポート	가져오기	Impor	Nhập
+已导入 	インポート済み：	가져옴: 	Diimpor: 	Đã nhập: 
+ 个脚本 · 当前未启用	 個のスクリプト · 有効なものはありません	개 스크립트 · 활성화된 항목 없음	 skrip · Tidak ada yang aktif	 tập lệnh · Chưa bật tập lệnh nào
+已启用 · 	有効 · 	활성화됨 · 	Aktif · 	Đã bật · 
+正在加载	読み込み中	불러오는 중	Memuat	Đang tải
+未命名脚本	無題のスクリプト	이름 없는 스크립트	Skrip tanpa judul	Tập lệnh chưa đặt tên
+转译器	トランスパイラー	트랜스파일러	Transpiler	Trình chuyển đổi mã
+正在准备脚本转译器	スクリプト変換ツールを準備中	스크립트 변환기 준비 중	Menyiapkan transpiler skrip	Đang chuẩn bị trình chuyển đổi tập lệnh
+已选中脚本，等待加载	スクリプトを選択済み、読み込み待ち	스크립트 선택됨, 불러오기 대기 중	Skrip dipilih; menunggu dimuat	Đã chọn tập lệnh, đang chờ tải
+已就绪 · 可解析 	準備完了 · 対応：	준비 완료 · 처리 가능: 	Siap · Dapat memproses: 	Sẵn sàng · Có thể xử lý: 
+ · 已转译为 ES5	 · ES5 に変換済み	 · ES5로 변환됨	 · Dikonversi ke ES5	 · Đã chuyển đổi sang ES5
+正在转译并执行脚本…	スクリプトを変換して実行中…	스크립트 변환 및 실행 중…	Mengonversi dan menjalankan skrip…	Đang chuyển đổi và chạy tập lệnh…
+加载失败：	読み込み失敗：	불러오기 실패: 	Gagal memuat: 	Tải thất bại: 
+已停止	停止済み	중지됨	Dihentikan	Đã dừng
+已登录 · 	ログイン済み · 	로그인됨 · 	Sudah masuk · 	Đã đăng nhập · 
+波点音乐	Bodian Music	Bodian Music	Bodian Music	Bodian Music
+汽水音乐	Qishui Music	Qishui Music	Qishui Music	Qishui Music
+打开播放器 / Player	プレーヤーを開く	플레이어 열기	Buka pemutar	Mở trình phát
+HUD 编辑 / Edit HUD	HUD エディター	HUD 편집	Edit HUD	Chỉnh sửa HUD
+预设管理 / Presets	プリセット管理	프리셋 관리	Kelola preset	Quản lý thiết lập sẵn
+迷你播放器 / Mini player	ミニプレーヤー	미니 플레이어	Pemutar mini	Trình phát thu nhỏ
+岛内搜索 / Island search	アイランド内検索	아일랜드 검색	Pencarian dalam Island	Tìm kiếm trong Island
+关闭 / Close	閉じる	닫기	Tutup	Đóng
+返回播放器 / Back	プレーヤーに戻る	플레이어로 돌아가기	Kembali ke pemutar	Quay lại trình phát
+播放器工具 / Player tools	プレーヤーツール	플레이어 도구	Alat pemutar	Công cụ trình phát
+整体缩放	全体の拡大率	전체 배율	Skala keseluruhan	Tỷ lệ toàn bộ
+歌曲信息	楽曲情報	곡 정보	Informasi lagu	Thông tin bài hát
+游戏内显示	ゲーム内に表示	게임 내 표시	Tampilkan dalam game	Hiển thị trong trò chơi
+播放器内显示	プレーヤー内に表示	플레이어 내 표시	Tampilkan dalam pemutar	Hiển thị trong trình phát
+无	なし	없음	Tidak ada	Không có
+电影黑边	シネマ用黒帯	영화 화면 검은 띠	Bilah hitam sinematik	Dải đen điện ảnh
+信息卡背景	楽曲カードの背景	곡 정보 카드 배경	Latar kartu lagu	Nền thẻ bài hát
+播放器主题	プレーヤーテーマ	플레이어 테마	Tema pemutar	Chủ đề trình phát
+封面取色	カバー画像から取得	앨범 아트에서 추출	Ambil warna sampul	Lấy màu từ ảnh bìa
+封面代表色	カバー画像の代表色	앨범 아트 대표 색상	Palet warna sampul	Bảng màu ảnh bìa
+封面渐变	カバー画像のグラデーション	앨범 아트 그라데이션	Gradien sampul	Chuyển màu ảnh bìa
+主页	ホーム	홈	Beranda	Trang chủ
+排行榜	ランキング	인기 차트	Tangga lagu	Bảng xếp hạng
+刷新	更新	새로 고침	Segarkan	Làm mới
+清空	消去	비우기	Kosongkan	Xóa hết
+开	オン	켜짐	Aktif	Bật
+关	オフ	꺼짐	Nonaktif	Tắt
+未在播放	再生していません	재생 중 아님	Tidak sedang diputar	Không phát nhạc
+下一首播放	次に再生	다음에 재생	Putar berikutnya	Phát tiếp theo
+下一首播放列表	次の再生キュー	다음 재생 대기열	Berikutnya	Phát tiếp theo
+下一首播放列表 · 待播 	次の再生キュー · 待機中：	다음 재생 대기열 · 대기 중: 	Berikutnya · dalam antrean: 	Phát tiếp theo · đang chờ: 
+ 首	 曲	곡	 lagu	 bài hát
+ 首曲目	 曲	곡	 lagu	 bài hát
+ 首 / 	 曲 / 	곡 / 	 lagu / 	 bài hát / 
+播放顺序：	再生順：	재생 순서: 	Urutan pemutaran: 	Thứ tự phát: 
+音质 · 	音質 · 	음질 · 	Kualitas audio · 	Chất lượng âm thanh · 
+准备播放 · 	再生準備中 · 	재생 준비 중 · 	Menyiapkan pemutaran · 	Đang chuẩn bị phát · 
+ · 原曲继续播放	 · 再生中の曲は継続します	 · 현재 곡은 계속 재생됩니다	 · lagu saat ini terus diputar	 · bài hát hiện tại vẫn tiếp tục phát
+这首歌没有「	この曲には「	이 곡에는 「	Lagu ini tidak memiliki 「	Bài hát này không có 「
+已移除「	削除済み：「	제거됨: 「	Dihapus: 「	Đã loại bỏ 「
+已删除「	削除済み：「	삭제됨: 「	Dihapus: 「	Đã xóa 「
+」及其 	」とその曲：	」 및 포함된 곡: 	」 beserta 	」 cùng với 
+切歌恢复为原有的直接切换	直接の曲切り替えに戻しました	즉시 곡 전환으로 복원했습니다	Peralihan lagu langsung dipulihkan	Đã khôi phục chuyển bài trực tiếp
+需要登录酷狗音乐	Kugou Music へのログインが必要です	Kugou Music 로그인이 필요합니다	Harus masuk ke Kugou Music	Cần đăng nhập Kugou Music
+控件悬停	コントロールのホバー色	컨트롤 호버 색상	Warna kontrol saat disorot	Màu điều khiển khi rê chuột
+强调色	アクセントカラー	강조색	Warna aksen	Màu nhấn
+强调悬停	アクセントのホバー色	강조 호버 색상	Warna aksen saat disorot	Màu nhấn khi rê chuột
+描边	輪郭線	테두리	Garis tepi	Đường viền
+字幕	字幕	자막	Subtitle	Phụ đề
+音乐音量	音楽の音量	음악 볼륨	Volume musik	Âm lượng nhạc
+单曲	楽曲	곡	Lagu	Bài hát
+整个队列	再生キュー	재생 대기열	Antrean	Hàng đợi
+下一首快捷键	次の曲のショートカット	다음 곡 단축키	Pintasan lagu berikutnya	Phím tắt bài tiếp theo
+上一首快捷键	前の曲のショートカット	이전 곡 단축키	Pintasan lagu sebelumnya	Phím tắt bài trước
+打开迷你播放器	ミニプレーヤーを開く	미니 플레이어 열기	Buka pemutar mini	Mở trình phát thu nhỏ
+打开 HUD 编辑器	HUD エディターを開く	HUD 편집기 열기	Buka editor HUD	Mở trình chỉnh sửa HUD
+打开播放器	プレーヤーを開く	플레이어 열기	Buka pemutar	Mở trình phát
+HUD 编辑	HUD エディター	HUD 편집	Edit HUD	Chỉnh sửa HUD
+关闭	オフ	꺼짐	Nonaktif	Tắt
+开启	オン	켜짐	Aktif	Bật
+播放列表	再生キュー	재생 대기열	Antrean	Hàng đợi
+首页	ホーム	홈	Beranda	Trang chủ
+常用	一般	일반	Umum	Chung
+歌曲信息栏	楽曲情報	곡 정보	Informasi lagu	Thông tin bài hát
+管理模板预设	プリセット管理	프리셋 관리	Kelola preset	Quản lý thiết lập sẵn
+不限制	無制限	제한 없음	Tanpa batas	Không giới hạn
+再取一次	再読み込み	다시 불러오기	Muat ulang	Tải lại
+通用	基本設定	기본 설정	Pengaturan umum	Cài đặt chung
+3D歌词 缩放	3D 歌詞の大きさ	3D 가사 크기	Ukuran lirik 3D	Kích thước lời 3D
+開啟播放器	プレーヤーを開く	플레이어 열기	Buka pemutar	Mở trình phát
+預設管理	プリセット管理	프리셋 관리	Kelola preset	Quản lý thiết lập sẵn
+島內搜尋	アイランド内検索	아일랜드 검색	Pencarian dalam Island	Tìm kiếm trong Island
+动态封面	動くカバー画像	움직이는 앨범 아트	Sampul animasi	Ảnh bìa động
+苍蓝	スカイブルー	하늘색	Biru langit	Xanh da trời
+翠绿	エメラルドグリーン	에메랄드색	Hijau zamrud	Xanh ngọc lục bảo
+桌面歌词样式	画面歌詞のスタイル	화면 가사 스타일	Gaya lirik di layar	Kiểu lời bài hát trên màn hình
+灵动岛样式	アイランドのスタイル	아일랜드 스타일	Gaya Island	Kiểu Island
+频谱配色	スペクトラムの配色	스펙트럼 색상	Warna spektrum	Màu phổ âm thanh
+显示开关	表示の切り替え	표시 설정	Pengaturan tampilan	Cài đặt hiển thị
+常用样式	標準スタイル	일반 스타일	Gaya umum	Kiểu thông dụng
+当前行	現在の行	현재 줄	Baris saat ini	Dòng hiện tại
+其它行	その他の行	다른 줄	Baris lain	Các dòng khác
+普通歌词颜色	非アクティブ行の色	비활성 가사 색상	Warna lirik tidak aktif	Màu lời chưa phát
+普通歌词特效	非アクティブ行の効果	비활성 가사 효과	Efek lirik tidak aktif	Hiệu ứng lời chưa phát
+逐字效果	単語ごとの効果	단어별 효과	Efek per kata	Hiệu ứng từng từ
+发光	発光	발광	Cahaya	Phát sáng
+排版与滚动	配置とスクロール	배치 및 스크롤	Tata letak dan gulir	Bố cục và cuộn
+边缘淡出	端のフェード	가장자리 페이드	Pudar di tepi	Làm mờ ở mép
+位置与形态	位置と形状	위치 및 모양	Posisi dan bentuk	Vị trí và hình dạng
+文字	テキスト	텍스트	Teks	Văn bản
+回屏保持	画面内に保持	화면 내 유지	Tetap di layar	Giữ trong màn hình
+不沉入地面	地面より上に保持	지면 위에 유지	Tetap di atas tanah	Giữ trên mặt đất
+逐字点亮	単語ごとのハイライト	단어별 강조	Sorotan per kata	Làm sáng từng từ
+整行淡入	行全体のフェードイン	줄 전체 페이드 인	Pudar masuk satu baris	Hiện dần cả dòng
+自动提取	自動抽出	자동 추출	Ekstrak otomatis	Tự động trích xuất
+现代化渲染	新方式の描画	최신 렌더링	Rendering modern	Kết xuất hiện đại
+文字颜色	文字色	글자 색상	Warna teks	Màu chữ
+关键字染色	キーワードの色	키워드 색상	Warna kata kunci	Màu từ khóa
+渲染画质	描画品質	렌더링 품질	Kualitas rendering	Chất lượng kết xuất
+发光形态	発光スタイル	발광 스타일	Gaya cahaya	Kiểu phát sáng
+辉光	ブルーム	블룸	Bloom	Quầng sáng
+发光质量	発光品質	발광 품질	Kualitas cahaya	Chất lượng phát sáng
+发光颜色	発光色	발광 색상	Warna cahaya	Màu phát sáng
+跟随字色	文字色に合わせる	글자 색상 따르기	Ikuti warna teks	Theo màu chữ
+面板与卡片	パネルとカード	패널 및 카드	Panel dan kartu	Bảng và thẻ
+样式与大小	スタイルとサイズ	스타일 및 크기	Gaya dan ukuran	Kiểu và kích thước
+毛玻璃卡片	すりガラス風カード	반투명 유리 카드	Kartu kaca buram	Thẻ kính mờ
+踩点描边	ビートに合わせた輪郭線	비트 테두리	Garis tepi sesuai ketukan	Viền theo nhịp
+下载灵动岛	ダウンロードアイランド	다운로드 아일랜드	Island unduhan	Island tải xuống
+音乐卡 · 显示歌词	音楽カード · 歌詞を表示	음악 카드 · 가사 표시	Kartu musik · tampilkan lirik	Thẻ nhạc · hiện lời bài hát
+可交互展开	操作して展開	조작 시 펼치기	Perluas secara interaktif	Mở rộng khi tương tác
+展开方式	展開方法	펼치기 방식	Cara memperluas	Cách mở rộng
+通知	通知	알림	Notifikasi	Thông báo
+辅助通知	追加通知	추가 알림	Notifikasi tambahan	Thông báo bổ sung
+常驻内容	常時表示する内容	항상 표시할 내용	Konten tetap	Nội dung luôn hiển thị
+常驻灵动岛	アイランドを常に表示	아일랜드 항상 표시	Selalu tampilkan Island	Luôn hiện Island
+常驻 · 帧率	常時表示 · フレームレート	항상 표시 · 프레임 속도	Konten tetap · FPS	Luôn hiện · FPS
+常驻 · 延迟	常時表示 · 遅延	항상 표시 · 지연 시간	Konten tetap · latensi	Luôn hiện · độ trễ
+常驻 · 时间	常時表示 · 時刻	항상 표시 · 시간	Konten tetap · jam	Luôn hiện · đồng hồ
+常驻 · 正在播放	常時表示 · 再生中の曲	항상 표시 · 재생 중인 곡	Konten tetap · sedang diputar	Luôn hiện · đang phát
+常驻 · 轮换显示	常時表示 · ページ切り替え	항상 표시 · 페이지 순환	Konten tetap · ganti halaman	Luôn hiện · luân phiên
+场景声学总开关	シーン音響を有効化	장면 음향 사용	Aktifkan akustik lingkungan	Bật âm học môi trường
+水面之下	水中	수중	Bawah air	Dưới nước
+封闭空间	閉鎖空間	밀폐 공간	Ruang tertutup	Không gian kín
+降水天气	雨と雪	비와 눈	Hujan dan salju	Mưa và tuyết
+声场强度	音響効果の強さ	음향 효과 강도	Kekuatan akustik	Cường độ âm học
+失焦压低音乐	非アクティブ時に音量を下げる	비활성 창에서 음악 줄이기	Kecilkan musik saat tidak fokus	Giảm nhạc khi mất tiêu điểm
+压低到	下げた後の音量	줄인 볼륨	Turunkan ke	Giảm xuống
+无缝切换	シームレスな曲切り替え	끊김 없는 곡 전환	Peralihan mulus	Chuyển bài liền mạch
+处理方案	ミキシングエンジン	믹싱 엔진	Mesin mixing	Bộ xử lý trộn nhạc
+进阶模式	詳細モード	고급 모드	Mode lanjutan	Chế độ nâng cao
+智能动态均衡	適応型ダイナミック EQ	적응형 다이내믹 EQ	EQ dinamis adaptif	EQ động thích ứng
+切点标记	切り替え位置のマーカー	전환 지점 표시	Penanda titik transisi	Dấu điểm chuyển bài
+原版重叠时长	標準の重なり時間	기본 겹침 시간	Durasi tumpang tindih asli	Thời lượng chồng lấp gốc
+跳过前奏	イントロをスキップ	전주 건너뛰기	Lewati intro	Bỏ qua đoạn mở đầu
+小节对齐	小節の位置を合わせる	마디 정렬	Selaraskan birama	Căn theo ô nhịp
+低频交换	低音の入れ替え	저음 교체	Pertukaran bas	Hoán đổi âm trầm
+去人声淡入	ボーカルなしでフェードイン	보컬 없이 페이드 인	Fade masuk instrumental	Hiện dần nhạc không lời
+节奏锁定	テンポを固定	템포 고정	Kunci tempo	Khóa nhịp độ
+音高跳跃	音程を即座に合わせる	음높이 즉시 맞춤	Sesuaikan nada langsung	Khớp cao độ tức thì
+模型推理状态	モデル解析の状態	모델 분석 상태	Status analisis model	Trạng thái phân tích mô hình
+挂机多久启动	操作停止から開始まで	유휴 후 시작 지연	Jeda saat diam	Thời gian chờ khi không thao tác
+切换频率	カットの頻度	장면 전환 빈도	Frekuensi pergantian sudut	Tần suất chuyển cảnh
+最短镜头	カットの最短時間	최소 장면 길이	Durasi adegan minimum	Thời lượng cảnh tối thiểu
+运镜速度	カメラの速度	카메라 속도	Kecepatan kamera	Tốc độ máy quay
+追踪柔度	追従の滑らかさ	추적 부드러움	Kehalusan pelacakan	Độ mượt bám theo
+环境镜头比例	風景カットの割合	풍경 장면 비율	Rasio adegan lingkungan	Tỷ lệ cảnh môi trường
+隐藏 HUD	HUD を隠す	HUD 숨기기	Sembunyikan HUD	Ẩn HUD
+转场效果	画面切り替え効果	장면 전환 효과	Efek transisi	Hiệu ứng chuyển cảnh
+硬切	カット	즉시 전환	Potong langsung	Cắt trực tiếp
+黑淡	黒へフェード	검은색으로 페이드	Pudar ke hitam	Mờ dần sang đen
+白淡	白へフェード	흰색으로 페이드	Pudar ke putih	Mờ dần sang trắng
+横擦	横ワイプ	가로 와이프	Usap horizontal	Quét ngang
+竖擦	縦ワイプ	세로 와이프	Usap vertikal	Quét dọc
+光圈	アイリス	아이리스	Iris	Mống mắt
+全部随机	すべてランダム	모두 무작위	Acak semua	Ngẫu nhiên tất cả
+距离音讯	近距離音声	근접 음성	Audio jarak dekat	Âm thanh theo khoảng cách
+传送距离	送信距離	전송 거리	Jarak transmisi	Phạm vi truyền
+刷新音频装置	音声デバイスを更新	오디오 장치 새로 고침	Segarkan perangkat audio	Làm mới thiết bị âm thanh
+发送音量	送信音量	송출 볼륨	Volume kirim	Âm lượng gửi
+接收音量	受信音量	수신 볼륨	Volume terima	Âm lượng nhận
+立即清理	今すぐ削除	지금 정리	Bersihkan sekarang	Dọn ngay
+没有找到	見つかりません	찾을 수 없음	Tidak ditemukan	Không tìm thấy
+高品质	高音質	고음질	Kualitas tinggi	Chất lượng cao
+极高	最高音質	최고 음질	Sangat tinggi	Rất cao
+高清环绕	高音質サラウンド	고음질 서라운드	Surround HD	Âm thanh vòm HD
+沉浸音质	臨場感のある音質	몰입형 음질	Imersif	Âm thanh đắm chìm
+母带	マスター音源	마스터 음원	Master	Bản thu gốc
+当前主题	現在のテーマ	현재 테마	Tema saat ini	Chủ đề hiện tại
+封面跟随	カバー画像に合わせる	앨범 아트 따르기	Ikuti sampul	Theo ảnh bìa
+主题色	テーマカラー	테마 색상	Warna tema	Màu chủ đề
+内置头像	標準のアバター	기본 아바타	Avatar bawaan	Ảnh đại diện tích hợp
+歌词显示	歌詞の表示	가사 표시	Tampilan lirik	Hiển thị lời bài hát
+未到行模糊	未再生の行をぼかす	예정된 줄 흐리게	Buramkan baris mendatang	Làm mờ dòng sắp tới
+静态	静止	정적	Statis	Tĩnh
+动态	アニメーション	동적	Animasi	Động
+歌词同步	歌詞の同期	가사 동기화	Sinkronisasi lirik	Đồng bộ lời bài hát
+歌词来源	歌詞の提供元	가사 소스	Sumber lirik	Nguồn lời bài hát
+重新匹配	再照合	다시 매칭	Cocokkan ulang	Khớp lại
+元素取色	要素の色を取得	요소 색상 추출	Ambil warna elemen	Lấy màu phần tử
+颜色数量	色数	색상 수	Jumlah warna	Số màu
+时间偏移	タイミングの補正	시간 오프셋	Offset waktu	Độ lệch thời gian
+静态（省电）	静止（省電力）	정적 (절전)	Statis (hemat daya)	Tĩnh (tiết kiệm điện)
+恢复全部默认	すべて標準に戻す	모든 기본값 복원	Pulihkan semua bawaan	Khôi phục tất cả mặc định
+仅播放页动态	再生画面のみアニメーション	재생 페이지에서만 애니메이션	Animasi hanya di halaman pemutar	Chỉ tạo động trên trang phát
+颜色来源	色の取得元	색상 소스	Sumber warna	Nguồn màu
+封面与主题	カバー画像とテーマ	앨범 아트 및 테마	Sampul dan tema	Ảnh bìa và chủ đề
+仅封面取色	カバー画像の色のみ	앨범 아트 색상만	Warna sampul saja	Chỉ màu ảnh bìa
+封面	カバー画像	앨범 아트	Sampul	Ảnh bìa
+色阶数量	階調数	색상 단계 수	Jumlah tingkat warna	Số mức màu
+色彩色散	色収差	색수차	Aberasi kromatik	Quang sai màu
+列表为空	リストは空です	목록이 비어 있습니다	Daftar kosong	Danh sách trống
+未选中	未選択	선택 안 됨	Belum dipilih	Chưa chọn
+水平居中	水平方向の中央	가로 가운데 정렬	Tengahkan horizontal	Căn giữa theo chiều ngang
+复位	リセット	초기화	Atur ulang	Đặt lại
+拖动可调整顺序	ドラッグして並べ替え	드래그하여 순서 변경	Seret untuk mengurutkan	Kéo để đổi thứ tự
+64 根	64 本	64 개	64 batang	64 thanh
+96 根	96 本	96 개	96 batang	96 thanh
+128 根	128 本	128 개	128 batang	128 thanh
+160 根	160 本	160 개	160 batang	160 thanh
+192 根	192 本	192 개	192 batang	192 thanh
+10 秒	10 秒	10 초	10 dtk	10 giây
+30 秒	30 秒	30 초	30 dtk	30 giây
+60 秒	60 秒	60 초	60 dtk	60 giây
+2 分钟	2 分	2 분	2 mnt	2 phút
+5 分钟	5 分	5 분	5 mnt	5 phút
+10 分钟	10 分	10 분	10 mnt	10 phút
+2 拍	2 拍	2 박	2 ketukan	2 nhịp
+4 拍	4 拍	4 박	4 ketukan	4 nhịp
+8 拍	8 拍	8 박	8 ketukan	8 nhịp
+16 拍	16 拍	16 박	16 ketukan	16 nhịp
+1 秒	1 秒	1 초	1 dtk	1 giây
+2 秒	2 秒	2 초	2 dtk	2 giây
+3 秒	3 秒	3 초	3 dtk	3 giây
+5 秒	5 秒	5 초	5 dtk	5 giây
+8 秒	8 秒	8 초	8 dtk	8 giây
+12 秒	12 秒	12 초	12 dtk	12 giây
+0.3 秒	0.3 秒	0.3 초	0.3 dtk	0.3 giây
+0.5 秒	0.5 秒	0.5 초	0.5 dtk	0.5 giây
+0.8 秒	0.8 秒	0.8 초	0.8 dtk	0.8 giây
+1.2 秒	1.2 秒	1.2 초	1.2 dtk	1.2 giây
+8 格	8 ブロック	8 블록	8 blok	8 khối
+16 格	16 ブロック	16 블록	16 blok	16 khối
+32 格	32 ブロック	32 블록	32 blok	32 khối
+64 格	64 ブロック	64 블록	64 blok	64 khối
+1.5 秒	1.5 秒	1.5 초	1.5 dtk	1.5 giây
+4 秒	4 秒	4 초	4 dtk	4 giây
+6 秒	6 秒	6 초	6 dtk	6 giây
+汽水签名后端	Qishui 署名バックエンド	Qishui 서명 백엔드	Backend penandatanganan Qishui	Bộ xử lý chữ ký Qishui
+网易云打卡压缩组件	NetEase チェックイン圧縮ツール	NetEase 체크인 압축 구성 요소	Kompresi check-in NetEase	Nén dữ liệu điểm danh NetEase
+控件底色	コントロールの背景色	컨트롤 배경색	Latar kontrol	Nền điều khiển
+主要文字	メインテキスト	주요 텍스트	Teks utama	Văn bản chính
+次要文字	補助テキスト	보조 텍스트	Teks sekunder	Văn bản phụ
+输入框底色	入力欄の背景色	입력란 배경색	Latar kolom input	Nền ô nhập
+导航底色	ナビゲーションの背景色	탐색 배경색	Latar navigasi	Nền điều hướng
+工作頁	ワークスペース	작업 페이지	Ruang kerja	Không gian làm việc
+播放器狀態	プレーヤーの状態	플레이어 상태	Status pemutar	Trạng thái trình phát
+使用說明	ヘルプ	도움말	Bantuan	Trợ giúp
+普通 HUD 文字大小	標準 HUD の文字サイズ	일반 HUD 글자 크기	Ukuran teks HUD biasa	Cỡ chữ HUD thông thường
+独立字幕浮层	独立した字幕レイヤー	독립 자막 레이어	Lapisan subtitle terpisah	Lớp phụ đề riêng
+桌面歌词组件	画面歌詞ウィジェット	화면 가사 위젯	Widget lirik layar	Tiện ích lời trên màn hình
+桌面歌词：大小	画面歌詞：サイズ	화면 가사: 크기	Lirik layar: ukuran	Lời trên màn hình: kích thước
+灵动岛	ダイナミックアイランド	다이내믹 아일랜드	Dynamic Island	Dynamic Island
+灵动岛：垂直偏移	アイランド：縦位置の補正	아일랜드: 세로 오프셋	Island: offset vertikal	Island: độ lệch dọc
+频谱：水平偏移	スペクトラム：横位置の補正	스펙트럼: 가로 오프셋	Spektrum: offset horizontal	Phổ âm thanh: độ lệch ngang
+频谱：垂直偏移	スペクトラム：縦位置の補正	스펙트럼: 세로 오프셋	Spektrum: offset vertikal	Phổ âm thanh: độ lệch dọc
+频谱：大小	スペクトラム：サイズ	스펙트럼: 크기	Spektrum: ukuran	Phổ âm thanh: kích thước
+歌词时间偏移	歌詞タイミングの補正	가사 시간 오프셋	Offset waktu lirik	Độ lệch thời gian lời bài hát
+播放／暂停快捷键	再生・一時停止のショートカット	재생/일시 중지 단축키	Pintasan putar/jeda	Phím tắt phát/tạm dừng
+随机播放本机／流媒体队列	ローカル・ストリームの再生順をシャッフル	로컬/스트리밍 대기열 섞기	Acak antrean lokal/streaming	Xáo trộn hàng đợi cục bộ/trực tuyến
+配色方案	配色	색 구성표	Skema warna	Bảng phối màu
+饱和	彩度	채도	Saturasi	Độ bão hòa
+明度	明度	명도	Kecerahan	Độ sáng
+背景	背景	배경	Latar belakang	Nền
+流体模式	流体モード	유체 모드	Mode fluida	Chế độ chất lỏng
+流体算法	流体アルゴリズム	유체 알고리즘	Algoritme fluida	Thuật toán chất lỏng
+流体背景	流体の背景	유체 배경	Latar fluida	Nền chất lỏng
+背景层叠	背景レイヤー	배경 레이어	Lapisan latar	Các lớp nền
+背景配色	背景の配色	배경 색상	Warna latar	Màu nền
+手动选词	歌詞を選択	가사 선택	Pilih lirik	Chọn lời bài hát
+搜索匹配…	一致する歌詞を検索中…	일치하는 가사 검색 중…	Mencari lirik yang cocok…	Đang tìm lời phù hợp…
+换色节拍	色を変える間隔	색상 변경 간격	Interval perubahan warna	Khoảng đổi màu
+背景样式	背景スタイル	배경 스타일	Gaya latar	Kiểu nền
+全局	全体	전체	Global	Toàn cục
+歌词背景	歌詞の背景	가사 배경	Latar lirik	Nền lời bài hát
+模糊封面	ぼかしたカバー画像	흐린 앨범 아트	Sampul buram	Ảnh bìa làm mờ
+音频响应	音声への反応	오디오 반응	Respons audio	Phản hồi âm thanh
+封面色流体	カバー画像の色を使う流体	앨범 아트 색상 유체	Fluida berwarna sampul	Chất lỏng theo màu ảnh bìa
+底色遮罩	背景のオーバーレイ	배경 오버레이	Lapisan warna latar	Lớp phủ nền
+关闭几何图形	幾何模様を無効化	기하 도형 끄기	Nonaktifkan geometri	Tắt hình học
+关闭暗角	周辺減光を無効化	비네트 끄기	Nonaktifkan vignette	Tắt tối góc
+显示图层	表示するレイヤー	표시할 레이어	Lapisan terlihat	Các lớp hiển thị
+像素	ピクセル	픽셀	Piksel	Điểm ảnh
+流体	流体	유체	Fluida	Chất lỏng
+混合	混合	혼합	Campuran	Hỗn hợp
+增强节拍响应	ビート反応を強化	비트 반응 강화	Perkuat respons ketukan	Tăng phản hồi theo nhịp
+可读性叠色	読みやすさのためのオーバーレイ	가독성 오버레이	Lapisan untuk keterbacaan	Lớp phủ tăng độ dễ đọc
+叠色透明度	オーバーレイの不透明度	오버레이 불투명도	Opasitas lapisan	Độ đục lớp phủ
+像素基础速度	ピクセルの基本速度	픽셀 기본 속도	Kecepatan dasar piksel	Tốc độ cơ bản điểm ảnh
+像素音频速度	音声に合わせたピクセル速度	픽셀 오디오 반응 속도	Kecepatan piksel sesuai audio	Tốc độ điểm ảnh theo âm thanh
+像素尺寸	ピクセルサイズ	픽셀 크기	Ukuran piksel	Kích thước điểm ảnh
+像素层透明度	ピクセルレイヤーの不透明度	픽셀 레이어 불투명도	Opasitas lapisan piksel	Độ đục lớp điểm ảnh
+流体基础速度	流体の基本速度	유체 기본 속도	Kecepatan dasar fluida	Tốc độ cơ bản chất lỏng
+流体音频速度	音声に合わせた流体速度	유체 오디오 반응 속도	Kecepatan fluida sesuai audio	Tốc độ chất lỏng theo âm thanh
+流体扭曲	流体の歪み	유체 왜곡	Distorsi fluida	Biến dạng chất lỏng
+流体旋涡	流体の渦	유체 소용돌이	Pusaran fluida	Xoáy chất lỏng
+图片来源	画像の取得元	이미지 소스	Sumber gambar	Nguồn ảnh
+效果	効果	효과	Efek	Hiệu ứng
+像素画	ピクセルアート	픽셀 아트	Seni piksel	Ảnh nghệ thuật điểm ảnh
+纹理玻璃	模様入りガラス	무늬 유리	Kaca bertekstur	Kính có vân
+纸张纹理	紙の質感	종이 질감	Tekstur kertas	Vân giấy
+半调网点	ハーフトーン	하프톤	Halftone	Chấm bán sắc
+镜头畸变	レンズの歪み	렌즈 왜곡	Distorsi lensa	Méo ống kính
+网点尺寸	ドットサイズ	망점 크기	Ukuran titik	Kích thước chấm
+纹理尺寸	テクスチャサイズ	텍스처 크기	Ukuran tekstur	Kích thước vân
+扭曲	歪み	왜곡	Distorsi	Biến dạng
+模糊	ぼかし	흐림	Buram	Làm mờ
+对比度	コントラスト	대비	Kontras	Độ tương phản
+粗糙度	粗さ	거칠기	Kekasaran	Độ nhám
+纤维	繊維	섬유	Serat	Sợi
+网点半径	ドットの半径	망점 반경	Radius titik	Bán kính chấm
+镜头膨胀	レンズの膨張	렌즈 팽창	Pengembangan lensa	Độ phồng ống kính
+上一个图片源	前の画像ソース	이전 이미지 소스	Sumber gambar sebelumnya	Nguồn ảnh trước
+下一个图片源	次の画像ソース	다음 이미지 소스	Sumber gambar berikutnya	Nguồn ảnh tiếp theo
+从剪贴板添加链接	クリップボードから URL を追加	클립보드에서 링크 추가	Tambah URL dari papan klip	Thêm URL từ bộ nhớ tạm
+清空图片源列表	画像ソースをすべて消去	이미지 소스 목록 비우기	Kosongkan sumber gambar	Xóa hết nguồn ảnh
+恢复本样式默认	このスタイルを標準に戻す	이 스타일 기본값 복원	Pulihkan bawaan gaya ini	Khôi phục mặc định kiểu này
+歌曲卡：大小	楽曲カード：サイズ	곡 카드: 크기	Kartu lagu: ukuran	Thẻ bài hát: kích thước
+音乐云盘	クラウドにアップロードした曲	클라우드 업로드 음악	Unggahan musik cloud	Nhạc tải lên đám mây
+我收藏的歌曲	お気に入りの曲	좋아하는 곡	Lagu yang disukai	Bài hát yêu thích
+我的账号歌单	アカウントのプレイリスト	내 계정 재생목록	Playlist akun saya	Danh sách phát của tài khoản
+Mu本地歌单	Mu ローカルプレイリスト	Mu 로컬 재생목록	Playlist lokal Mu	Danh sách phát Mu cục bộ
+收藏歌单	保存したプレイリスト	저장한 재생목록	Playlist tersimpan	Danh sách phát đã lưu
+本地歌单	ローカルプレイリスト	로컬 재생목록	Playlist lokal	Danh sách phát cục bộ
+导入歌单	プレイリストをインポート	재생목록 가져오기	Impor playlist	Nhập danh sách phát
+暂无可用收藏夹	利用できるお気に入りはありません	사용 가능한 즐겨찾기 없음	Tidak ada favorit tersedia	Chưa có mục yêu thích
+汽水音乐收藏	Qishui のお気に入り	Qishui 즐겨찾기	Favorit Qishui	Mục yêu thích Qishui
+私人 FM	パーソナル FM	개인 FM	FM pribadi	FM cá nhân
+每日推荐	毎日のおすすめ	일일 추천	Rekomendasi harian	Đề xuất hằng ngày
+汽水电台	Qishui ラジオ	Qishui 라디오	Radio Qishui	Radio Qishui
+酷狗榜单 · 	Kugou ランキング · 	Kugou 차트 · 	Tangga lagu Kugou · 	Bảng xếp hạng Kugou · 
+一起听（进行中）	一緒に聴く（参加中）	함께 듣기 (진행 중)	Dengarkan bersama (aktif)	Nghe cùng nhau (đang hoạt động)
+一起听歌单	一緒に聴くプレイリスト	함께 듣기 재생목록	Playlist dengarkan bersama	Danh sách phát nghe cùng nhau
+正在加载 B 站收藏夹…	Bilibili のお気に入りを読み込み中…	Bilibili 즐겨찾기 불러오는 중…	Memuat favorit Bilibili…	Đang tải mục yêu thích Bilibili…
+正在加载酷狗歌单…	Kugou のプレイリストを読み込み中…	Kugou 재생목록 불러오는 중…	Memuat playlist Kugou…	Đang tải danh sách phát Kugou…
+暂无可用酷狗歌单	利用できる Kugou のプレイリストはありません	사용 가능한 Kugou 재생목록 없음	Tidak ada playlist Kugou tersedia	Chưa có danh sách phát Kugou
+正在加载汽水歌单…	Qishui のプレイリストを読み込み中…	Qishui 재생목록 불러오는 중…	Memuat playlist Qishui…	Đang tải danh sách phát Qishui…
+暂无可用汽水歌单	利用できる Qishui のプレイリストはありません	사용 가능한 Qishui 재생목록 없음	Tidak ada playlist Qishui tersedia	Chưa có danh sách phát Qishui
+正在加载波点歌单…	Bodian のプレイリストを読み込み中…	Bodian 재생목록 불러오는 중…	Memuat playlist Bodian…	Đang tải danh sách phát Bodian…
+暂无可用波点歌单	利用できる Bodian のプレイリストはありません	사용 가능한 Bodian 재생목록 없음	Tidak ada playlist Bodian tersedia	Chưa có danh sách phát Bodian
+正在加载 Spotify 歌单…	Spotify のプレイリストを読み込み中…	Spotify 재생목록 불러오는 중…	Memuat playlist Spotify…	Đang tải danh sách phát Spotify…
+暂无可用 Spotify 歌单	利用できる Spotify のプレイリストはありません	사용 가능한 Spotify 재생목록 없음	Tidak ada playlist Spotify tersedia	Chưa có danh sách phát Spotify
+正在加载 Apple 歌单…	Apple のプレイリストを読み込み中…	Apple 재생목록 불러오는 중…	Memuat playlist Apple…	Đang tải danh sách phát Apple…
+暂无可用 Apple 歌单	利用できる Apple のプレイリストはありません	사용 가능한 Apple 재생목록 없음	Tidak ada playlist Apple tersedia	Chưa có danh sách phát Apple
+正在加载 QQ 歌单…	QQ Music のプレイリストを読み込み中…	QQ Music 재생목록 불러오는 중…	Memuat playlist QQ Music…	Đang tải danh sách phát QQ Music…
+暂无可用 QQ 歌单	利用できる QQ Music のプレイリストはありません	사용 가능한 QQ Music 재생목록 없음	Tidak ada playlist QQ Music tersedia	Chưa có danh sách phát QQ Music
+波点歌单搜索	Bodian のプレイリストを検索	Bodian 재생목록 검색	Cari playlist Bodian	Tìm danh sách phát Bodian
+汽水歌单搜索	Qishui のプレイリストを検索	Qishui 재생목록 검색	Cari playlist Qishui	Tìm danh sách phát Qishui
+酷狗歌单搜索	Kugou のプレイリストを検索	Kugou 재생목록 검색	Cari playlist Kugou	Tìm danh sách phát Kugou
+Spotify 歌单搜索	Spotify のプレイリストを検索	Spotify 재생목록 검색	Cari playlist Spotify	Tìm danh sách phát Spotify
+Apple 歌单搜索	Apple のプレイリストを検索	Apple 재생목록 검색	Cari playlist Apple	Tìm danh sách phát Apple
+未登录 · 搜索、播放与推荐可用，登录后管理歌单	未ログイン · 検索・再生・おすすめを利用可能。プレイリストの管理にはログインが必要です	로그아웃됨 · 검색, 재생, 추천 이용 가능. 재생목록 관리는 로그인이 필요합니다	Belum masuk · Pencarian, pemutaran, dan rekomendasi tersedia; masuk untuk mengelola playlist	Chưa đăng nhập · Có thể tìm, phát và xem đề xuất; đăng nhập để quản lý danh sách phát
+未登录 · 可搜索播放，扫码后解锁歌词与收藏夹	未ログイン · 検索・再生を利用可能。QR コードでログインすると歌詞とお気に入りを利用できます	로그아웃됨 · 검색 및 재생 가능. QR 로그인 후 가사와 즐겨찾기 이용 가능	Belum masuk · Bisa mencari dan memutar; pindai kode untuk mengakses lirik dan favorit	Chưa đăng nhập · Có thể tìm và phát; quét mã để dùng lời bài hát và mục yêu thích
+已登录 · 凭据在本机签名后端	ログイン済み · 認証情報はローカルの署名バックエンドに保存されています	로그인됨 · 인증 정보는 로컬 서명 백엔드에 저장됩니다	Sudah masuk · Kredensial disimpan di backend penandatanganan lokal	Đã đăng nhập · Thông tin xác thực lưu trong bộ xử lý chữ ký cục bộ
+未登录 · 可试听；导入 Cookie 后播放完整版	未ログイン · 試聴可能。Cookie をインポートするとフル再生できます	로그아웃됨 · 미리 듣기 가능. 쿠키를 가져오면 전체 재생 가능	Belum masuk · Pratinjau tersedia; impor cookie untuk pemutaran penuh	Chưa đăng nhập · Có thể nghe thử; nhập cookie để phát đầy đủ
+未登录 · 已配置，开浏览器授权后可浏览本人歌单	未ログイン · 設定済み。ブラウザで認証すると自分のプレイリストを表示できます	로그아웃됨 · 설정 완료. 브라우저 인증 후 내 재생목록을 볼 수 있습니다	Belum masuk · Sudah dikonfigurasi; beri izin di browser untuk melihat playlist Anda	Chưa đăng nhập · Đã cấu hình; cấp quyền trong trình duyệt để xem danh sách phát của bạn
+未登录 · 元数据源，搜索无需登录，登录需自备 Client ID	未ログイン · メタデータ用の音源です。検索はログイン不要。ログインには自分の Client ID が必要です	로그아웃됨 · 메타데이터 소스. 검색은 로그인 불필요, 로그인 시 본인 Client ID 필요	Belum masuk · Sumber metadata; pencarian tanpa login, masuk memerlukan Client ID sendiri	Chưa đăng nhập · Nguồn siêu dữ liệu; tìm kiếm không cần đăng nhập, đăng nhập cần Client ID riêng
+已登录 · 本人歌单与逐词歌词已解锁	ログイン済み · 自分のプレイリストと単語同期歌詞を利用できます	로그인됨 · 내 재생목록과 단어별 동기화 가사 이용 가능	Sudah masuk · Playlist pribadi dan lirik tersinkron per kata tersedia	Đã đăng nhập · Có thể dùng danh sách phát cá nhân và lời đồng bộ từng từ
+未登录 · 搜索无需登录，cookies 换来本人歌单与逐词歌词	未ログイン · 検索はログイン不要。Cookie で自分のプレイリストと単語同期歌詞を利用できます	로그아웃됨 · 검색은 로그인 불필요. 쿠키로 내 재생목록과 단어별 동기화 가사 이용 가능	Belum masuk · Pencarian tanpa login; cookie mengaktifkan playlist pribadi dan lirik tersinkron per kata	Chưa đăng nhập · Tìm kiếm không cần đăng nhập; cookie cho phép dùng danh sách phát và lời đồng bộ từng từ
+未登录 · 可搜索与播放，会员曲目需登录	未ログイン · 検索・再生を利用可能。有料会員向けの曲にはログインが必要です	로그아웃됨 · 검색 및 재생 가능. 구독 곡은 로그인 필요	Belum masuk · Pencarian dan pemutaran tersedia; lagu berlangganan memerlukan login	Chưa đăng nhập · Có thể tìm và phát; bài hát thuê bao cần đăng nhập
+Beat This! · 未安装	Beat This! · 未インストール	Beat This! · 설치 안 됨	Beat This! · belum dipasang	Beat This! · chưa cài đặt
+HTDemucs · 未安装	HTDemucs · 未インストール	HTDemucs · 설치 안 됨	HTDemucs · belum dipasang	HTDemucs · chưa cài đặt
+必要组件 · 未安装	必須コンポーネント · 未インストール	필수 구성 요소 · 설치 안 됨	Komponen wajib · belum dipasang	Thành phần bắt buộc · chưa cài đặt
+必要组件	必須コンポーネント	필수 구성 요소	Komponen wajib	Thành phần bắt buộc
+信息栏 	楽曲情報 	곡 정보 	Info lagu 	Thông tin bài hát 
