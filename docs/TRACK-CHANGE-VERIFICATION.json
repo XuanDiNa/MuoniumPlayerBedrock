@@ -1,0 +1,61 @@
+{
+  "version": "0.20.3",
+  "date": "2026-12-04",
+  "fix": "automatic-track-change-background-work",
+  "acceptedCandidate": "0.20.3-test1",
+  "acceptedJarSha256": "bac0b0886ab379e2d5d955689224288939179ec02bc5b9aebd6cec78138c446f",
+  "tests": {
+    "trackChangeWorkTest": {
+      "tests": 17,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    "playbackRecoveryTest": {
+      "tests": 6,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    "cinematicMotionTest": {
+      "tests": 72,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    "stable260Test": {
+      "tests": 5,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    "trackChangeCandidateTest": {
+      "tests": 17,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    }
+  },
+  "testsScope": "100 scoped build regressions plus 17 tests loaded from the packaged candidate; not 117 distinct tests",
+  "freshPackagedRegression": true,
+  "nativeComponentsRebuilt": false,
+  "nativeRuntimePreserved": true,
+  "nativeComponentVersion": "0.20.2",
+  "modMenuBundled": false,
+  "manualAcceptance": {
+    "status": "user-confirmed",
+    "date": "2026-12-04",
+    "report": "不卡頓了 可以去發送更新修復",
+    "scope": "Reported automatic-song-change stutter no longer observed on the tested setup",
+    "everyGameVersionAndDeviceRetested": false
+  },
+  "changes": [
+    "Honor mix master switch before visual beat analysis",
+    "Share background profile lookup across visual beat and camera consumers",
+    "Do not parse profile files on the frame thread",
+    "Do not repeatedly analyse a failed or missing profile on each frame",
+    "Reject stale playback-session work and release temporary analysis decoders",
+    "Keep BPM labels passive"
+  ],
+  "unrelatedRuntimeAndResourcesPreserved": true
+}

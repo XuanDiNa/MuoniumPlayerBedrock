@@ -51,3 +51,9 @@ Ordinary/distance voice were user-confirmed. Extra physical microphone testing f
 HUD 編輯 → 介面與主題 → 設定介面 → 介面語言。切換後重開頁面即可；不需刪除字型快取，不停止音樂。
 
 HUD editor → Interface and themes → Settings interface → UI language. Reopen existing pages to apply. Music continues; font caches can be kept. See [language packs](LANGUAGE-PACKS.md).
+
+## 0.20.3 自動切歌修復 / Automatic track-change fix
+
+本版沿用已驗收原生 DLL，只更新共用 JVM 播放器及套件版本。保持原有設定，無須啟用智能混音或預下載。
+
+The native binaries are preserved from 0.20.2; the shared JVM includes the fix. No mixing/predownload setting changes are needed.

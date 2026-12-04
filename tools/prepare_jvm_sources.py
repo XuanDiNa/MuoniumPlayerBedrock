@@ -14,6 +14,7 @@ from ui_presentation_overlay import apply as ui_presentation_overlay
 import room_latency_overlay
 import room_voice_overlay
 from source_failure_overlay import apply as source_failure_overlay
+from track_change_work_overlay import apply as track_change_work_overlay
 
 ROOT = Path(__file__).resolve().parents[1]
 REF = DELTA
@@ -55,6 +56,7 @@ SOURCES['muonium-common'] += ['core/ncm/music/acoustics/SceneAcoustics.java', 'c
 SOURCES['muonium-common'] += ['core/music/source/MuQQApi.java', 'core/ncm/spotify/SpotifyMusicService.java',
                             'core/ncm/kugou/KuGouMusicApi.java', 'core/ncm/music/KuGouMusicService.java']
 SOURCES['muonium-common'] += ['core/ncm/music/TrackLoudnessNormalization.java']
+SOURCES['muonium-common'] += ['core/ncm/music/CineBeatSource.java']
 SOURCES['muonium-common'] += ['core/screens/ncm/effects/EffectsWorkbench.java']
 
 report = []
@@ -68,6 +70,7 @@ for tree, names in SOURCES.items():
         old = src.read_text(encoding='utf-8-sig')
         new = old.replace('net.minecraft.client.Minecraft', CLIENT)
         new = source_failure_overlay(name, new, method_body)
+        new = track_change_work_overlay('/' + name, new, method_body)
         if name == 'core/screens/ncm/effects/EffectsWorkbench.java':
             labels={
                 '整曲静态响度归一化 · 目标 -18 LUFS':'曲目响度均衡 · 目标 -18 LUFS',
@@ -871,6 +874,7 @@ for source_rel in latest['java']:
     old=src.read_text(encoding='utf-8-sig')
     new=old.replace('net.minecraft.client.Minecraft',CLIENT)
     new=re.sub(r'\bMinecraft\b','BedrockClient',new)
+    new=track_change_work_overlay(rel,new,method_body)
     if rel.endswith('/GuiPresetSettings.java'):
         marker='public final class GuiPresetSettings extends GuiScreen {'
         assert new.count(marker)==1

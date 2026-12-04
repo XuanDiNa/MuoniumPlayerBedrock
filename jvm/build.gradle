@@ -12,6 +12,7 @@ def latestResources = upstream25.resources.collect { it.substring('muonium-commo
 def overlays = [
     'core/screens/ncm/effects/EffectsWorkbench.java',
     'core/ncm/music/TrackLoudnessNormalization.java', 'core/ncm/music/LyricLoadService.java',
+    'core/ncm/music/CineBeatSource.java',
     'core/music/source/MuQQApi.java', 'core/ncm/spotify/SpotifyMusicService.java',
     'core/ncm/kugou/KuGouMusicApi.java', 'core/ncm/music/KuGouMusicService.java',
     'core/cine/CineDirector.java', 'core/cine/CineSession.java',
@@ -107,6 +108,7 @@ tasks.register('preparePlatform', Exec) {
     inputs.file '../tools/room_latency_overlay.py'
     inputs.file '../tools/room_voice_overlay.py'
     inputs.file '../tools/source_failure_overlay.py'
+    inputs.file '../tools/track_change_work_overlay.py'
     inputs.file '../tools/streaming_formats_overlay.py'
     inputs.file '../tools/youtube_stream_overlay.py'
     inputs.file '../tools/youtube_session_overlay.py'
@@ -143,6 +145,8 @@ sourceSets {
         java.include 'repackage/com/jsyn/data/DownmixSampleTest.java'
         java.include 'repackage/com/jsyn/util/soundfile/streamed/raf/RafFloatSampleTest.java'
         java.include 'com/muoniumplayer/core/ncm/music/AutomixAutoCueTest.java'
+        java.include 'com/muoniumplayer/core/ncm/music/PlaybackBeatProfilesTest.java'
+        java.include 'com/muoniumplayer/core/ncm/music/BeatPulseSourceTest.java'
         java.include 'com/muoniumplayer/core/ncm/music/BodianMusicServiceTest.java'
         java.include 'com/muoniumplayer/core/ncm/music/IntegratedLoudnessMeterTest.java'
         java.include 'com/muoniumplayer/core/ncm/music/TrackLoudness*Test.java'
@@ -556,6 +560,35 @@ tasks.register('playbackRecoveryTest', Test) {
     systemProperty 'muonium.skija.autoDownload', 'false'
 }
 tasks.named('check') { dependsOn 'playbackRecoveryTest' }
+
+tasks.register('trackChangeWorkTest', Test) {
+    useJUnitPlatform()
+    forkEvery = 1
+    testClassesDirs = sourceSets.test.output.classesDirs
+    classpath = sourceSets.test.runtimeClasspath
+    include '**/AutomaticTrackWorkTest.class', '**/PlaybackBeatProfilesTest.class', '**/BeatPulseSourceTest.class'
+    def fixtureRoot = layout.buildDirectory.dir('track-change-work-runtime').get().asFile
+    doFirst { fixtureRoot.mkdirs() }
+    workingDir fixtureRoot
+    systemProperty 'muonium.skija.autoDownload', 'false'
+}
+
+tasks.register('trackChangeCandidateTest', Test) {
+    useJUnitPlatform()
+    forkEvery = 1
+    testClassesDirs = sourceSets.test.output.classesDirs
+    def candidate = file('build/track-change-candidate/MuoniumBedrockHost.jar')
+    classpath = files(candidate, sourceSets.test.output, configurations.testRuntimeClasspath)
+    include '**/AutomaticTrackWorkTest.class', '**/PlaybackBeatProfilesTest.class', '**/BeatPulseSourceTest.class'
+    def fixtureRoot = layout.buildDirectory.dir('track-change-candidate-runtime').get().asFile
+    doFirst {
+        assert candidate.isFile()
+        fixtureRoot.mkdirs()
+    }
+    workingDir fixtureRoot
+    systemProperty 'muonium.skija.autoDownload', 'false'
+    systemProperty 'muonium.track.candidate', candidate.absolutePath
+}
 
 // Full YouTube byte-window and real decoder regressions without discovering
 // unrelated process-isolated upstream classes on every targeted run.
