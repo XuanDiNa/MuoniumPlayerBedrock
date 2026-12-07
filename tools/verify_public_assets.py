@@ -1,6 +1,7 @@
 """Read-only audit of public source trees or ZIP/JAR distributions."""
 from pathlib import Path
 import hashlib, io, json, re, sys, zipfile
+from workspace_package_identity import audit_workspace_archive
 
 FONTS = {
     'sfregular.otf': 'b85c38ecea8a7cfb39c24e395a4007474fa5a4fc864f6ee33309eb4948d232d5',
@@ -22,6 +23,7 @@ def inspect(name, data, counters, depth=0):
         with zipfile.ZipFile(io.BytesIO(data)) as archive:
             assert archive.testzip() is None, ('CRC failure', name)
             assert len(archive.namelist()) == len(set(archive.namelist())), ('duplicate entries', name)
+            audit_workspace_archive(archive)
             for entry in archive.infolist():
                 if not entry.is_dir():
                     inspect(name + '!' + entry.filename, archive.read(entry), counters, depth + 1)

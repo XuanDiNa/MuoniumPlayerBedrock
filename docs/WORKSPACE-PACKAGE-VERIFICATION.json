@@ -1,0 +1,33 @@
+{
+  "date": "2026-12-07",
+  "release": "0.20.3",
+  "issue": "Package manifest version did not match the unchanged native Workspace declaration",
+  "scope": "All 0.20.3 editions retaining native 0.20.2; independent of game version",
+  "nativeVersion": "0.20.2",
+  "packageVersion": "0.20.3",
+  "nativeRebuilt": false,
+  "runtimePreserved": true,
+  "modMenuBundled": false,
+  "manualAcceptance": {
+    "status": "user-confirmed",
+    "report": "這次沒問題",
+    "scope": "Local Minecraft 1.26.52.03 vanilla with the installed ModMenuBE; not all devices or editions"
+  },
+  "regression": {
+    "cases": 6,
+    "originalPackageRefusals": 2,
+    "correctedPackagePasses": 4,
+    "targets": [
+      "player",
+      "hud",
+      "presets",
+      "mini",
+      "island"
+    ],
+    "loadOrders": [
+      "menu-first",
+      "provider-first"
+    ],
+    "runtimeByteIdentical": true
+  }
+}

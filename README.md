@@ -4,6 +4,8 @@
 
 **[下載 0.20.3](https://github.com/XuanDiNa/MuoniumPlayerBedrock/releases/tag/v0.20.3)** · [安裝](docs/INSTALL.md) · [建置](BUILDING.md) · [授權與來源](docs/DEPENDENCIES.md)
 
+**0.20.3 發布包已修正工作頁不能使用的問題。** 舊包用戶請重新下載對應更新包，完整覆蓋插件資料夾及載入清單；保留設定，無須更新 ModMenuBE。此問題與 Minecraft 版本無關。
+
 **0.20.3：修復自動切歌造成的遊戲卡頓。** 關閉智能混音時不再觸發額外分析，節拍與運鏡改用共用背景快取。對應環境的完整包／更新包均已整合，保留設定。[本次更新](docs/UPDATE-0.20.3.md)。
 
 0.20.2 新增獨立**麥克風增益**：0～400%、每50%一檔、預設100%，即時生效並保存，只調整麥克風。入口為「一起聽 → 直連房間 → 房間語音」，HUD 編輯也能調整。[語音使用說明](docs/ROOM-VOICE.md) · [本版更新](docs/UPDATE-0.20.2.md) · [累計更新及已知限制](docs/RELEASE-0.20.2.md)。
@@ -52,6 +54,8 @@
 ![四種設定頁主題，離線渲染預覽](docs/images/settings-themes.png)
 
 ## English
+
+**The 0.20.3 packages have been corrected to restore Workspace.** Re-download the matching update and replace the complete mod package, including its manifest. Keep settings; no ModMenuBE update is required. This was a packaging issue, independent of game version.
 
 **0.20.3 fixes gameplay stutter during automatic song changes.** Install the matching full/update edition; existing settings are kept. [Changes and usage](docs/UPDATE-0.20.3.md).
 

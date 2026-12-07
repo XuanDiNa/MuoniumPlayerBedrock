@@ -57,3 +57,17 @@ HUD editor → Interface and themes → Settings interface → UI language. Reop
 本版沿用已驗收原生 DLL，只更新共用 JVM 播放器及套件版本。保持原有設定，無須啟用智能混音或預下載。
 
 The native binaries are preserved from 0.20.2; the shared JVM includes the fix. No mixing/predownload setting changes are needed.
+
+## 2026-12-07 發布包修正 / Package correction
+
+修復 0.20.3 工作頁提供者未就緒、播放器與 HUD 編輯入口不能使用的問題。
+這是套件版本資料錯位，與 Minecraft 遊戲版本無關；原版及 LeviLamina 包均已更正。
+已安裝舊 0.20.3 請重新下載對應更新包，完全退出 Minecraft，解壓到實例根目錄，
+完整覆蓋 mods/MuoniumPlayerBedrock/，包括 manifest.json；保留既有設定。
+無須更新 ModMenuBE。選單顯示原生元件 0.20.2 為正常，整體套件／JVM 仍是 0.20.3。
+
+Corrected the 0.20.3 package metadata that prevented Workspace registration.
+All vanilla and LeviLamina packages are corrected; this is independent of the game version.
+Download the matching update again, exit Minecraft, and extract into the instance root.
+Replace the complete mods/MuoniumPlayerBedrock/ package, including manifest.json; keep settings.
+No ModMenuBE update is needed. Native version 0.20.2 is expected; the package/JVM remain 0.20.3.

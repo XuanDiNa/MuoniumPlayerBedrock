@@ -2,6 +2,9 @@ Windows x64 的 Minecraft Bedrock 客戶端音樂播放器，移植自 [MuoniumP
 
 ### 本次修復
 
+- **修復 0.20.3 工作頁無法使用**：修正發布包的版本資料，恢復播放器與 HUD 編輯等入口。此問題來自 0.20.3 套件，與 Minecraft 遊戲版本無關；原版四版本及 LeviLamina 的完整包／更新包均已更正。
+- **已下載舊 0.20.3 的用戶**：請重新下載對應更新包，完全退出遊戲後解壓至實例根目錄，完整覆蓋 `mods/MuoniumPlayerBedrock/`，包括 `manifest.json`；保留原有設定，無須更新 ModMenuBE。
+- 選單可能顯示原生元件版本 **0.20.2**，這是正常的；播放器套件與自動切歌修復仍為 **0.20.3**。
 - 修復遊玩時自動切歌造成明顯卡頓的問題：智能混音關閉時，不再觸發額外的節拍分析。
 - 節拍與運鏡共用背景分析快取，避免逐幀讀檔及重複分析；切歌後釋放臨時解碼器。
 - 直接安裝對應更新包即可，無須開啟智能混音、預下載下一首或重設設定。
@@ -46,6 +49,9 @@ Client-side music player for Minecraft Bedrock on Windows x64, ported from [Muon
 
 ### Fixes in 0.20.3
 
+- **Fixed unavailable Workspace entries in the original 0.20.3 packages.** Corrected package version metadata restores Player, HUD editor and other tools. This is a 0.20.3 packaging issue, independent of the Minecraft version. All vanilla and LeviLamina full/update packages have been corrected.
+- **Already downloaded 0.20.3?** Download the matching update again, exit Minecraft, and extract into the instance root. Replace the complete `mods/MuoniumPlayerBedrock/` package, including `manifest.json`. Keep your settings; no ModMenuBE update is required.
+- The menu may show native component version **0.20.2**. This is expected; the player package and automatic-track-change fix remain at **0.20.3**.
 - Fixed noticeable gameplay stutter during automatic song changes. With smart mixing off, visual beat effects no longer start extra track analysis.
 - Beat effects and cinematic camera share background profile results; temporary analysis decoders are released after use.
 - Install the matching update package. No need to enable mixing/predownload or reset settings.
