@@ -8,7 +8,31 @@ import hashlib
 import json
 
 PREFIX = 'mods/MuoniumPlayerBedrock/'
+
+
+def check_loader_manifest(manifest, edition):
+    if edition not in {'vanilla', 'levilamina'}:
+        raise ValueError(f'Unknown loader edition: {edition}')
+    expected = 'native' if edition == 'levilamina' else 'preload-native'
+    if manifest.get('type') != expected:
+        raise ValueError(f'{edition} requires manifest type={expected}')
+    if edition == 'levilamina':
+        optional = manifest.get('optionalDependencies', [])
+        if not isinstance(optional, list) or not any(
+                isinstance(item, dict) and item.get('name') == 'arke' for item in optional):
+            raise ValueError('LeviLamina requires optional arke load-order declaration')
+
+
 NATIVE_WORKSPACE_VERSIONS = {
+    # Published 0.21.0: version-only promotion of the accepted test6 binaries.
+    'e142f5040af1362797c0e8e4bb8cca19ad4b9355fdd1016f05f9d7e7aca49032': '0.21.0',
+    '3b900de337f078298ef464cf81afa632b3239f0166d0e1776a1c5b58ecf21467': '0.21.0',
+    # LL camera3 local candidate; user accepted its tested cinematic behavior.
+    'f7bdd696f0f5067ffaecd0ffed0df8d6725c76dc267967257eb2746f746ef249': '0.21.0',
+
+    # LL D3D12 combined-overlay candidate; native submission observed in LL 26.60.7.
+    '569e99a8c27d978d937a59040104ff3f2510f7f0c6e1082b9eb03e493438a019': '0.21.0',
+
     # Shortcut-only descriptor candidate; offline checks passed, gameplay pending.
     'c974dea7fcd411f71e312b1d11c061a061b9cd709bc022ee41dac66069676e45': '0.21.0-test4',
     'b68e1d735a7b0b5d045b53a4f2e52007a083b7525107892dab0cc7889fe4a86e': '0.21.0-test4',
@@ -47,4 +71,8 @@ def audit_workspace_archive(archive):
     version = NATIVE_WORKSPACE_VERSIONS.get(digest)
     if version is not None:
         check_workspace_identity(json.loads(archive.read(manifest)), version)
+    package = PREFIX + 'PACKAGE-MANIFEST.json'
+    if package in archive.namelist():
+        edition = json.loads(archive.read(package)).get('edition')
+        check_loader_manifest(json.loads(archive.read(manifest)), edition)
     return version

@@ -17,10 +17,16 @@ inline constexpr char ImageHash[]="98EFECBD6A932F613D3BC1FA8CBD35ABB9B6DB7B58B89
 inline constexpr std::array<std::size_t,3> Callbacks{0x934F0,0x935E0,0x936D0};
 inline constexpr std::array<std::size_t,3> CallbackSizes{0xB2,0xBC,0x3C};
 inline constexpr std::array<std::size_t,3> OriginalSlots{0x21ADB90,0x21ADB98,0x21ADBA0};
+// Independently reviewed installed build; see D3D12-COMBINED-INTEROP.md.
+inline constexpr char CurrentImageHash[]="83D23F334CC8258E7BDCCBC966FD82CBEC5B4DD7D97EDFE958B8657A4175B152";
+inline constexpr std::array<std::size_t,3> CurrentCallbacks{0x96240,0x96330,0x96420};
+inline constexpr std::array<std::size_t,3> CurrentOriginalSlots{0x21B11B0,0x21B11B8,0x21B11C0};
 struct Slots {
     std::array<void* volatile*,3> addresses{};
     std::array<void*,3> originals{};
     HMODULE module{};
+    std::array<void*,3> callbacks{};
+    char const* profile{};
 };
 inline bool Read(void const* source,void* result,std::size_t size,bool executable=false){
     auto at=reinterpret_cast<std::uintptr_t>(source);auto end=at+size;if(!at||end<at)return false;
@@ -90,32 +96,43 @@ inline bool DetourMatches(void* target,void* callback,std::array<unsigned char,3
         else return false;
     }return at==reinterpret_cast<std::uintptr_t>(callback);
 }
-inline bool Prepare(std::array<void*,3> const& targets,Slots& result,std::string& reason){
+inline bool Inspect(Slots& result,std::string& reason){
     HMODULE module{};if(!GetModuleHandleExW(0,L"arke.dll",&module)){reason="arke-not-loaded";return false;}
     struct ReleaseModule {HMODULE module;~ReleaseModule(){FreeLibrary(module);}} reference{module};
     wchar_t path[32768]{};if(!GetModuleFileNameW(module,path,32768)){reason="arke-path";return false;}
-    std::vector<unsigned char> image;if(!LoadImage(path,image)||!HashMatches(image)){reason="arke-image-hash";return false;}
-    Slots candidate;candidate.module=module;
+    std::vector<unsigned char> image;if(!LoadImage(path,image)){reason="arke-image-hash";return false;}
+    bool legacy=HashMatches(image),current=!legacy&&HashMatches(image,CurrentImageHash);
+    if(!legacy&&!current){reason="arke-image-hash";return false;}
+    auto const& callbacks=legacy?Callbacks:CurrentCallbacks;
+    auto const& slots=legacy?OriginalSlots:CurrentOriginalSlots;
+    Slots candidate;candidate.module=module;candidate.profile=legacy?ImageHash:CurrentImageHash;
     for(unsigned i=0;i<3;i++){
-        auto callback=reinterpret_cast<std::byte*>(module)+Callbacks[i];std::array<unsigned char,192> live{};
-        auto expected=ImageBytes(image,Callbacks[i],CallbackSizes[i]);
+        auto callback=reinterpret_cast<std::byte*>(module)+callbacks[i];std::array<unsigned char,192> live{};
+        auto expected=ImageBytes(image,callbacks[i],CallbackSizes[i]);
         if(!expected||!Read(callback,live.data(),CallbackSizes[i],true)||std::memcmp(live.data(),expected,CallbackSizes[i])){reason="arke-callback-body";return false;}
-        std::array<unsigned char,32> stock{};
-        if(!OriginalSystemBytes(targets[i],stock)||!DetourMatches(targets[i],callback,stock)){reason="arke-detour-owner";return false;}
-        auto slot=reinterpret_cast<void* volatile*>(reinterpret_cast<std::byte*>(module)+OriginalSlots[i]);MEMORY_BASIC_INFORMATION memory{};
+        auto slot=reinterpret_cast<void* volatile*>(reinterpret_cast<std::byte*>(module)+slots[i]);MEMORY_BASIC_INFORMATION memory{};
         if(!VirtualQuery(const_cast<void**>(slot),&memory,sizeof memory)||memory.State!=MEM_COMMIT||memory.AllocationBase!=module||
            (memory.Protect!=PAGE_READWRITE&&memory.Protect!=PAGE_WRITECOPY)){reason="arke-slot-page";return false;}
         void* original{};unsigned char byte{};
         if(!Read(const_cast<void**>(slot),&original,sizeof original)||!Read(original,&byte,1,true)){reason="arke-original-unavailable";return false;}
         auto address=reinterpret_cast<std::uintptr_t>(original);
         for(unsigned j=0;j<3;j++){
-            auto begin=reinterpret_cast<std::uintptr_t>(module)+Callbacks[j];
-            if(original==targets[j]||(address>=begin&&address<begin+CallbackSizes[j])){reason="arke-original-recursive";return false;}
+            auto begin=reinterpret_cast<std::uintptr_t>(module)+callbacks[j];
+            if(address>=begin&&address<begin+CallbackSizes[j]){reason="arke-original-recursive";return false;}
         }
-        candidate.addresses[i]=slot;candidate.originals[i]=original;
+        candidate.addresses[i]=slot;candidate.originals[i]=original;candidate.callbacks[i]=callback;
     }
     HMODULE pinned{};
     if(!GetModuleHandleExW(GET_MODULE_HANDLE_EX_FLAG_FROM_ADDRESS|GET_MODULE_HANDLE_EX_FLAG_PIN,reinterpret_cast<LPCWSTR>(module),&pinned)||pinned!=module){reason="arke-lifetime";return false;}
+    result=candidate;return true;
+}
+inline bool Prepare(std::array<void*,3> const& targets,Slots& result,std::string& reason){
+    Slots candidate;if(!Inspect(candidate,reason))return false;
+    for(unsigned i=0;i<3;i++){
+        std::array<unsigned char,32> stock{};
+        if(!OriginalSystemBytes(targets[i],stock)||!DetourMatches(targets[i],candidate.callbacks[i],stock)){reason="arke-detour-owner";return false;}
+        for(auto target:targets)if(candidate.originals[i]==target){reason="arke-original-recursive";return false;}
+    }
     result=candidate;return true;
 }
 inline void Rollback(Slots const& slots,std::array<void*,3> const& callbacks,unsigned count){

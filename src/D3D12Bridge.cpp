@@ -3,6 +3,7 @@
 #include "SystemGraphicsLibrary.h"
 #include "ArkeInterop.h"
 #include "ModMenuD3D12Interop.h"
+#include "D3D12Interop.h"
 #include "Runtime.h"
 #include <d3d11.h>
 #include <MinHook.h>
@@ -193,30 +194,25 @@ bool Install(){
     void* callbacks[]{reinterpret_cast<void*>(PresentHook),reinterpret_cast<void*>(Present1Hook),reinterpret_cast<void*>(ResizeHook),reinterpret_cast<void*>(Resize1Hook),reinterpret_cast<void*>(ExecuteHook),reinterpret_cast<void*>(BarrierHook),reinterpret_cast<void*>(ResetHook),reinterpret_cast<void*>(CloseHook),reinterpret_cast<void*>(ColorSpaceHook)};
     void** originals[]{reinterpret_cast<void**>(&originalPresent),reinterpret_cast<void**>(&originalPresent1),reinterpret_cast<void**>(&originalResize),reinterpret_cast<void**>(&originalResize1),reinterpret_cast<void**>(&originalExecute),reinterpret_cast<void**>(&originalBarriers),reinterpret_cast<void**>(&originalReset),reinterpret_cast<void**>(&originalClose),reinterpret_cast<void**>(&originalColorSpace)};
     char const* names[]{"Present","Present1","ResizeBuffers","ResizeBuffers1","ExecuteCommandLists","ResourceBarrier","Reset","Close","SetColorSpace1"};
-    arke::Slots arkeSlots;bool arkeMode=false;
-    menu_d12::Slots menuSlots;bool menuMode=false;
-    std::array<unsigned,3> arkeIndices{0,1,4};
+    graphics_interop::Plan interop;
     std::array<bool,9> chained{};
     std::array<bool,9> pristine{};
     for(unsigned i=0;i<9;i++)pristine[i]=Pristine(targets[i]);
     if(!pristine[0]||!pristine[1]||!pristine[2]||!pristine[3]||!pristine[4]){
-        std::string arkeReason,menuReason;
-        if(arke::Prepare({targets[0],targets[1],targets[4]},arkeSlots,arkeReason)){
-            arkeMode=true;for(auto i:arkeIndices)chained[i]=true;
-        }else if(menu_d12::Prepare({targets[0],targets[1],targets[2],targets[3]},menuSlots,menuReason)){
-            menuMode=true;for(unsigned i=0;i<4;i++)chained[i]=true;
-        }else{
-            Log(logs,"D3D12 INTEROP REFUSED arke="+arkeReason+" modmenube="+menuReason+" unknown-hooks=preserved");
+        std::string reason;
+        if(!graphics_interop::Prepare({targets[0],targets[1],targets[2],targets[3],targets[4]},
+            {pristine[0],pristine[1],pristine[2],pristine[3],pristine[4]},interop,reason)){
+            Log(logs,"D3D12 INTEROP REFUSED reason="+reason+" unknown-hooks=preserved");
             return InitFailure("api-ownership","Present/Present1/Resize/ExecuteCommandLists",E_ACCESSDENIED);
         }
+        for(unsigned i=0;i<5;i++)chained[i]=interop.bindings[i].slot!=nullptr;
     }
     for(unsigned i=0;i<9;i++){
         if(chained[i])continue;
         if(!pristine[i])return InitFailure("api-ownership",names[i],E_ACCESSDENIED);
     }
     auto init=MH_Initialize();if(init!=MH_OK&&init!=MH_ERROR_ALREADY_INITIALIZED)return InitFailure("hook-init","MH_Initialize",S_OK,0,init);
-    if(arkeMode)for(unsigned i=0;i<3;i++)*originals[arkeIndices[i]]=arkeSlots.originals[i];
-    if(menuMode)for(unsigned i=0;i<4;i++)*originals[i]=menuSlots.originals[i];
+    for(unsigned i=0;i<5;i++)if(chained[i])*originals[i]=interop.bindings[i].original;
     std::array<unsigned,9> owned{};unsigned made{},on{};bool complete=true;
     for(unsigned i=0;i<9;i++){
         if(chained[i])continue;
@@ -228,15 +224,14 @@ bool Install(){
         auto i=owned[on];auto status=MH_EnableHook(targets[i]);
         if(status!=MH_OK){InitFailure("hook-enable",names[i],S_OK,0,status);complete=false;break;}
     }
-    if(complete&&arkeMode){
-        complete=arke::Commit(arkeSlots,{callbacks[0],callbacks[1],callbacks[4]});
-        if(!complete)InitFailure("interop-slot-conflict","Arke-original-call-slots",E_ACCESSDENIED);
-        else Log(logs,"D3D12 ARKE profile=98EFECBD6A932F61 phase=after-arke-overlay originalSlots=3 existingHooks=preserved");
-    }
-    if(complete&&menuMode){
-        complete=menu_d12::Commit(menuSlots,{callbacks[0],callbacks[1],callbacks[2],callbacks[3]});
-        if(!complete)InitFailure("interop-slot-conflict","ModMenuBE-original-call-slots",E_ACCESSDENIED);
-        else Log(logs,"D3D12 MODMENUBE profile=BB7CBE2C75AF8C63 phase=after-modmenube-overlay originalSlots=4 existingHooks=preserved");
+    if(complete&&(interop.arke||interop.menu)){
+        complete=graphics_interop::Commit(interop,{callbacks[0],callbacks[1],callbacks[2],callbacks[3],callbacks[4]});
+        if(!complete)InitFailure("interop-slot-conflict","verified-original-call-slots",E_ACCESSDENIED);
+        else{
+            if(interop.arke)Log(logs,std::string("D3D12 ARKE profile=")+interop.arkeProfile+" phase=after-arke-overlay existingHooks=preserved");
+            if(interop.menu)Log(logs,"D3D12 MODMENUBE profile=BB7CBE2C75AF8C63 phase=after-modmenube-overlay existingHooks=preserved");
+            if(interop.arke&&interop.menu)Log(logs,"D3D12 INTEROP revision=combined1 phase=after-all-reviewed-overlays originalSlots=5 loadOrder=verified");
+        }
     }
     if(complete)return true;
     while(on){auto i=owned[--on];auto status=MH_DisableHook(targets[i]);if(status!=MH_OK)InitFailure("rollback-disable",names[i],S_OK,0,status);}

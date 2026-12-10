@@ -1,0 +1,466 @@
+{
+  "candidate": "ll-d3d12-combined1",
+  "date": "2026-12-10",
+  "version": "0.21.0",
+  "minecraft": "1.26.60.05",
+  "loader": "LeviLamina 26.60.7",
+  "nativeDll": {
+    "bytes": 1027584,
+    "sha256": "569E99A8C27D978D937A59040104FF3F2510F7F0C6E1082B9EB03E493438A019",
+    "imports": {
+      "levilamina.dll": [
+        "?throwMemoryException@memory@ll@@YAX_K@Z",
+        "?getDefaultAllocator@memory@ll@@YAAEAVIMemoryAllocator@Memory@Bedrock@@XZ"
+      ],
+      "bcrypt.dll": [
+        "BCryptDestroyHash",
+        "BCryptFinishHash",
+        "BCryptCreateHash",
+        "BCryptOpenAlgorithmProvider",
+        "BCryptCloseAlgorithmProvider",
+        "BCryptGenRandom",
+        "BCryptHash",
+        "BCryptHashData"
+      ],
+      "winhttp.dll": [
+        "WinHttpCrackUrl",
+        "WinHttpOpen",
+        "WinHttpCloseHandle",
+        "WinHttpConnect",
+        "WinHttpReadData",
+        "WinHttpSetOption",
+        "WinHttpSetTimeouts",
+        "WinHttpOpenRequest",
+        "WinHttpSendRequest",
+        "WinHttpReceiveResponse",
+        "WinHttpQueryHeaders"
+      ],
+      "user32.dll": [
+        "GetForegroundWindow",
+        "KillTimer",
+        "UnhookWindowsHookEx",
+        "CallNextHookEx",
+        "GetWindowLongPtrW",
+        "SetWindowLongPtrW",
+        "GetRawInputData",
+        "SetTimer",
+        "GetAsyncKeyState",
+        "PostQuitMessage",
+        "DispatchMessageW",
+        "IsChild",
+        "SetWindowsHookExW",
+        "DefWindowProcW",
+        "RegisterClassW",
+        "CreateWindowExW",
+        "IsWindow",
+        "DestroyWindow",
+        "TranslateMessage",
+        "GetMessageW",
+        "GetWindow",
+        "IsIconic",
+        "GetWindowThreadProcessId",
+        "GetClassNameW",
+        "EnumWindows",
+        "EnumChildWindows",
+        "GetClientRect",
+        "IsWindowVisible",
+        "PostMessageW",
+        "GetClassInfoW"
+      ],
+      "api-ms-win-core-libraryloader-l1-2-0.dll": [
+        "FreeLibraryAndExitThread",
+        "FreeLibrary",
+        "LoadLibraryExW",
+        "GetProcAddress",
+        "GetModuleHandleW",
+        "GetModuleHandleExW",
+        "GetModuleFileNameW"
+      ],
+      "api-ms-win-core-handle-l1-1-0.dll": [
+        "CloseHandle"
+      ],
+      "api-ms-win-core-errorhandling-l1-1-0.dll": [
+        "GetLastError",
+        "RaiseException",
+        "SetLastError"
+      ],
+      "api-ms-win-core-synch-l1-1-0.dll": [
+        "SetEvent",
+        "CreateEventW",
+        "ReleaseMutex",
+        "InitializeCriticalSectionAndSpinCount",
+        "WaitForSingleObject",
+        "CreateMutexW"
+      ],
+      "api-ms-win-core-sysinfo-l1-1-0.dll": [
+        "GetSystemDirectoryW",
+        "GetSystemInfo",
+        "GetLocalTime",
+        "GetTickCount64"
+      ],
+      "api-ms-win-core-memory-l1-1-0.dll": [
+        "UnmapViewOfFile",
+        "VirtualFree",
+        "MapViewOfFile",
+        "CreateFileMappingW",
+        "VirtualQuery",
+        "ReadProcessMemory",
+        "VirtualAlloc",
+        "VirtualProtect"
+      ],
+      "api-ms-win-core-processthreads-l1-1-0.dll": [
+        "ExitProcess",
+        "TlsFree",
+        "DeleteProcThreadAttributeList",
+        "CreateProcessW",
+        "ResumeThread",
+        "GetExitCodeProcess",
+        "TerminateProcess",
+        "TlsSetValue",
+        "TlsGetValue",
+        "TlsAlloc",
+        "ExitThread",
+        "GetCurrentProcessId",
+        "CreateThread",
+        "OpenThread",
+        "InitializeProcThreadAttributeList",
+        "SuspendThread",
+        "UpdateProcThreadAttribute",
+        "GetCurrentProcess",
+        "GetCurrentThreadId"
+      ],
+      "api-ms-win-appmodel-runtime-l1-1-0.dll": [
+        "GetCurrentPackageFullName"
+      ],
+      "api-ms-win-core-string-l1-1-0.dll": [
+        "WideCharToMultiByte",
+        "MultiByteToWideChar"
+      ],
+      "api-ms-win-core-file-l1-1-0.dll": [
+        "GetFileSizeEx",
+        "ReadFile",
+        "DeleteFileW",
+        "SetFileInformationByHandle",
+        "GetFileInformationByHandle",
+        "WriteFile",
+        "CreateDirectoryW",
+        "SetFilePointerEx",
+        "GetFileType",
+        "SetEndOfFile",
+        "FlushFileBuffers",
+        "GetFileAttributesW",
+        "CreateFileW"
+      ],
+      "api-ms-win-core-file-l2-1-0.dll": [
+        "MoveFileExW"
+      ],
+      "api-ms-win-core-job-l2-1-0.dll": [
+        "SetInformationJobObject",
+        "CreateJobObjectW",
+        "AssignProcessToJobObject"
+      ],
+      "api-ms-win-core-profile-l1-1-0.dll": [
+        "QueryPerformanceFrequency",
+        "QueryPerformanceCounter"
+      ],
+      "api-ms-win-core-file-l2-1-2.dll": [
+        "CopyFileW"
+      ],
+      "api-ms-win-core-synch-l1-2-0.dll": [
+        "Sleep"
+      ],
+      "api-ms-win-core-heap-l1-1-0.dll": [
+        "GetProcessHeap",
+        "HeapAlloc",
+        "HeapCreate",
+        "HeapSize",
+        "HeapReAlloc",
+        "HeapFree"
+      ],
+      "api-ms-win-core-processthreads-l1-1-1.dll": [
+        "SetThreadContext",
+        "GetThreadContext",
+        "FlushInstructionCache"
+      ],
+      "api-ms-win-core-toolhelp-l1-1-0.dll": [
+        "Thread32Next",
+        "Thread32First",
+        "CreateToolhelp32Snapshot"
+      ],
+      "kernel32.dll": [
+        "GetExitCodeThread",
+        "EnterCriticalSection",
+        "LeaveCriticalSection",
+        "InitializeCriticalSectionEx",
+        "DeleteCriticalSection",
+        "EncodePointer",
+        "DecodePointer",
+        "LCMapStringEx",
+        "SleepConditionVariableSRW",
+        "GetCPInfo",
+        "GetStringTypeW",
+        "RtlCaptureContext",
+        "RtlLookupFunctionEntry",
+        "RtlVirtualUnwind",
+        "UnhandledExceptionFilter",
+        "SetUnhandledExceptionFilter",
+        "IsProcessorFeaturePresent",
+        "IsDebuggerPresent",
+        "GetStartupInfoW",
+        "InitializeSListHead",
+        "WakeAllConditionVariable",
+        "GetFileInformationByHandleEx",
+        "WaitForSingleObjectEx",
+        "AreFileApisANSI",
+        "ReleaseSRWLockExclusive",
+        "GetFullPathNameW",
+        "GetFileAttributesExW",
+        "FindNextFileW",
+        "FindFirstFileExW",
+        "FindFirstFileW",
+        "FindClose",
+        "GetLocaleInfoEx",
+        "LocalFree",
+        "FormatMessageA",
+        "TryAcquireSRWLockExclusive",
+        "AcquireSRWLockExclusive",
+        "GetSystemTimeAsFileTime"
+      ],
+      "api-ms-win-core-rtlsupport-l1-1-0.dll": [
+        "RtlUnwindEx",
+        "RtlUnwind",
+        "RtlPcToFileHeader"
+      ],
+      "api-ms-win-core-interlocked-l1-1-0.dll": [
+        "InterlockedFlushSList"
+      ],
+      "api-ms-win-core-fibers-l1-1-0.dll": [
+        "FlsSetValue",
+        "FlsGetValue",
+        "FlsFree",
+        "FlsAlloc"
+      ],
+      "api-ms-win-core-localization-l1-2-0.dll": [
+        "EnumSystemLocalesW",
+        "GetOEMCP",
+        "IsValidLocale",
+        "GetLocaleInfoW",
+        "LCMapStringW",
+        "IsValidCodePage",
+        "GetACP",
+        "GetUserDefaultLCID"
+      ],
+      "api-ms-win-core-processenvironment-l1-1-0.dll": [
+        "GetCommandLineW",
+        "GetEnvironmentStringsW",
+        "FreeEnvironmentStringsW",
+        "SetStdHandle",
+        "GetCommandLineA",
+        "GetStdHandle"
+      ],
+      "api-ms-win-core-console-l1-1-0.dll": [
+        "GetConsoleMode",
+        "WriteConsoleW",
+        "GetConsoleOutputCP",
+        "ReadConsoleW"
+      ]
+    },
+    "exports": [
+      "MPB_GetStatus",
+      "MPB_GetVersion",
+      "ll_memory_operator_overrided",
+      "ll_mod_disable",
+      "ll_mod_enable",
+      "ll_mod_load"
+    ]
+  },
+  "unchangedHostJarSha256": "2BCF1025F816FD85E9C2A99D9447F4C65EED5705EF727D069C12F7E2F7B7D6AB",
+  "foreignProfiles": {
+    "currentArke": {
+      "bytes": 36545024,
+      "sha256": "83D23F334CC8258E7BDCCBC966FD82CBEC5B4DD7D97EDFE958B8657A4175B152",
+      "callbackRvas": [
+        "0x96240",
+        "0x96330",
+        "0x96420"
+      ],
+      "callbackBytes": [
+        178,
+        188,
+        60
+      ],
+      "originalSlotRvas": [
+        "0x21B11B0",
+        "0x21B11B8",
+        "0x21B11C0"
+      ],
+      "registrationRva": "0x91BE0",
+      "unmodifiedSecondaryCallbackSlot": "0x21B11C8"
+    },
+    "modMenuBe": {
+      "bytes": 2215936,
+      "sha256": "BB7CBE2C75AF8C63434B86D4D527A4FAD932CB50643D295159418015B935F7EC",
+      "callbackRvas": [
+        "0xB8D40",
+        "0xB8DD0",
+        "0xB8E70",
+        "0xB8F50"
+      ],
+      "callbackBytes": [
+        128,
+        144,
+        212,
+        589
+      ],
+      "originalSlotRvas": [
+        "0x20DB18",
+        "0x20DB20",
+        "0x20DB28",
+        "0x20DB30"
+      ]
+    },
+    "observedOrder": {
+      "Present": [
+        "Arke",
+        "ModMenuBE",
+        "stock"
+      ],
+      "Present1": [
+        "Arke",
+        "ModMenuBE",
+        "stock"
+      ],
+      "ExecuteCommandLists": [
+        "Arke",
+        "stock"
+      ],
+      "ResizeBuffers": [
+        "ModMenuBE",
+        "stock"
+      ],
+      "ResizeBuffers1": [
+        "ModMenuBE",
+        "stock"
+      ]
+    },
+    "review": "Exact Arke IDA callback and registration review; exact ModMenuBE PDB/source review; read-only live route capture.",
+    "gameRvasChanged": false,
+    "guardsWeakened": false,
+    "foreignInstructionsChanged": false
+  },
+  "tests": {
+    "debug": {
+      "caseCount": 36,
+      "cases": [
+        "D3D12CombinedInteropTests-forward",
+        "D3D12CombinedInteropTests-reverse",
+        "D3D12CombinedInteropTests-arke-only",
+        "D3D12CombinedInteropTests-unknown-root",
+        "D3D12CombinedInteropTests-slot-empty",
+        "D3D12CombinedInteropTests-slot-recursive",
+        "D3D12CombinedInteropTests-unknown-tail",
+        "D3D12CombinedInteropTests-cycle",
+        "D3D12CombinedInteropTests-unknown-middle",
+        "D3D12CombinedInteropTests-callback-mutated",
+        "D3D12CombinedInteropTests-file-identity",
+        "D3D12InteropSlotTests-transactions",
+        "D3D12ArkeInteropTests-positive",
+        "D3D12ArkeInteropTests-unknown-hook",
+        "D3D12ArkeInteropTests-callback-mutated",
+        "D3D12ArkeInteropTests-slot-empty",
+        "D3D12ArkeInteropTests-slot-recursive",
+        "D3D12ModMenuInteropTests-positive",
+        "D3D12ModMenuInteropTests-unknown-hook",
+        "D3D12ModMenuInteropTests-callback-mutated",
+        "D3D12ModMenuInteropTests-slot-empty",
+        "D3D12ModMenuInteropTests-slot-recursive",
+        "ArkeSlotTests-legacy",
+        "D3D12NativeTests-warp",
+        "D3D12NativeTests-hardware-triple",
+        "D3D12RuntimeTests-normal",
+        "D3D12RuntimeTests-d3d11",
+        "D3D12AdmissionTests-rollback",
+        "D3D12ReuseTests-warp",
+        "D3D12TransferTests-warp",
+        "CinematicBridgeTests-regression",
+        "CinematicLaminaApiTests-regression",
+        "CinematicLaminaProfileTests-exact-profile",
+        "LoaderPolicyTests-regression",
+        "MenuBEWorkspaceTests-early",
+        "MenuBEWorkspaceTests-late"
+      ],
+      "result": "passed"
+    },
+    "release": {
+      "caseCount": 36,
+      "cases": [
+        "D3D12CombinedInteropTests-forward",
+        "D3D12CombinedInteropTests-reverse",
+        "D3D12CombinedInteropTests-arke-only",
+        "D3D12CombinedInteropTests-unknown-root",
+        "D3D12CombinedInteropTests-slot-empty",
+        "D3D12CombinedInteropTests-slot-recursive",
+        "D3D12CombinedInteropTests-unknown-tail",
+        "D3D12CombinedInteropTests-cycle",
+        "D3D12CombinedInteropTests-unknown-middle",
+        "D3D12CombinedInteropTests-callback-mutated",
+        "D3D12CombinedInteropTests-file-identity",
+        "D3D12InteropSlotTests-transactions",
+        "D3D12ArkeInteropTests-positive",
+        "D3D12ArkeInteropTests-unknown-hook",
+        "D3D12ArkeInteropTests-callback-mutated",
+        "D3D12ArkeInteropTests-slot-empty",
+        "D3D12ArkeInteropTests-slot-recursive",
+        "D3D12ModMenuInteropTests-positive",
+        "D3D12ModMenuInteropTests-unknown-hook",
+        "D3D12ModMenuInteropTests-callback-mutated",
+        "D3D12ModMenuInteropTests-slot-empty",
+        "D3D12ModMenuInteropTests-slot-recursive",
+        "ArkeSlotTests-legacy",
+        "D3D12NativeTests-warp",
+        "D3D12NativeTests-hardware-triple",
+        "D3D12RuntimeTests-normal",
+        "D3D12RuntimeTests-d3d11",
+        "D3D12AdmissionTests-rollback",
+        "D3D12ReuseTests-warp",
+        "D3D12TransferTests-warp",
+        "CinematicBridgeTests-regression",
+        "CinematicLaminaApiTests-regression",
+        "CinematicLaminaProfileTests-exact-profile",
+        "LoaderPolicyTests-regression",
+        "MenuBEWorkspaceTests-early",
+        "MenuBEWorkspaceTests-late"
+      ],
+      "result": "passed"
+    }
+  },
+  "loaderManifestRegressionTests": 5,
+  "realDllDormantAndUnsupportedHostSmoke": "passed",
+  "runtimeObserved": {
+    "workspaceRegistered": true,
+    "originalConfigureRegistered": true,
+    "nativeD3D12QueueVerified": true,
+    "drawnFrames": 17276,
+    "compositionFailures": 0,
+    "cameraApplied": 29956,
+    "cameraConflicts": 0,
+    "cameraFaults": 0,
+    "resizeCount": 0,
+    "startupFontStallRecovered": true
+  },
+  "acceptedCamera3": {
+    "userFeedback": "能用",
+    "dllSha256": "F7BDD696F0F5067FFAECD0FFED0DF8D6725C76DC267967257EB2746F746EF249",
+    "applied": 9072,
+    "conflicts": 0,
+    "faults": 0
+  },
+  "limitations": [
+    "Live submission is established for this exact setup; visual flicker cannot be established from logs alone.",
+    "Both resize routes were checked in owned GPU fixtures, but not exercised by this live session.",
+    "Unreviewed graphics hook owners retain fallback."
+  ],
+  "gameRvasChanged": false,
+  "foreignInstructionsChanged": false,
+  "guardChecksWeakened": false
+}

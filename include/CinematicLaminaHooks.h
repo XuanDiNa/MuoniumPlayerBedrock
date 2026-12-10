@@ -10,6 +10,7 @@ struct CinematicLaminaApi {
     bool (*detach)(void*,void*,bool){};
     std::uintptr_t reviewedRenderOwner{};
     std::array<std::uintptr_t,2> reviewedSetupOwners{};
+    char const* reviewedOwnerName{};
 };
 bool ResolveCinematicLaminaApi(CinematicLaminaApi&) noexcept;
 using CinematicCodeRead=bool(*)(void*,std::uintptr_t,void*,std::size_t);
