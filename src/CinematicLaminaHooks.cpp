@@ -43,6 +43,7 @@ bool ResolveCinematicLaminaApi(CinematicLaminaApi& result) noexcept {
         result.attach=reinterpret_cast<decltype(result.attach)>(hook);result.detach=reinterpret_cast<decltype(result.detach)>(unhook);
         auto lamium=GetModuleHandleW(L"Lamium.dll");
         if(lamium&&ModuleFile(lamium,8140800,"7E9B6859B43A826021409F4EB87D34157D527D730E7AF44D26297665FE9B24C8")){
+            result.reviewedOwnerName="lamium-0.7.0";
             constexpr unsigned char render[]{0x55,0x56,0x48,0x83,0xec,0x68,0x48,0x8d,0x6c,0x24,0x60,0x48,0xc7,0x45,0x00,0xfe,
                 0xff,0xff,0xff,0x4c,0x89,0x45,0xd0,0x48,0x89,0x55,0xd8,0x48,0x89,0x4d,0xf0,0x48};
             auto address=reinterpret_cast<std::uintptr_t>(lamium)+0x34d5c0;
@@ -57,6 +58,26 @@ bool ResolveCinematicLaminaApi(CinematicLaminaApi& result) noexcept {
             address=reinterpret_cast<std::uintptr_t>(lamium)+0x2d850;
             if(ExecutableOwner(reinterpret_cast<void*>(address),lamium)&&OwnerPrefix(address,setup))result.reviewedSetupOwners[0]=address;
             address=reinterpret_cast<std::uintptr_t>(lamium)+0x1ed710;
+            if(ExecutableOwner(reinterpret_cast<void*>(address),lamium)&&OwnerPrefix(address,copy))result.reviewedSetupOwners[1]=address;
+        }
+        else if(lamium&&ModuleFile(lamium,9774080,"840E3DA8B03AA2E35A29EE2FD8612F22D344A5B2876A300B9ECD1E3E74042288")){
+            result.reviewedOwnerName="lamium-0.9.0";
+            // Independently reviewed 0.9.0 registration and resident-original
+            // forwarding. Identical prefixes do not authorize another image.
+            constexpr unsigned char render[]{0x55,0x56,0x48,0x83,0xec,0x68,0x48,0x8d,0x6c,0x24,0x60,0x48,0xc7,0x45,0x00,0xfe,
+                0xff,0xff,0xff,0x4c,0x89,0x45,0xd0,0x48,0x89,0x55,0xd8,0x48,0x89,0x4d,0xf0,0x48};
+            auto address=reinterpret_cast<std::uintptr_t>(lamium)+0x4b76e0;
+            if(ExecutableOwner(reinterpret_cast<void*>(address),lamium)&&OwnerPrefix(address,render))result.reviewedRenderOwner=address;
+            // setupCamera delay import 0x900dd8. FreeCameraSetupHook (Normal,
+            // registration 0x2f3a0) and CameraCopyHook (Highest, 0x20a760) call
+            // their resident originals before camera post-processing/copying.
+            constexpr unsigned char setup[]{0x55,0x56,0x57,0x48,0x83,0xec,0x30,0x48,0x8d,0x6c,0x24,0x30,0x48,0xc7,0x45,0xf8,
+                0xfe,0xff,0xff,0xff,0x48,0x89,0xd6,0x48,0x89,0xcf,0x48,0x63,0x0d,0x97,0x40,0x8d};
+            constexpr unsigned char copy[]{0x55,0x56,0x57,0x48,0x81,0xec,0x50,0x01,0x00,0x00,0x48,0x8d,0xac,0x24,0x80,0x00,
+                0x00,0x00,0x44,0x0f,0x29,0x95,0xc0,0x00,0x00,0x00,0x44,0x0f,0x29,0x8d,0xb0,0x00};
+            address=reinterpret_cast<std::uintptr_t>(lamium)+0x2f860;
+            if(ExecutableOwner(reinterpret_cast<void*>(address),lamium)&&OwnerPrefix(address,setup))result.reviewedSetupOwners[0]=address;
+            address=reinterpret_cast<std::uintptr_t>(lamium)+0x20c6c0;
             if(ExecutableOwner(reinterpret_cast<void*>(address),lamium)&&OwnerPrefix(address,copy))result.reviewedSetupOwners[1]=address;
         }
         return true;

@@ -62,6 +62,7 @@ static std::vector<unsigned char> ReadPixels(Fixture& f,UINT index){
     std::vector<unsigned char> result(f.width*f.height*4);for(UINT y=0;y<f.height;++y)std::memcpy(result.data()+y*f.width*4,static_cast<char*>(data)+footprint.Offset+y*footprint.Footprint.RowPitch,f.width*4);
     D3D12_RANGE noWrite{};read->Unmap(0,&noWrite);return result;
 }
+#ifndef MP_ARKE_FIXTURE_ONLY
 int main(int argc,char** argv){try{
     Require(argc==2||argc==3,"exact Arke image path required");
     std::string mode=argc==3?argv[2]:"";
@@ -139,3 +140,4 @@ int main(int argc,char** argv){try{
     }
     std::cout<<"D3D12_ARKE_INTEROP structural=true arkeCodeExecuted=false mode="<<mode<<" passed\n";return 0;
 }catch(std::exception const& e){std::cerr<<"FAIL "<<e.what()<<"\n";return 1;}}
+#endif

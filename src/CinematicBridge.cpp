@@ -241,10 +241,11 @@ bool InstallSceneDispatch() noexcept {
     VirtualProtect(reinterpret_cast<void*>(base+native->sceneSlot),8,old,&discarded);
     return AdmissionFailure("scene-restore-protection",native->sceneSlot,GetLastError());
 }
-void LogSharedHooks(bool occupied,bool setupOccupied) noexcept {
+void LogSharedHooks(bool occupied,bool setupOccupied,CinematicLaminaApi const& api) noexcept {
+    auto owner=api.reviewedOwnerName?api.reviewedOwnerName:"reviewed";
     char text[192]{};std::snprintf(text,sizeof text,
-        "CINEMATIC_HOOK revision=ll-coexist2 backend=levilamina-shared renderOwner=%s setupOwner=%s hooks=5",
-        occupied?"lamium-0.7.0":"original",setupOccupied?"lamium-0.7.0":"original");Log(folder,text);
+        "CINEMATIC_HOOK revision=ll-coexist3 backend=levilamina-shared renderOwner=%s setupOwner=%s hooks=5",
+        occupied?owner:"original",setupOccupied?owner:"original");Log(folder,text);
 }
 bool Install() noexcept {
     __try{
@@ -279,7 +280,7 @@ bool Install() noexcept {
             for(;made<5;++made){auto status=api.attach(hooks[made],detours[made],originals[made],300,true);
                 if(status){AdmissionFailure("shared-hook-create",static_cast<std::uint32_t>(reinterpret_cast<std::uintptr_t>(hooks[made])-base),status);break;}}
             if(made==5&&InstallSceneDispatch()){
-                LogSharedHooks(occupied,setupOccupied);return true;
+                LogSharedHooks(occupied,setupOccupied,api);return true;
             }
             while(made){--made;if(!api.detach(hooks[made],detours[made],true))AdmissionFailure("shared-hook-rollback",static_cast<std::uint32_t>(reinterpret_cast<std::uintptr_t>(hooks[made])-base));}
             return false;

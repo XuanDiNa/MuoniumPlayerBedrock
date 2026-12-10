@@ -24,7 +24,8 @@ system detours, and readable nonrecursive original pointers on writable pages
 inside the verified image. The module is pinned before slot use. Four pointer
 updates use compare/exchange with rollback on conflict. Muonium never rewrites
 the foreign callback bodies or removes ModMenuBE's hooks. All remaining system
-entries must still be pristine. Existing Arke admission remains separate.
+entries must still be pristine. Combined Arke / ModMenuBE ownership now uses
+the per-function plan described in [D3D12-COMBINED-INTEROP.md](D3D12-COMBINED-INTEROP.md).
 
 `D3D12ModMenuInteropTests` maps the exact DLL without running its entry point,
 imports or callbacks. It reproduces the detours, verifies admission, then uses
