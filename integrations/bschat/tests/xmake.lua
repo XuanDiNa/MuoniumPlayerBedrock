@@ -1,0 +1,8 @@
+set_project("muonium-bschat-mailbox-tests")
+add_rules("mode.debug", "mode.release")
+target("mailbox-tests")
+    set_kind("binary")
+    set_languages("c++20")
+    add_defines("NOMINMAX", "UNICODE", "_UNICODE")
+    add_cxflags("/utf-8", "/EHsc")
+    add_files("mailbox.cpp")

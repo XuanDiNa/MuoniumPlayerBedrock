@@ -3,7 +3,10 @@
 #include <iostream>
 #include <stdexcept>
 #include "WorkspaceHandoff.h"
+#include "Jobs.h"
 namespace {
+unsigned settingsOpens{},lastAction{};
+LRESULT CALLBACK WindowProc(HWND h,UINT m,WPARAM w,LPARAM l){if(m==mp::OpenPlayerMessage){lastAction=unsigned(w);++settingsOpens;return 0;}return DefWindowProcW(h,m,w,l);}
 void Need(bool v,char const* s){if(!v)throw std::runtime_error(s);}
 template<class F>F Sym(HMODULE h,char const* n){auto p=GetProcAddress(h,n);Need(p!=nullptr,n);return reinterpret_cast<F>(p);}
 void Pump(unsigned ms){auto end=GetTickCount64()+ms;do{MSG m{};while(PeekMessageW(&m,nullptr,0,0,PM_REMOVE)){TranslateMessage(&m);DispatchMessageW(&m);}Sleep(5);}while(GetTickCount64()<end);}
@@ -16,18 +19,34 @@ int wmain(int argc,wchar_t** argv){try{
     std::filesystem::create_directories(folder/"interface");std::filesystem::copy_file(root/"modmenu.settings.json",folder/"interface/modmenu.settings.json",std::filesystem::copy_options::overwrite_existing);
     auto owner=LoadLibraryW((folder/"MuoniumPlayerBedrock.dll").c_str());Need(owner!=nullptr,"provider DLL");
     auto start=Sym<void(*)(HWND,wchar_t const*)>(owner,"OwnerStart");auto stop=Sym<void(*)()>(owner,"OwnerStop");
+    WNDCLASSW wc{};wc.lpfnWndProc=WindowProc;wc.hInstance=GetModuleHandleW(nullptr);wc.lpszClassName=L"OwnedOriginalSettingsFixture";RegisterClassW(&wc);
+    auto window=CreateWindowW(wc.lpszClassName,L"",0,0,0,0,0,HWND_MESSAGE,nullptr,wc.hInstance,nullptr);Need(window!=nullptr,"owned settings request window");
     bool late=argc==5;
-    if(late){start(nullptr,folder.c_str());Pump(150);}
+    if(late){start(window,folder.c_str());Pump(150);}
     auto menu=LoadLibraryW((mods/"ModMenuBE/ModMenuBE.dll").c_str());Need(menu!=nullptr,"local4 fixture");
     int mode=argc>=4?std::stoi(argv[3]):0;auto setMode=Sym<void(*)(int)>(menu,"WorkspaceMode");setMode(mode);
-    if(!late)start(nullptr,folder.c_str());Pump(250);
+    if(!late)start(window,folder.c_str());Pump(250);
     if(mode){Need(!Sym<uint64_t(*)()>(menu,"WorkspaceSession")(),"unready/invalid workspace API must not register or fall back to local3");setMode(0);}
     Pump(350);
-    Need(!Sym<bool(*)()>(menu,"FixtureRegistered")(),"local4 Configure must remain ordinary settings, not external tools");
+    Need(Sym<bool(*)()>(menu,"FixtureRegistered")(),"Configure must register original settings while retaining Workspace");
     Need(std::filesystem::exists(folder/"modmenu.settings.json"),"local4 must keep the root ordinary settings descriptor");
     Need(Sym<uint64_t(*)()>(menu,"WorkspaceSession")()!=0,"local4 provider must register through the real identity-checked API");
     auto state=Sym<mp::WorkspaceRequest(*)()>(owner,"OwnerState");auto phase=Sym<bool(*)(unsigned,unsigned)>(owner,"OwnerPhase");
     Need(state().request==0,"discovery cannot request Java or network work");
+    Need(settingsOpens==0,"registration must not open settings");
+    Need(Sym<bool(*)()>(menu,"FixtureInvoke")(),"explicit original Configure action");
+    Need(settingsOpens==0,"Configure callback only queues the request");Pump(200);
+    Need(settingsOpens==1&&lastAction==12,"Configure asynchronously opens original settings exactly once");
+    Pump(100);Need(settingsOpens==1,"passive polling cannot replay Configure");
+    Sym<void(*)()>(owner,"OwnerSettings")();Pump(350);
+    Need(!Sym<bool(*)()>(menu,"FixtureRegistered")(),"Shortcut settings must bypass external Configure while the passive page is open");
+    Need(settingsOpens==1,"Opening shortcut settings cannot loop into original Configure");
+    Need(Sym<int(*)()>(menu,"FixtureMenuVisible")()==1,"Shortcut settings must open the passive settings page");
+    Need(std::filesystem::exists(folder/"modmenu.settings.json"),"Shortcut settings must keep the root descriptor");
+    Sym<void(*)(bool)>(menu,"FixtureMenuOpen")(false);Pump(350);
+    Need(Sym<bool(*)()>(menu,"FixtureRegistered")(),"Configure restores when shortcut settings closes");
+    Need(Sym<bool(*)()>(menu,"FixtureInvoke")(),"Configure after shortcut settings");Pump(200);
+    Need(settingsOpens==2&&lastAction==12,"Restored Configure returns to original settings");
     auto begin=Sym<uint64_t(*)(char const*)>(menu,"WorkspaceBegin");auto menuPhase=Sym<unsigned(*)()>(menu,"WorkspacePhase");
     auto finish=Sym<void(*)()>(menu,"WorkspaceFinish");
     Need(!begin("unknown"),"undeclared target refused");
@@ -46,5 +65,6 @@ int wmain(int argc,wchar_t** argv){try{
     Need(state().phase==mp::WorkspacePhase::Cancelled&&menuPhase()==6,"deadline cancels undelivered UI instead of replaying");finish();
     Sym<void(*)(bool)>(owner,"OwnerEnabled")(false);Pump(150);Need(begin("player")!=0,"disabled explicit menu request");Pump(150);Need(menuPhase()==6,"disabled provider refuses UI execution");finish();
     stop();Need(!Sym<uint64_t(*)()>(menu,"WorkspaceSession")(),"workspace shutdown unregisters");
-    std::cout<<"local4 ordinary Configure and identity-checked workspace passed\n";return 0;
+    Need(!Sym<bool(*)()>(menu,"FixtureRegistered")(),"shutdown unregisters original settings callback");DestroyWindow(window);
+    std::cout<<"Original Configure and identity-checked workspace passed\n";return 0;
 }catch(std::exception const&e){std::cerr<<e.what()<<'\n';return 1;}}

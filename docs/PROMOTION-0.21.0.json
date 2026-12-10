@@ -1,0 +1,97 @@
+{
+  "version": "0.21.0",
+  "baseVersion": "0.21.0-test6",
+  "generatedUtc": "2026-12-10T07:58:41.674802+00:00",
+  "native": {
+    "vanilla": {
+      "beforeSha256": "2196615F327496E2DF9EF118849DD23CC79DD682595E2BB46CF8B6C34CF9F4B3",
+      "afterSha256": "E142F5040AF1362797C0E8E4BB8CCA19AD4B9355FDD1016F05F9D7E7ACA49032",
+      "section": ".rdata",
+      "offset": 723488,
+      "executableSectionsUnchanged": true,
+      "executableSections": {
+        ".text": "ADCC9F668041196E07B265EAE01986C04C54A430B7CF0E16A40C0B9BA8FBA6CE"
+      }
+    },
+    "levilamina": {
+      "beforeSha256": "BD1966E2F9F841857B282586075CD421FCD5DCB085953CAD0BF44591AF16FF9B",
+      "afterSha256": "3B900DE337F078298EF464CF81AFA632B3239F0166D0E1776A1C5B58ECF21467",
+      "section": ".rdata",
+      "offset": 725056,
+      "executableSectionsUnchanged": true,
+      "executableSections": {
+        ".text": "F3A4B3369FF9713391CCA69B04F029C9C63D5B8E3B1C5FC93C3D2530588F4FAC"
+      }
+    }
+  },
+  "jvm": {
+    "beforeSha256": "50FC7F1809D3B74508CC9A86494574078900FC6995070A0803D2982486DC57F8",
+    "afterSha256": "2BCF1025F816FD85E9C2A99D9447F4C65EED5705EF727D069C12F7E2F7B7D6AB",
+    "classes": [
+      {
+        "path": "com/muoniumplayer/bedrock/BedrockOverlay.class",
+        "replacements": 1,
+        "classBodyUnchanged": true
+      },
+      {
+        "path": "com/muoniumplayer/bedrock/HostWatchdog.class",
+        "replacements": 1,
+        "classBodyUnchanged": true
+      },
+      {
+        "path": "com/muoniumplayer/bedrock/OverlayDiagnostics.class",
+        "replacements": 1,
+        "classBodyUnchanged": true
+      },
+      {
+        "path": "com/muoniumplayer/core/MuoniumPlayerExtension.class",
+        "replacements": 1,
+        "classBodyUnchanged": true
+      },
+      {
+        "path": "com/muoniumplayer/core/preset/PresetService.class",
+        "replacements": 1,
+        "classBodyUnchanged": true
+      },
+      {
+        "path": "com/muoniumplayer/core/screens/hud/HudSettingsModel.class",
+        "replacements": 1,
+        "classBodyUnchanged": true
+      },
+      {
+        "path": "com/muoniumplayer/core/screens/ncm/SPlayerSettingsSheet.class",
+        "replacements": 1,
+        "classBodyUnchanged": true
+      },
+      {
+        "path": "com/muoniumplayer/core/screens/onboarding/steps/WelcomeStep.class",
+        "replacements": 1,
+        "classBodyUnchanged": true
+      },
+      {
+        "path": "com/muoniumplayer/MuoniumPlayerClient.class",
+        "replacements": 1,
+        "classBodyUnchanged": true
+      },
+      {
+        "path": "com/muoniumplayer/party/MpPartyClient.class",
+        "replacements": 1,
+        "classBodyUnchanged": true
+      }
+    ],
+    "unchangedOtherMembers": true,
+    "unchangedMethodBodies": true
+  },
+  "behaviorChanges": false,
+  "provenance": "accepted test6 artifacts",
+  "manualAcceptance": {
+    "candidate": "0.21.0-test6",
+    "setup": "Minecraft 1.26.52.03 vanilla, Windows x64",
+    "userFeedback": "正常順暢",
+    "promotedVersionInGameRetest": false
+  },
+  "changes": [
+    "Version string 0.21.0-test6 -> 0.21.0",
+    "Package metadata and release documentation"
+  ]
+}

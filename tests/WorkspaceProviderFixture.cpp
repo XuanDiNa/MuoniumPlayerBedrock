@@ -6,4 +6,5 @@ extern "C" __declspec(dllexport) void OwnerStop(){jobs.reset();}
 extern "C" __declspec(dllexport) mp::WorkspaceRequest OwnerState(){return jobs->Workspace().Read();}
 extern "C" __declspec(dllexport) bool OwnerPhase(unsigned from,unsigned to){auto r=jobs->Workspace().Read();return jobs->Workspace().Transition(r,mp::WorkspacePhase(from),mp::WorkspacePhase(to));}
 extern "C" __declspec(dllexport) void OwnerEnabled(bool value){jobs->Enabled(value);}
+extern "C" __declspec(dllexport) void OwnerSettings(){jobs->OpenSettings();}
 extern "C" __declspec(dllexport) void OwnerExpire(){auto r=jobs->Workspace().Read();r.deadline=GetTickCount64()-1;jobs->Workspace().Offer(r);}

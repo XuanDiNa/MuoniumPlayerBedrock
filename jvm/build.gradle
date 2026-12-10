@@ -2,7 +2,8 @@ plugins { id 'java'; id 'application' }
 
 // The player remains Java. Reuse the pinned source roots; do not recreate its
 // music model, queues, lyric state machines or widget implementation in C++.
-def reference = file('../vendor/MuoniumPlayer-2.5.2')
+def sync273 = project.hasProperty('upstream273')
+def reference = file(sync273 ? '../vendor/MuoniumPlayer-2.7.3' : '../vendor/MuoniumPlayer-2.5.2')
 def legacyLibraries = file('../vendor/MuoniumPlayer-reference/26.3/libs')
 def commonRoot = new File(reference, 'muonium-common/src/main/java')
 def versionRoot = new File(reference, '26.3/src/main/java')
@@ -92,7 +93,13 @@ def reusedSources = files(
                 exclude 'com/muoniumplayer/core/screens/MuoniumConfigNotice.java'
             })
 tasks.register('preparePlatform', Exec) {
-    commandLine 'py', '../tools/prepare_jvm_sources.py'
+    commandLine 'py', sync273 ? '../tools/prepare_upstream273.py' : '../tools/prepare_jvm_sources.py'
+    if(sync273) {
+        inputs.file '../tools/prepare_upstream273.py'
+        inputs.file '../tools/upstream273_host_overlay.py'
+        inputs.file '../tools/upstream273_language_overlay.py'
+        inputs.dir 'src/upstream273'
+    }
     inputs.dir reference
     inputs.file '../tools/prepare_jvm_sources.py'
     inputs.file '../tools/streaming_mix_overlay.py'
@@ -116,11 +123,17 @@ tasks.register('preparePlatform', Exec) {
     inputs.file '../tools/upstream25.py'
     inputs.file '../tools/upstream25.json'
     inputs.dir '../vendor/MuoniumPlayer-2.5.2'
-    outputs.dir layout.buildDirectory.dir('generated/platform')
+    outputs.dir layout.buildDirectory.dir(sync273 ? 'generated/platform273' : 'generated/platform')
+    if(sync273) {
+        inputs.dir 'src/main/java'
+        inputs.dir 'src/test/java'
+        outputs.dir layout.buildDirectory.dir('generated/test273')
+    }
 }
 sourceSets {
     main {
-        java.srcDirs = ['src/main/java', 'build/generated/platform']
+        java.srcDirs = sync273 ? ['build/generated/platform273'] : ['src/main/java', 'build/generated/platform']
+        if(sync273) java.exclude 'com/muoniumplayer/ffmpeg/bridge/**'
         java.exclude { entry -> entry.file.parentFile.name == 'bedrock' &&
                 entry.file.toPath().startsWith(file('src/main/java').toPath()) &&
                 entry.file.name in ['CacheManagerScreen.java', 'HostToolsScreen.java', 'RoomProxyScreen.java', 'RoomVoice.java'] }
@@ -131,7 +144,14 @@ sourceSets {
 
     }
     test {
-        java.srcDirs = ['src/test/java', new File(reference, 'muonium-common/src/test/java')]
+        java.srcDirs = sync273 ? ['build/generated/test273'] : ['src/test/java', new File(reference, 'muonium-common/src/test/java')]
+        if(sync273) {
+            java.include 'com/muoniumplayer/automix/**'
+            java.include 'com/muoniumplayer/core/audio/**'
+            java.include 'com/muoniumplayer/core/screens/hudstudio/**'
+            java.include 'com/muoniumplayer/core/screens/ncm/splayer/**'
+            java.include 'com/muoniumplayer/testsupport/**'
+        }
 
         java.include 'com/muoniumplayer/core/lyrics3d/**'
         java.include 'com/muoniumplayer/core/ncm/music/LocalPlaylistStoreTest.java'
@@ -181,7 +201,7 @@ sourceSets {
 }
 tasks.named('compileJava', JavaCompile) {
     dependsOn 'preparePlatform'
-    setSource(files(sourceSets.main.java, reusedSources))
+    setSource(sync273 ? sourceSets.main.java : files(sourceSets.main.java, reusedSources))
 }
 
 tasks.register('languageTest', Test) {
@@ -320,10 +340,16 @@ tasks.named('processResources') {
     filesMatching('muonium/presets/builtin/default.mpreset.json') {
         filter { line -> line.replace('、运镜', '') }
     }
-    inputs.property('bedrockSmtcSessionArtVersion', 1)
+    inputs.property('bedrockSmtcSessionArtVersion', 2)
     filesMatching('muonium/external/SmtcWatcher.cs') {
         filter { line -> line.replace('string location = typeof(SmtcWatcher).Assembly.Location;',
-            'string session = Environment.GetEnvironmentVariable("MUONIUM_SMTC_ART_DIR"); if (!String.IsNullOrEmpty(session) && Directory.Exists(session)) return session; string location = typeof(SmtcWatcher).Assembly.Location;') }
+            'string session = Environment.GetEnvironmentVariable("MUONIUM_SMTC_ART_DIR"); if (!String.IsNullOrEmpty(session) && Directory.Exists(session)) return session; string location = typeof(SmtcWatcher).Assembly.Location;')
+            .replace('WndProcDelegate proc = WndProc;', 'WndProcDelegate proc = WindowProc;')
+            .replace('if (RegisterClassW(ref wc) == 0u) return IntPtr.Zero;',
+                'lock (WindowClassGate) { if (!windowClassRegistered) { if (RegisterClassW(ref wc) == 0u) return IntPtr.Zero; windowClassRegistered = true; } }')
+            .replace('private delegate IntPtr WndProcDelegate(IntPtr window, uint message, IntPtr wParam, IntPtr lParam);',
+                'private delegate IntPtr WndProcDelegate(IntPtr window, uint message, IntPtr wParam, IntPtr lParam);\n        private static readonly WndProcDelegate WindowProc = WndProc;\n        private static readonly object WindowClassGate = new object();\n        private static bool windowClassRegistered;')
+            .replace('0x08000000u /* WS_EX_TOOLWINDOW */', '0x08000080u /* WS_EX_NOACTIVATE | WS_EX_TOOLWINDOW */') }
     }
 }
 tasks.withType(JavaExec).configureEach {
@@ -628,6 +654,21 @@ tasks.register('progressiveRegressionTest', Test) {
     systemProperty 'muonium.skija.autoDownload', 'false'
 }
 
+tasks.register('logFixTest', Test) {
+    useJUnitPlatform()
+    testClassesDirs = sourceSets.test.output.classesDirs
+    classpath = sourceSets.test.runtimeClasspath
+    include '**/ProgressiveAudioTest.class', '**/AudioRangeRecoveryTest.class'
+    include '**/StreamingSeekTest.class', '**/AllSourceStreamingTest.class'
+    include '**/StreamingTransportCoverageTest.class', '**/StreamingTransitionTest.class'
+    include '**/PartyAvailabilityTest.class', '**/HostWatchdogTest.class'
+    forkEvery = 1
+    def fixtureRoot = layout.buildDirectory.dir('log-fix-runtime').get().asFile
+    doFirst { fixtureRoot.mkdirs() }
+    workingDir fixtureRoot
+    systemProperty 'muonium.skija.autoDownload', 'false'
+}
+
 tasks.register('youtubeBrowserProbe', JavaExec) {
     dependsOn testClasses
     classpath = sourceSets.test.runtimeClasspath
@@ -822,4 +863,45 @@ tasks.register('roomProxyUiTest', Test) {
     doFirst { fixtureRoot.mkdirs() }
     workingDir fixtureRoot
     systemProperty 'muonium.skija.autoDownload', 'false'
+}
+
+if (sync273) {
+    apply from: "upstream273-ffmpeg.gradle"
+    tasks.named('languageTest') {
+        include '**/Upstream273LanguageTest.class'
+        include 'com/muoniumplayer/core/screens/hudstudio/*Test.class'
+        forkEvery = 1
+    }
+    tasks.named('test') { exclude '**/Upstream273RenderTest.class', '**/TrackMenuRenderTest.class' }
+    tasks.register('trackMenuRenderTest', Test) {
+        useJUnitPlatform()
+        testClassesDirs = sourceSets.test.output.classesDirs
+        classpath = sourceSets.test.runtimeClasspath
+        include '**/TrackMenuRenderTest.class'
+        systemProperty 'muonium.skija.autoDownload', 'false'
+    }
+    tasks.register('uiUpdatePolicyTest', Test) {
+        useJUnitPlatform()
+        testClassesDirs = sourceSets.test.output.classesDirs
+        classpath = sourceSets.test.runtimeClasspath
+        include '**/HostSettingsTest.class', '**/HostHudSyncTest.class', '**/HudControlsTest.class'
+        include '**/OverlayFocusInputTest.class', '**/OverlaySessionTest.class', '**/ExternalScreenLifecycleTest.class'
+        forkEvery = 1
+        systemProperty 'muonium.skija.autoDownload', 'false'
+    }
+    tasks.register('upstream273RenderTest', Test) {
+        useJUnitPlatform()
+        testClassesDirs = sourceSets.test.output.classesDirs
+        classpath = sourceSets.test.runtimeClasspath
+        include '**/Upstream273RenderTest.class'
+        forkEvery = 1
+        systemProperty 'muonium.skija.autoDownload', 'false'
+    }
+    tasks.withType(Test).configureEach {
+        def migrationRoot=layout.buildDirectory.dir('upstream273-tests/'+name).get().asFile
+        workingDir migrationRoot
+        doFirst { migrationRoot.mkdirs() }
+        systemProperty 'muonium.voice.codecPath', file('../native/room-voice/build/windows/x64/release/MuoniumVoice.dll').absolutePath
+        systemProperty 'muonium.nativeFixtureDirectory', file('../build/windows/x64/release').absolutePath
+    }
 }

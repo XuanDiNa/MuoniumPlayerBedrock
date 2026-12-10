@@ -1,0 +1,5 @@
+/tests/.xmake/
+/tests/build/
+/upstream/.xmake/
+/upstream/build/
+/upstream/bin/

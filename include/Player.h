@@ -21,7 +21,7 @@ struct Config {
     int lyricColorRed{255}, lyricColorGreen{255}, lyricColorBlue{255};
     int volume{70}, lyricsFontSize{22}, lyricsOffsetY{70}, repeat{0};
     int lyricsTimeOffsetMs{};
-    int lyricsMode{1};
+    int lyricsMode{2};
     std::string openKey{"NONE"}, playPauseKey{"NONE"}, nextKey{"NONE"}, previousKey{"NONE"};
     std::string speakerKey{"NONE"};
     std::string miniPlayerKey{"NONE"},hudEditorKey{"NONE"},islandSearchKey{"NONE"};

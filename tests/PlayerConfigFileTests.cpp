@@ -10,6 +10,9 @@ int main(){try{
     Need(std::filesystem::create_directory(folder),"owned empty fixture directory");auto path=folder/L"MuoniumPlayerBedrock.json";
     Need(mp::EnsurePlayerConfig(folder),"missing settings must be created without needing Java or a shortcut");
     auto c=mp::ParseConfig(Read(path));Need(c.enabled&&c.openKey=="NONE"&&c.speakerKey=="NONE","native defaults remain enabled and shortcuts unbound");
+    Need(c.lyricsMode==2,"new installs default to world-positioned 3D lyrics");
+    Need(mp::ParseConfig("{}").lyricsMode==2,"missing mode uses the same world 3D default");
+    for(int mode:{0,1,2})Need(mp::ParseConfig("{\"lyricsMode\":"+std::to_string(mode)+"}").lyricsMode==mode,"explicit lyric preferences must be preserved");
     {std::ofstream f(path,std::ios::binary);f<<"{\"enabled\":false,\"openKey\":\"CTRL+F6\",\"foreign\":123}";}
     auto original=Read(path);Need(mp::EnsurePlayerConfig(folder)&&Read(path)==original,"existing user settings must remain byte-identical");
     {std::ofstream f(path,std::ios::binary);f<<"{invalid settings";}

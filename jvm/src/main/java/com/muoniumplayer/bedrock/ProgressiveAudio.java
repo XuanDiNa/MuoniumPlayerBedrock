@@ -132,10 +132,21 @@ public final class ProgressiveAudio {
             return s.available(end-1)>0?2:1;
         }
         long ahead=s.available(index);
-        long threshold=(long)s.rate*s.channels*(s.buffering?1000:350)/1000;
+        // Keep fast initial playback. After a sequential stream underruns,
+        // refill a useful reserve instead of oscillating at one second.
+        // Browser-positioned sources retain their existing seek handshake.
+        int recoveryMs=s.source instanceof PositionedSource?1000:3000;
+        long threshold=(long)s.rate*s.channels*(s.buffering?recoveryMs:350)/1000;
         threshold=Math.min(threshold,(long)s.getNumFrames()*s.channels-index);
         if(s.source instanceof PositionedSource positioned&&ahead<threshold)positioned.request(index/s.channels);
-        s.buffering=ahead<threshold;
+        boolean waiting=ahead<threshold;
+        if(waiting!=s.buffering){
+            if(waiting)s.bufferingSince=System.nanoTime();
+            System.out.println("PROGRESSIVE_BUFFER state="+(waiting?"waiting":"resumed")
+                +" positionMs="+(index*1000/s.rate/s.channels)+" aheadMs="+(ahead*1000/s.rate/s.channels)
+                +" waitMs="+(waiting?0:(System.nanoTime()-s.bufferingSince)/1_000_000));
+        }
+        s.buffering=waiting;
         return s.buffering?1:0;
     }
     public static float durationMillis(File file) {
@@ -215,7 +226,7 @@ public final class ProgressiveAudio {
         final com.muoniumplayer.core.ncm.music.StreamingTrackLoudness loudness;
         volatile boolean closed,eof,buffering,rangeUnsupported,analysisAll;volatile Throwable failure;
         final java.util.concurrent.atomic.AtomicBoolean claimed=new java.util.concurrent.atomic.AtomicBoolean();
-        volatile long written,requested;volatile long[][] spans=new long[0][];
+        volatile long written,requested;long bufferingSince;volatile long[][] spans=new long[0][];
         final Object changed=new Object();Thread worker,seeker;volatile FrameSource seekingSource;
         long cacheOffset=-1;final ByteBuffer cache=ByteBuffer.allocate(16384).order(ByteOrder.LITTLE_ENDIAN);
         Sample(FrameSource source,AudioRanges remote,byte[] header,String retentionKey,boolean downloadAll)throws IOException {

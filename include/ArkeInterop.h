@@ -38,7 +38,7 @@ inline bool LoadImage(std::filesystem::path const& path,std::vector<unsigned cha
     if(n<4096||n>512*1024*1024)return false;bytes.resize(static_cast<std::size_t>(n));file.seekg(0);
     return bool(file.read(reinterpret_cast<char*>(bytes.data()),n));
 }
-inline bool HashMatches(std::vector<unsigned char> const& bytes){
+inline bool HashMatches(std::vector<unsigned char> const& bytes,char const* expected=ImageHash){
     BCRYPT_ALG_HANDLE algorithm{};BCRYPT_HASH_HANDLE hash{};unsigned char result[32]{};
     bool ok=BCryptOpenAlgorithmProvider(&algorithm,BCRYPT_SHA256_ALGORITHM,nullptr,0)>=0;
     if(ok)ok=BCryptCreateHash(algorithm,&hash,nullptr,0,nullptr,0,0)>=0;
@@ -47,7 +47,7 @@ inline bool HashMatches(std::vector<unsigned char> const& bytes){
     if(hash)BCryptDestroyHash(hash);if(algorithm)BCryptCloseAlgorithmProvider(algorithm,0);
     constexpr char hex[]="0123456789ABCDEF";char text[65]{};
     for(unsigned i=0;i<32;i++){text[2*i]=hex[result[i]>>4];text[2*i+1]=hex[result[i]&15];}
-    return ok&&!std::strcmp(text,ImageHash);
+    return ok&&!std::strcmp(text,expected);
 }
 inline unsigned char const* ImageBytes(std::vector<unsigned char> const& image,std::size_t rva,std::size_t size){
     if(image.size()<sizeof(IMAGE_DOS_HEADER))return nullptr;IMAGE_DOS_HEADER dos{};std::memcpy(&dos,image.data(),sizeof dos);

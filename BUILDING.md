@@ -28,6 +28,46 @@ The curated original snapshot is pinned in `vendor/MuoniumPlayer-2.5.2/SOURCE-MA
 
 This repository holds the unified four-version native-family source. The separate LL baseline has a corresponding source ZIP in the Release. Use matching source to rebuild it. A rebuild has a new binary hash and does not inherit manual acceptance.
 
+## Upstream 2.7.3 candidate
+
+The separately pinned tree is `vendor/MuoniumPlayer-2.7.3/`. Build it explicitly;
+the ordinary build retains the accepted 2.6.1 adapter base:
+
+```powershell
+gradle -p jvm -Pupstream273 --no-daemon installDist
+gradle -p jvm -Pupstream273 --no-daemon test upstream273RenderTest stageRenderTest nativeD3D12RenderTest
+gradle -p jvm -Pupstream273 --no-daemon trackMenuRenderTest uiUpdatePolicyTest
+py -m unittest discover -s tests -p Upstream273IntegrationTests.py -v
+```
+
+`tools/prepare_upstream273.py` verifies every snapshot input and performs a
+three-way rebase using the retained source base. Reviewed overlapping changes
+are stored in `jvm/src/upstream273/java/` with their input hashes. Generated
+sources and the adaptation report are in `jvm/build/generated/platform273/`.
+The test sources use the same verified package moves in a separate generated
+tree. Unresolved merges and changed resolution inputs fail the build.
+
+The 0.21.0-test2 candidate also rebuilds the native Configure bridge and new-install
+lyric defaults. Its game hook sources and admission rules are unchanged. Set
+`MPB_MODMENUBE_SOURCE` to a local ModMenuBE source checkout to build the optional
+native API fixtures when that checkout is not a sibling directory.
+
+The Windows FFmpeg bridge is bundled as an opaque nested runtime JAR with its
+own class loader. Build inputs and dependency hashes are recorded in
+`vendor/MuoniumPlayer-2.7.3/native/ffmpeg/`. No FFmpeg command-line executable
+or game-native hook changes are required. The initial test1 candidate retains
+the accepted 0.20.3 native hosts; later candidates rebuild the native Configure
+bridge. Test5 additionally updates graphics hook coexistence, with no changes
+to game hook RVAs or game-image admission. Its exact ModMenuBE profile and
+offline fixture are documented in `docs/D3D12-MODMENUBE-INTEROP.md`.
+
+Test6 separates command-allocator retirement from texture retirement to reuse
+source images. `D3D12ReuseTests` checks repeated frames, changing crop sizes,
+and queued GPU reads; `D3D12TransferTests` checks packed bands and pixel edges.
+Run either executable with `--warp` for software D3D12. Running
+`D3D12ReuseTests --warp --triple` also covers a three-buffer swapchain. These fixtures create
+their own windows and devices and never attach to Minecraft.
+
 ## Verification
 
 ```powershell
@@ -83,11 +123,3 @@ legacy IPC unit fixtures are retained but no longer wired into the active host.
 Tests use synthetic audio and injected endpoints, never a physical microphone.
 Both ordinary native targets retain their exact-version game boundaries.
 Package with tools/package_room_voice.py; see native/room-voice/README.md.
-
-
-## 2026-11-28 host metadata compatibility
-
-See docs/HOTFIX-0.20.2-20261128.md for the tested binary and matching hotfix source.
-HostHeaderVariantTests and tools/verify_host_header_families.py require exact reviewed
-local game images; they use owned .bin fixtures and never modify the originals.
-No game files are distributed. A rebuild does not inherit binary gameplay acceptance.

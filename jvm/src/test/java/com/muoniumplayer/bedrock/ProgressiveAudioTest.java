@@ -131,4 +131,34 @@ class ProgressiveAudioTest {
             }finally{sample.cleanUp();}
         }
     }
+    @Test void starvedStreamWaitsForUsefulReserveBeforeResuming() throws Exception {
+        var queue=new LinkedBlockingQueue<float[]>();
+        var source=new ProgressiveAudio.FrameSource(){
+            public int frames(){return 48000*20;}
+            public int channels(){return 1;}
+            public int rate(){return 48000;}
+            public String codec(){return "fixture";}
+            public float[] next()throws Exception{return queue.take();}
+            public void close(){}
+        };
+        queue.add(new float[48000]);
+        File token=ProgressiveAudio.prepareSource(source,()->false,null,false);
+        FloatSample sample=ProgressiveAudio.claim(token);
+        try {
+            assertEquals(1,ProgressiveAudio.state(token,900),"Starvation enters buffering without blocking audio");
+            queue.add(new float[48000]);
+            long until=System.nanoTime()+TimeUnit.SECONDS.toNanos(2);
+            while(sample.readDouble(0)!=0&&System.nanoTime()<until)Thread.sleep(5);
+            // Synchronize on the real decoder's published PCM spans, not wall time.
+            var available=sample.getClass().getDeclaredMethod("available",long.class);available.setAccessible(true);
+            while((long)available.invoke(sample,0L)<96000&&System.nanoTime()<until)Thread.sleep(5);
+            assertEquals(1,ProgressiveAudio.state(token,900),"One second of recovery must not trigger another short play/pause cycle");
+            queue.add(new float[48000*3]);
+            until=System.nanoTime()+TimeUnit.SECONDS.toNanos(2);
+            while(ProgressiveAudio.state(token,900)==1&&System.nanoTime()<until)Thread.sleep(5);
+            assertEquals(0,ProgressiveAudio.state(token,900),"Resume after a useful reserve is decoded");
+            assertEquals(0,ProgressiveAudio.state(token,1500),"Short network jitter after recovery remains playable");
+        } finally {sample.cleanUp();}
+    }
+
 }

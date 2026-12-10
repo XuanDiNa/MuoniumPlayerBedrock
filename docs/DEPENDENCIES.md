@@ -37,6 +37,17 @@ and collected under `licenses/dependencies/` with provenance.
 | LeviLamina 26.60.7 allocator interfaces/operators | LGPL-3.0; adapted headers/operators/build imports supplied; https://github.com/LiteLDev/LeviLamina/tree/v26.60.7 |
 | Microsoft GSL 4.2.0 | MIT; headers/notices supplied; https://github.com/microsoft/GSL/tree/v4.2.0 |
 
+## Upstream 2.7.3 candidate audio runtime
+
+The candidate embeds FFmpeg `8.1.2-1.5.14` / JavaCPP `1.5.14` as a private runtime
+resource. It includes the upstream Windows audio decoder and bounded software
+video-cover decoder. Dependency source URLs, source hashes, recipes, mandatory
+patches, native binary hashes and notices are retained under
+`vendor/MuoniumPlayer-2.7.3/native/ffmpeg/`. FFmpeg LGPL texts and JavaCPP notices
+are also included inside `META-INF/muonium/ffmpeg/muonium-ffmpeg-audio.jar`.
+The runtime can be rebuilt using those sources and recipes; component terms
+continue to apply. Public Noto substitutions and their OFL notices remain.
+
 ## OpenAL source and replacement
 
 The Release includes `openal-soft-90191edd20bb877c5cbddfdac7ec0fe49ad93727-source.zip`,

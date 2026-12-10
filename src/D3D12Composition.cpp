@@ -31,13 +31,13 @@ struct D3D12Composition::State {
     D3D12TransferStats stats;
     struct Slot {
         ComPtr<ID3D12CommandAllocator> allocator;ComPtr<ID3D12Resource> texture,upload;
-        UINT width{},height{},contentWidth{},contentHeight{};UINT64 serial{},sequence{},uploadBytes{};
+        UINT width{},height{},contentWidth{},contentHeight{};UINT64 serial{},textureSerial{},sequence{},uploadBytes{};
     };
     ComPtr<ID3D12Device> device;ComPtr<ID3D12CommandQueue> queue;ComPtr<IDXGISwapChain3> swap;
     ComPtr<ID3D12GraphicsCommandList> list;ComPtr<ID3D12RootSignature> root;ComPtr<ID3D12PipelineState> pso;
     ComPtr<ID3D12DescriptorHeap> rtv,srv;ComPtr<ID3D12Fence> fence;
     std::array<Slot,8> slots;std::array<ComPtr<ID3D12Resource>,8> buffers;
-    UINT count{},slotCount{},cursor{},rtvStride{},srvStride{};UINT64 serial{};DXGI_FORMAT format{};bool removed{};
+    UINT count{},slotCount{},cursor{},resident{UINT_MAX},rtvStride{},srvStride{};UINT64 serial{};DXGI_FORMAT format{};bool removed{};
     void initialize(IDXGISwapChain3* s,ID3D12CommandQueue* q){
         Check(s->GetDevice(IID_PPV_ARGS(&device)));queue=q;swap=s;
         ComPtr<ID3D12Device> qd;Check(q->GetDevice(IID_PPV_ARGS(&qd)));if(qd.Get()!=device.Get()||q->GetDesc().Type!=D3D12_COMMAND_LIST_TYPE_DIRECT)throw std::runtime_error("queue device/type");
@@ -87,23 +87,44 @@ struct D3D12Composition::State {
         UINT bufferIndex=swap->GetCurrentBackBufferIndex();if(bufferIndex>=count)throw std::runtime_error("buffer index");
         auto completed=fence->GetCompletedValue();if(completed==UINT64_MAX)throw std::runtime_error("device removed");
         UINT i=slotCount;for(UINT offset=0;offset<slotCount;offset++){UINT candidate=(cursor+offset)%slotCount;if(completed>=slots[candidate].serial){i=candidate;cursor=(i+1)%slotCount;break;}}
-        if(i==slotCount)return D3D12Draw::Busy;auto& slot=slots[i];
-        Check(slot.allocator->Reset());Check(list->Reset(slot.allocator.Get(),pso.Get()));
-        bool fresh=slot.sequence!=h.sequence||slot.contentWidth!=h.width||slot.contentHeight!=h.height;
+        if(i==slotCount)return D3D12Draw::Busy;
         auto area=std::uint64_t(h.width)*h.height;
-        bool reusable=slot.texture&&slot.upload&&h.width<=slot.width&&h.height<=slot.height
-            &&std::uint64_t(slot.width)*slot.height<=(std::max)(65536ull,area*4);
-        if(!reusable){
+        auto reusable=[&](Slot const& slot){return slot.texture&&slot.upload&&h.width<=slot.width&&h.height<=slot.height
+            &&std::uint64_t(slot.width)*slot.height<=(std::max)(65536ull,area*4);};
+        UINT textureIndex=slotCount;
+        // Queue-ordered reads may share the immutable resident image even when
+        // a previous draw is in flight. Allocator retirement is independent.
+        if(resident<slotCount&&slots[resident].sequence==h.sequence&&slots[resident].contentWidth==h.width&&slots[resident].contentHeight==h.height)
+            textureIndex=resident;
+        bool fresh=textureIndex==slotCount;
+        if(fresh){
+            UINT64 bestArea=UINT64_MAX;
+            for(UINT j=0;j<slotCount;j++)if(completed>=slots[j].textureSerial&&reusable(slots[j])){
+                auto size=UINT64(slots[j].width)*slots[j].height;
+                if(size<bestArea){textureIndex=j;bestArea=size;}
+            }
+            // Prefer unused storage before retiring a differently sized image.
+            // This preserves a small bounded set for alternating HUD/UI crops.
+            if(textureIndex==slotCount)for(UINT j=0;j<slotCount;j++)if(!slots[j].texture){textureIndex=j;break;}
+            if(textureIndex==slotCount){
+                UINT64 oldest=UINT64_MAX;
+                for(UINT j=0;j<slotCount;j++)if(completed>=slots[j].textureSerial&&slots[j].textureSerial<oldest){textureIndex=j;oldest=slots[j].textureSerial;}
+            }
+        }
+        if(textureIndex==slotCount)return D3D12Draw::Busy;
+        auto& command=slots[i];auto& slot=slots[textureIndex];
+        Check(command.allocator->Reset());Check(list->Reset(command.allocator.Get(),pso.Get()));
+        if(!reusable(slot)){
             ++stats.allocations;
             // Derive each new capacity from this request, never independent
-            // historical maxima. Retire only the fence-completed slot above.
+            // historical maxima. Only the selected fence-completed texture is retired.
             UINT w=(h.width+63u)&~63u,ht=(h.height+31u)&~31u;
             if(std::uint64_t(w)*ht>16777216){w=h.width;ht=h.height;}
             slot.texture.Reset();slot.upload.Reset();slot.width=w;slot.height=ht;slot.sequence=0;fresh=true;
             D3D12_RESOURCE_DESC td{};td.Dimension=D3D12_RESOURCE_DIMENSION_TEXTURE2D;td.Width=w;td.Height=ht;td.DepthOrArraySize=td.MipLevels=1;td.Format=DXGI_FORMAT_B8G8R8A8_UNORM;td.SampleDesc.Count=1;
             auto heap=Heap(D3D12_HEAP_TYPE_DEFAULT);Check(device->CreateCommittedResource(&heap,D3D12_HEAP_FLAG_NONE,&td,D3D12_RESOURCE_STATE_PIXEL_SHADER_RESOURCE,nullptr,IID_PPV_ARGS(&slot.texture)));
             D3D12_SHADER_RESOURCE_VIEW_DESC sd{};sd.Format=td.Format;sd.ViewDimension=D3D12_SRV_DIMENSION_TEXTURE2D;sd.Shader4ComponentMapping=D3D12_DEFAULT_SHADER_4_COMPONENT_MAPPING;sd.Texture2D.MipLevels=1;
-            auto handle=srv->GetCPUDescriptorHandleForHeapStart();handle.ptr+=i*srvStride;device->CreateShaderResourceView(slot.texture.Get(),&sd,handle);
+            auto handle=srv->GetCPUDescriptorHandleForHeapStart();handle.ptr+=textureIndex*srvStride;device->CreateShaderResourceView(slot.texture.Get(),&sd,handle);
             device->GetCopyableFootprints(&td,0,1,0,nullptr,nullptr,nullptr,&slot.uploadBytes);heap=Heap(D3D12_HEAP_TYPE_UPLOAD);
             td={};td.Dimension=D3D12_RESOURCE_DIMENSION_BUFFER;td.Width=slot.uploadBytes;td.Height=1;td.DepthOrArraySize=td.MipLevels=1;td.SampleDesc.Count=1;td.Layout=D3D12_TEXTURE_LAYOUT_ROW_MAJOR;
             Check(device->CreateCommittedResource(&heap,D3D12_HEAP_FLAG_NONE,&td,D3D12_RESOURCE_STATE_GENERIC_READ,nullptr,IID_PPV_ARGS(&slot.upload)));
@@ -121,7 +142,7 @@ struct D3D12Composition::State {
         auto rt=rtv->GetCPUDescriptorHandleForHeapStart();rt.ptr+=bufferIndex*rtvStride;list->OMSetRenderTargets(1,&rt,FALSE,nullptr);
         D3D12_VIEWPORT vp{0,0,float(h.viewportWidth),float(h.viewportHeight),0,1};list->RSSetViewports(1,&vp);
         list->SetGraphicsRootSignature(root.Get());ID3D12DescriptorHeap* heaps[]{srv.Get()};list->SetDescriptorHeaps(1,heaps);
-        auto handle=srv->GetGPUDescriptorHandleForHeapStart();handle.ptr+=i*srvStride;list->SetGraphicsRootDescriptorTable(1,handle);
+        auto handle=srv->GetGPUDescriptorHandleForHeapStart();handle.ptr+=textureIndex*srvStride;list->SetGraphicsRootDescriptorTable(1,handle);
         list->IASetPrimitiveTopology(D3D_PRIMITIVE_TOPOLOGY_TRIANGLELIST);
         unsigned bands=h.version==2?h.bandCount:1;
         for(unsigned j=0;j<bands;j++){
@@ -135,7 +156,8 @@ struct D3D12Composition::State {
             list->SetGraphicsRoot32BitConstants(0,8,crop,0);list->DrawInstanced(6,1,0,0);++stats.draws;
         }
         std::swap(b.Transition.StateBefore,b.Transition.StateAfter);list->ResourceBarrier(1,&b);Check(list->Close());
-        ID3D12CommandList* commands[]{list.Get()};queue->ExecuteCommandLists(1,commands);slot.serial=++serial;Check(queue->Signal(fence.Get(),serial));return D3D12Draw::Drawn;
+        ID3D12CommandList* commands[]{list.Get()};queue->ExecuteCommandLists(1,commands);
+        command.serial=slot.textureSerial=++serial;resident=textureIndex;Check(queue->Signal(fence.Get(),serial));return D3D12Draw::Drawn;
     }
 };
 D3D12Composition::D3D12Composition()=default;

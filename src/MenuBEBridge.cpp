@@ -83,7 +83,7 @@ MenuBEBridge::~MenuBEBridge(){
     if(module_)FreeLibrary(module_);
 }
 void MenuBEBridge::Step(HWND window,bool enabled){
-    request_->enabled=enabled;
+    request_->enabled=enabled&&!ordinaryEditing_;
     if(!module_){
         // Optional dependency: never load it by search path or request its installation.
         HMODULE candidate{};
@@ -93,21 +93,25 @@ void MenuBEBridge::Step(HWND window,bool enabled){
             else FreeLibrary(candidate);
         }
     }
-    if(module_&&workspaceExport_){
-        WorkspaceStep(enabled);
-        if(settingsRequested_){
-            settingsRequested_=false;
-            if(enabled&&InModule(module_,reinterpret_cast<void const*>(api_.openMenu),true)){
-                auto r=channel_.Read();channel_.Transition(r,r.phase,WorkspacePhase::Cancelled);api_.openMenu(Name,1);
-            }
-        }
-        return;
+    if(ordinaryEditing_){
+        request_->pending=false;
+        if(route_.KeepEditing(api_.isMenuOpen()!=0))return;
+        ordinaryEditing_=false;request_->enabled=enabled;
     }
     if(module_&&!registered_){
         if(api_.setExternalScreen(Name,&Open,request_)) {
             registered_=true;
-            Log(folder_,"MODMENU external-screen registered name=MuoniumPlayerBedrock ABI="+std::to_string(api_.version)+" size="+std::to_string(api_.structSize)+" module=ModMenuBE.dll");
+            Log(folder_,"MODMENU original-settings registered name=MuoniumPlayerBedrock ABI="+std::to_string(api_.version)+" size="+std::to_string(api_.structSize)+" module=ModMenuBE.dll");
         }
+    }
+    if(module_&&workspaceExport_){
+        WorkspaceStep(enabled);
+        if(settingsRequested_){
+            settingsRequested_=false;
+            if(OpenOrdinarySettings(enabled))return;
+        }
+        if(request_->pending.exchange(false)&&enabled)PostMessageW(window,OpenPlayerMessage,12,0);
+        return;
     }
     bool routingApi=registered_&&module_&&InModule(module_,reinterpret_cast<void const*>(api_.setMetadata),true)
         &&InModule(module_,reinterpret_cast<void const*>(api_.openMenu),true)
@@ -115,16 +119,31 @@ void MenuBEBridge::Step(HWND window,bool enabled){
     if(routingApi){
         if(settingsRequested_){
             settingsRequested_=false;
-            if(enabled&&route_.HideDescription()&&route_.RestoreDescription()){
-                route_.Begin();routed_=false;api_.setMetadata(Name,"{}");api_.openMenu(Name,1);
-                Log(folder_,"MODMENU ordinary settings opened through local3 public API");
-            }
+            if(OpenOrdinarySettings(enabled))return;
         }else if(!route_.KeepEditing(api_.isMenuOpen()!=0)&&!routed_&&route_.HideDescription()){
             api_.setMetadata(Name,"{}");routed_=true;
             Log(folder_,"MODMENU direct Configure buttons ready; player description preserved in interface");
         }
     }
     if(request_->pending.exchange(false)&&enabled)PostMessageW(window,OpenPlayerMessage,12,0);
+}
+bool MenuBEBridge::OpenOrdinarySettings(bool enabled){
+    if(!enabled||!registered_||!module_
+        ||!InModule(module_,reinterpret_cast<void const*>(api_.setMetadata),true)
+        ||!InModule(module_,reinterpret_cast<void const*>(api_.openMenu),true)
+        ||!InModule(module_,reinterpret_cast<void const*>(api_.isMenuOpen),true))return false;
+    std::error_code ec;
+    if(!std::filesystem::exists(folder_/L"modmenu.settings.json",ec)&&!route_.RestoreDescription())return false;
+    // ModMenuBE 0.2.1 routes external Configure before its passive descriptor.
+    // Temporarily retire only our own external registration while editing.
+    if(!api_.unregister(Name))return false;
+    registered_=false;ordinaryEditing_=true;request_->enabled=false;request_->pending=false;
+    route_.Begin();routed_=false;
+    auto r=channel_.Read();channel_.Transition(r,r.phase,WorkspacePhase::Cancelled);
+    api_.setMetadata(Name,"{}");
+    if(!api_.openMenu(Name,1)){ordinaryEditing_=false;return false;}
+    Log(folder_,"MODMENU shortcut settings opened through passive descriptor; Configure paused until close");
+    return true;
 }
 void MenuBEBridge::WorkspaceStep(bool enabled){
     if(!workspace_.version){ModMenuWorkspaceApi checked{};if(!CopyWorkspaceApi(module_,checked))return;workspace_=checked;}
@@ -141,12 +160,12 @@ void MenuBEBridge::WorkspaceStep(bool enabled){
         auto declaration=Declaration();std::uint64_t s{};
         if(workspace_.registerProvider(reinterpret_cast<void const*>(&Open),declaration.data(),uint32_t(declaration.size()),&s)!=0||!s)return;
         session_=s;revision_=0;
-        Log(folder_,"MODMENU workspace registered API=1 module=ModMenuBE.dll Configure=ordinary-settings");
+        Log(folder_,"MODMENU workspace registered API=1 module=ModMenuBE.dll Configure=original-settings");
     }
     if(!revision_||enabled!=lastEnabled_){
         auto state=nlohmann::json{{"protocolVersion",1},{"revision",++revision_},{"controls",{
             {"availability",{{"text",enabled?Caption("Ready. Choose an interface button; opening this page does not start playback.","已就緒。請按介面按鈕；開頁不會自動播放。"):Caption("Player disabled in Configure.","播放器已在設定中停用。")}}},
-            {"navigation",{{"text",Caption("Configure edits settings. Player tools has Return to Workspace. Esc and focus loss keep music and background tasks running.","Configure 修改普通設定；播放器工具提供返回工作頁。Esc 和失焦會保留音樂及背景任務。")}}}}},{"results",nlohmann::json::array()}}.dump();
+            {"navigation",{{"text",Caption("Configure opens the player's original global settings, including Edit HUD. Esc and focus loss keep music and background tasks running.","Configure 開啟播放器原作全局設定，內含 HUD 編輯。Esc 和失焦會保留音樂及背景任務。")}}}}},{"results",nlohmann::json::array()}}.dump();
         if(workspace_.publish(session_,state.data(),uint32_t(state.size()))!=0){workspace_.unregisterProvider(session_);session_=0;return;}lastEnabled_=enabled;
     }
     auto r=channel_.Read();

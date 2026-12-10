@@ -12,11 +12,12 @@ class MenuBEBridge {
     HMODULE module_{};ModMenuApi api_{};bool registered_{};
     std::filesystem::path folder_;
     Local3SettingsRoute route_;
-    bool settingsRequested_{},routed_{};
+    bool settingsRequested_{},routed_{},ordinaryEditing_{};
     ModMenuWorkspaceApi workspace_{};bool workspaceExport_{};
     std::uint64_t session_{},revision_{};bool lastEnabled_{};
     WorkspaceChannel& channel_;
     void WorkspaceStep(bool);
+    bool OpenOrdinarySettings(bool);
     static void Open(void*) noexcept;
 public:
     explicit MenuBEBridge(std::filesystem::path,WorkspaceChannel&);

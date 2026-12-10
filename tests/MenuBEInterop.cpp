@@ -49,6 +49,8 @@ int wmain(int argc,wchar_t**argv){try{
         Pump(350);Need(opens==3&&actions.back()==12,"Configure reaches direct button page without Apply");
         Pump(350);Need(opens==3,"Page cannot reopen on its own");
         jobs.OpenSettings();Pump(650);
+        Need(!Sym<bool(*)()>(GetModuleHandleW(L"ModMenuBE.dll"),"FixtureRegistered")(),"Shortcut settings cannot re-enter external Configure");
+        Need(opens==3,"Opening passive shortcut settings must not open the original page again");
         Need(std::filesystem::exists(actionFolder/"modmenu.settings.json"),"Ordinary settings restores the original local3 descriptor");
         Need(original(actionFolder/"MuoniumPlayerBedrock.json")==before,"Opening settings cannot change config");
         Sym<void(*)(bool)>(GetModuleHandleW(L"ModMenuBE.dll"),"FixtureMenuOpen")(false);Pump(350);

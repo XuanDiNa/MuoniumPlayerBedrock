@@ -59,8 +59,14 @@ public final class UiLanguage {
     public synchronized void reload(){
         String tag=selection.equals("system")?match(system):selection;
         Map<String,String> english=new HashMap<>(bundled("en-US"));
+        english.putAll(bundled("upstream273-en-US"));
         english.putAll(override("en-US"));
         Map<String,String> translated=new HashMap<>(bundled(tag));translated.putAll(override(tag));
+        // Newly ported source labels are already Chinese. Missing additions
+        // in a Chinese pack must retain the source, rather than falling back
+        // to their English translation.
+        if(tag.startsWith("zh-"))for(String key:bundled("upstream273-en-US").keySet())
+            translated.putIfAbsent(key,key);
         snapshot=new Snapshot(tag,Map.copyOf(english),Map.copyOf(translated));
     }
     public String text(String original){

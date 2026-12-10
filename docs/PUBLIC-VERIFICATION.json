@@ -1,6 +1,6 @@
 {
   "version": "0.20.2",
-  "generatedUtc": "2026-11-26T15:45:38.665473+00:00",
+  "generatedUtc": "2026-11-26T14:50:00.157511+00:00",
   "architecture": "client room host relay over existing TCP / binary WebSocket tunnel; no Minecraft server addon",
   "platforms": [
     "vanilla 1.26.45.01",
@@ -306,22 +306,9 @@
           "tests": 18
         }
       ]
-    },
-    "test": {
-      "tests": 5,
-      "suites": [
-        {
-          "name": "com.muoniumplayer.bedrock.EnvironmentFrameTest",
-          "tests": 3
-        },
-        {
-          "name": "com.muoniumplayer.bedrock.WorldReaderTest",
-          "tests": 2
-        }
-      ]
     }
   },
-  "freshJvmTests": 319,
+  "freshJvmTests": 314,
   "nativeRelease": {
     "mode": "release",
     "suites": {
@@ -443,11 +430,11 @@
       },
       "D3D12TransferTests": {
         "exit": 0,
-        "output": "TRANSFER_BENCH baseline=0 warp=0 frames=96 allocations=8 bytes=2843188 cpuAvgUs=621\r\nTRANSFER_PIXELS checks=634 passed\r\n"
+        "output": "TRANSFER_BENCH baseline=0 warp=0 frames=96 allocations=8 bytes=2843188 cpuAvgUs=609\r\nTRANSFER_PIXELS checks=634 passed\r\n"
       },
       "D3D12NativeTests": {
         "exit": 0,
-        "output": "NATIVE_D3D12 checks=102 passed driver=hardware buffers=2 present1=true\r\nD3D12 INIT BEGIN probe=Win32-hwnd libraries=system32 packaged=false\r\nD3D12 RUNTIME resolved=system32 request=absolute-path verified=true appLocalModules=preserved\r\nD3D12 INIT OK stage=factory api=CreateDXGIFactory1\r\nD3D12 INIT OK stage=device api=D3D12CreateDevice\r\nD3D12 INIT OK stage=command-queue api=CreateCommandQueue\r\nD3D12 INIT OK stage=command-allocator api=CreateCommandAllocator\r\nD3D12 INIT OK stage=command-list api=CreateCommandList\r\nD3D12 INIT OK stage=command-list-close api=Close\r\nD3D12 INIT OK stage=probe-swapchain api=CreateSwapChainForHwnd\r\nD3D12 INIT OK stage=swapchain-interface api=QueryInterface-IDXGISwapChain3\r\nD3D12 ARMED native compositor awaiting owner swapchain/queue proof\r\nCOMPOSITION RELEASE backend=auto-d3d12 legacyD3D11Hooks=disabled fallback=layered-window\r\nD3D12 SWAPCHAIN selected owner=verified queue=pending backbuffers=2\r\nD3D12 READY backend=native queue=verified-backbuffer-submission transport=BGRA-premultiplied entityDepth=false\r\nD3D12 STATUS native=1 presents=48 draws=40 probes=8 uploads=48 queueMatches=1 busy=0 failures=0 resizes=0 cpuAvgUs=370 cpuMaxUs=7583 lockSkips=0 emptyFrames=0 textureAllocations=4 uploadedPixelBytes=40960\r\nD3D12 STATUS native=1 presents=49 draws=41 probes=8 uploads=49 queueMatches=1 busy=0 failures=0 resizes=0 cpuAvgUs=367 cpuMaxUs=7583 lockSkips=0 emptyFrames=0 textureAllocations=4 uploadedPixelBytes=41984\r\nD3D12 SWAPCHAIN selected owner=verified queue=pending backbuffers=2\r\nD3D12 READY backend=native queue=verified-backbuffer-submission transport=BGRA-premultiplied entityDepth=false\r\n"
+        "output": "NATIVE_D3D12 checks=102 passed driver=hardware buffers=2 present1=true\r\nD3D12 INIT BEGIN probe=Win32-hwnd libraries=system32 packaged=false\r\nD3D12 RUNTIME resolved=system32 request=absolute-path verified=true appLocalModules=preserved\r\nD3D12 INIT OK stage=factory api=CreateDXGIFactory1\r\nD3D12 INIT OK stage=device api=D3D12CreateDevice\r\nD3D12 INIT OK stage=command-queue api=CreateCommandQueue\r\nD3D12 INIT OK stage=command-allocator api=CreateCommandAllocator\r\nD3D12 INIT OK stage=command-list api=CreateCommandList\r\nD3D12 INIT OK stage=command-list-close api=Close\r\nD3D12 INIT OK stage=probe-swapchain api=CreateSwapChainForHwnd\r\nD3D12 INIT OK stage=swapchain-interface api=QueryInterface-IDXGISwapChain3\r\nD3D12 ARMED native compositor awaiting owner swapchain/queue proof\r\nCOMPOSITION RELEASE backend=auto-d3d12 legacyD3D11Hooks=disabled fallback=layered-window\r\nD3D12 SWAPCHAIN selected owner=verified queue=pending backbuffers=2\r\nD3D12 READY backend=native queue=verified-backbuffer-submission transport=BGRA-premultiplied entityDepth=false\r\nD3D12 STATUS native=1 presents=48 draws=40 probes=8 uploads=48 queueMatches=1 busy=0 failures=0 resizes=0 cpuAvgUs=365 cpuMaxUs=8190 lockSkips=0 emptyFrames=0 textureAllocations=4 uploadedPixelBytes=40960\r\nD3D12 STATUS native=1 presents=49 draws=41 probes=8 uploads=49 queueMatches=1 busy=0 failures=0 resizes=0 cpuAvgUs=360 cpuMaxUs=8190 lockSkips=0 emptyFrames=0 textureAllocations=4 uploadedPixelBytes=41984\r\nD3D12 SWAPCHAIN selected owner=verified queue=pending backbuffers=2\r\nD3D12 READY backend=native queue=verified-backbuffer-submission transport=BGRA-premultiplied entityDepth=false\r\n"
       },
       "OlderVersionTests": {
         "exit": 0,
@@ -1126,7 +1113,7 @@
     "writeTimeoutMs": 2000
   },
   "physicalAudioTested": false,
-  "manualMinecraftAcceptance": "Ordinary and distance voice user-confirmed on0.20.1; extra physical microphone acceptance for0.20.2 gain explicitly skipped by maintainer; no universal hardware/network acceptance",
+  "manualMinecraftAcceptance": "pending",
   "twoComputerInternetTested": false,
   "shortcuts": {
     "microphone": "unbound",
@@ -1141,7 +1128,7 @@
   "modMenuIncluded": false,
   "bschatIncluded": false,
   "userConfigurationIncluded": false,
-  "githubPublication": true,
+  "githubPublication": false,
   "preservedReleases": [
     "0.17.1",
     "0.18.0",
@@ -1187,10 +1174,5 @@
     "persistence": "dedicated bounded preference; old settings default to100percent",
     "evidence": "real Opus decoded amplitude, zero gain, waveform distortion, music isolation, settings restore, actual HUD control and offscreen rendering"
   },
-  "previousCandidateSpatialAcceptance": "User reported0.20.1 distance voice working; no new live game test in this candidate",
-  "releaseUrl": "https://github.com/XuanDiNa/MuoniumPlayerBedrock/releases/tag/v0.20.2",
-  "physicalMicrophoneGainTest": "explicitly skipped by maintainer",
-  "publicationBinaryChanges": false,
-  "publicationDocumentationOnly": true,
-  "sourceArchiveCorrespondsToReleaseCommit": true
+  "previousCandidateSpatialAcceptance": "User reported0.20.1 distance voice working; no new live game test in this candidate"
 }

@@ -16,7 +16,11 @@ int Unregister(char const* name){return modmenu::ConfigRegistry::instance().unre
 int Close(){++closes;return 1;}
 int Metadata(char const*,char const*){++rescans;return 1;}
 std::atomic<bool> menuOpen{};
-int OpenMenu(char const*,int){menuOpen=true;return 1;}
+int OpenMenu(char const* name,int config){
+    auto screen=modmenu::ConfigRegistry::instance().get(name);
+    if(config&&screen&&screen->external){screen->external(screen->externalUser);return 1;}
+    menuOpen=true;return 1;
+}
 int IsOpen(){return menuOpen?1:0;}
 ModMenuApi table{};
 }
@@ -33,6 +37,7 @@ extern "C" __declspec(dllexport) unsigned FixtureAttempts(){return attempts;}
 extern "C" __declspec(dllexport) unsigned FixtureCloses(){return closes;}
 extern "C" __declspec(dllexport) unsigned FixtureRescans(){return rescans;}
 extern "C" __declspec(dllexport) void FixtureMenuOpen(bool value){menuOpen=value;}
+extern "C" __declspec(dllexport) int FixtureMenuVisible(){return menuOpen?1:0;}
 extern "C" __declspec(dllexport) bool FixtureRegistered(){return modmenu::ConfigRegistry::instance().has("MuoniumPlayerBedrock");}
 extern "C" __declspec(dllexport) bool FixtureInvoke(){
     auto screen=modmenu::ConfigRegistry::instance().get("MuoniumPlayerBedrock");

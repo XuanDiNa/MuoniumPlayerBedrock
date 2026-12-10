@@ -19,7 +19,7 @@ inline constexpr char DefaultPlayerConfig[]=R"MPBCONFIG({
   "spectrumOffsetY": 0,
   "spectrumScalePercent": 100,
   "lyricsEnabled": true,
-  "lyricsMode": 1,
+  "lyricsMode": 2,
   "stageStyle": 0,
   "stageScalePercent": 100,
   "stageSpreadDeg": 20,

@@ -4,6 +4,10 @@ import org.junit.jupiter.api.Test;
 import static org.junit.jupiter.api.Assertions.*;
 
 class HostSettingsTest {
+    @Test void newInstallsDefaultToWorld3dButExplicitModesArePreserved() {
+        assertEquals(2,HostSettings.parse("{}").lyricsMode());
+        for(int mode=0;mode<=2;mode++)assertEquals(mode,HostSettings.parse("{\"lyricsMode\":"+mode+"}").lyricsMode());
+    }
     @Test void hudAndIslandCanBeDisabledIndependentlyOfPlaybackAndLyrics() {
         var defaults=HostSettings.parse("{}");
         assertTrue(defaults.hudEnabled()); assertTrue(defaults.dynamicIslandEnabled());
