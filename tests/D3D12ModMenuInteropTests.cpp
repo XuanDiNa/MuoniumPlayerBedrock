@@ -7,6 +7,7 @@
 #include <MinHook.h>
 #include <array>
 #include <vector>
+#include "ModMenuInteropFixture.h"
 static std::vector<std::string> messages;
 namespace mp {void Log(std::filesystem::path const&,std::string const& s)noexcept{messages.push_back(s);}}
 static void Require(bool ok,char const* text){if(!ok)throw std::runtime_error(text);}
@@ -73,7 +74,8 @@ int main(int argc,char** argv){try{
     Fixture f(true);
     auto st=*reinterpret_cast<void***>(f.swap.Get());
     std::array<void*,4> targets{st[8],st[22],st[13],st[39]};
-    std::array<std::size_t,4> callbacks{0xb8d40,0xb8dd0,0xb8e70,0xb8f50},slots{0x20db18,0x20db20,0x20db28,0x20db30};
+    auto fixture=ModMenuFixture(argv[1]);
+    auto callbacks=fixture.callbacks,slots=fixture.originals;
     std::array<void*,4> originals{};
     Require(MH_Initialize()==MH_OK,"initialize fixture hook owner");
     for(unsigned i=0;i<4;i++){

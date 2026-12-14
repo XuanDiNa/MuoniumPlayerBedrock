@@ -75,6 +75,11 @@ void MenuBEBridge::Open(void* user) noexcept{
     auto& request=*static_cast<Request*>(user);
     if(request.alive.load()&&request.enabled.load())request.pending.store(true);
 }
+bool MenuBEBridge::IsOpen()const noexcept{
+    if(!module_||!InModule(module_,reinterpret_cast<void const*>(api_.isMenuOpen),true))return false;
+    __try{return api_.isMenuOpen()!=0;}
+    __except(EXCEPTION_EXECUTE_HANDLER){return false;}
+}
 MenuBEBridge::~MenuBEBridge(){
     request_->alive=false;request_->enabled=false;request_->pending=false;
     if(registered_)api_.unregister(Name);

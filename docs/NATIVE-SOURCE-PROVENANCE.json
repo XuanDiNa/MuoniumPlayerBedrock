@@ -1,0 +1,36 @@
+{
+  "nativeVersion": "0.21.0",
+  "vanillaSourceRelease": "https://github.com/XuanDiNa/MuoniumPlayerBedrock/releases/tag/v0.21.0",
+  "vanillaSourceCommit": "f4c08b45dd4e36655409cac8375aefc719111c3d",
+  "levilaminaSource": "This tree includes the reviewed LL26.60.14 fix1-fix4 native overlays.",
+  "overlays": [
+    {
+      "archive": "MuoniumPlayerBedrock-0.21.0-levilamina-source-overlay.zip",
+      "sha256": "e758521cbfae80c8471b48c3bc1f7707524500c30c057b60bc441edaa2abee30"
+    },
+    {
+      "archive": "MuoniumPlayerBedrock-0.21.0-ll26.60.14-source-overlay.zip",
+      "sha256": "491178b454da1bca4c287601d00d5089461348e7a943a770b4b1b439bcb9c917"
+    },
+    {
+      "archive": "MuoniumPlayerBedrock-0.21.0-ll26.60.14-fix1-source-overlay.zip",
+      "sha256": "ff1ddd8f72c89c229640e9e96c88403ec8ee6eebb961ca434303bee95ef87e63"
+    },
+    {
+      "archive": "MuoniumPlayerBedrock-0.21.0-ll26.60.14-fix2-source-overlay.zip",
+      "sha256": "e06930ba6ead0ff3515ff1707dea98ceab78f73173173d59d80e9dab80c67cfc"
+    },
+    {
+      "archive": "MuoniumPlayerBedrock-0.21.0-ll26.60.14-fix3-source-overlay.zip",
+      "sha256": "bf3b19d05790b8037d2090af7e0e6b8586798902ecf276c0f702072d3b73d16b"
+    },
+    {
+      "archive": "MuoniumPlayerBedrock-0.21.0-ll26.60.14-fix4-source-overlay.zip",
+      "sha256": "ed53c7a2b34096b58b56249bd9625504335d23d21b4a2d28dd5144327cfb1890"
+    },
+    {
+      "archive": "MuoniumPlayerBedrock-0.21.0-upstream275-test1-source-overlay.zip",
+      "sha256": "b6c3ff7c31ddb22c744583c7add9f4f677ca360e0af39ec72e108acaa6711377"
+    }
+  ]
+}

@@ -3,7 +3,7 @@
 #include <array>
 #include <cstring>
 namespace mp {
-// Official LeviLamina 26.60.7 ll::memory ABI. The original-pointer storage
+// Official LeviLamina 26.60.7 / 26.60.14 ll::memory ABI. Original-pointer storage
 // remains resident: the shared dispatcher updates it as other hooks change.
 struct CinematicLaminaApi {
     int (*attach)(void*,void*,void**,int,bool){};

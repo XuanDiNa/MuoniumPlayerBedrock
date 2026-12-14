@@ -32,7 +32,8 @@ struct JvmApp {
     Config config;
     std::wstring lastConfig;
     std::unique_ptr<Jobs> menu;
-    std::array<Handle,16> controls;
+    // Appended level-triggered visibility state; existing action indices stay unchanged.
+    std::array<Handle,17> controls;
     Handle job, child;
     WorkspaceTransport workspace;
     WorkspaceRequest workspaceIssued;
@@ -66,7 +67,7 @@ struct JvmApp {
         for(auto byte:random){prefix+=hex[byte>>4];prefix+=hex[byte&15];}
         for(std::size_t i=0;i<controls.size();++i){
             auto name=prefix+L"-"+std::to_wstring(i);
-            controls[i].reset(CreateEventW(nullptr,FALSE,FALSE,name.c_str()));
+            controls[i].reset(CreateEventW(nullptr,i==16?TRUE:FALSE,FALSE,name.c_str()));
             if(!controls[i].get()||GetLastError()==ERROR_ALREADY_EXISTS)return false;
         }
         if(!workspace.Open(prefix)){Log(folder,"JVM REFUSED private workspace transport unavailable");return false;}
@@ -134,6 +135,10 @@ struct JvmApp {
         if(stopRequested&&stopRequested->load()){DestroyWindow(window);return;}
         auto now=GetTickCount64();
         if(!IsWindow(owner)){DestroyWindow(window);return;}
+        if(controls[16].get()){
+            if(menu&&menu->MenuOpen())SetEvent(controls[16].get());
+            else ResetEvent(controls[16].get());
+        }
         if(now-reloadAt>=500){reloadAt=now;Reload();}
         EnableWorldBridge(child.get()&&config.enabled);
         PollWorldBridge();

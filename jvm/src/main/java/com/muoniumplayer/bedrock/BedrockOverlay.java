@@ -71,7 +71,7 @@ public final class BedrockOverlay {
             HostToolsScreen.ordinarySettings(()->{panel.close();Kernel32.INSTANCE.SetEvent(controls[13]);});
             boolean shown = false;
             long lastReload = 0, lastTick = 0,lastDepthLog=0,lastVoiceTick=0;
-            WorldFrame lastPresentedCamera=null;
+            WorldFrame lastPresentedCamera=null;boolean lastExternalMenuOpen=false;
             var lyricRefresh=LyricRefresh.global();var lyricGate=new LyricRefresh.Gate();int lastRefreshChoice=-1;
             presenter=new LayeredPresenter(overlay);
             windowMode.update(false);
@@ -84,13 +84,20 @@ public final class BedrockOverlay {
             try (LyricOverlay lyrics = new LyricOverlay(); WorldReader worldReader=new WorldReader(prefix);
                  EnvironmentReader environmentReader=new EnvironmentReader(prefix);DepthReader depthReader=new DepthReader(prefix);
                  CinematicReader cinematicReader=new CinematicReader(prefix);NativeComposition composition=new NativeComposition(prefix);
-                 RoomVoiceKeys voiceKeys=new RoomVoiceKeys(prefix);RoomVoiceWorldReader voiceWorldReader=new RoomVoiceWorldReader(prefix)) {
+                 RoomVoiceKeys voiceKeys=new RoomVoiceKeys(prefix);RoomVoiceWorldReader voiceWorldReader=new RoomVoiceWorldReader(prefix);
+                 HostMenuVisibility menuVisibility=new HostMenuVisibility(prefix)) {
                 System.out.println("BEDROCK_HOST_READY source=upstream lyrics=hud,stage,world-camera keys=NONE");
                 Kernel32.INSTANCE.SetEvent(controls[5]);
                 while (process.isAlive() && User32.INSTANCE.IsWindow(owner) && !GLFW.glfwWindowShouldClose(window)) {
                     if (Kernel32.INSTANCE.WaitForSingleObject(controls[4], 0) == 0) break;
                     health.phase(HostWatchdog.Stage.EVENTS);
                     long now = System.nanoTime(); GLFW.glfwPollEvents();
+                    boolean externalMenuOpen=menuVisibility.isOpen();
+                    if(externalMenuOpen!=lastExternalMenuOpen){
+                        lastExternalMenuOpen=externalMenuOpen;lastPresentedCamera=null;
+                        lyricGate.remaining(false,lyricRefresh.index(),now);
+                        System.out.println("MODMENU_VISIBILITY open="+externalMenuOpen+" passive3d="+(externalMenuOpen?"hidden":"restored"));
+                    }
                     health.phase(HostWatchdog.Stage.TASKS);client.drainTasks();
                     health.phase(HostWatchdog.Stage.SETTINGS);
                     if (now - lastReload > 500_000_000L) {
@@ -211,9 +218,9 @@ public final class BedrockOverlay {
                     int refreshChoice=lyricRefresh.index();
                     if(refreshChoice!=lastRefreshChoice){lastRefreshChoice=refreshChoice;
                         System.out.println("LYRIC_REFRESH choice="+refreshChoice+" capHz="+LyricRefresh.hertz(refreshChoice)+" scope=passive-3d uiHz=60");}
-                    long capWait=lyricGate.remaining(!cinematic.active()&&!panel.isOpen()&&settings.lyricsEnabled()&&settings.lyricsMode()>0,refreshChoice,System.nanoTime());
+                    long capWait=lyricGate.remaining(!externalMenuOpen&&!cinematic.active()&&!panel.isOpen()&&settings.lyricsEnabled()&&settings.lyricsMode()>0,refreshChoice,System.nanoTime());
                     if(capWait>0){health.phase(HostWatchdog.Stage.IDLE);LockSupport.parkNanos(Math.min(capWait,8_000_000L));continue;}
-                    boolean cameraDriven=!panel.isOpen()&&(cinematic.enabled()||settings.lyricsEnabled()&&settings.lyricsMode()>0)&&frame!=null&&worldReader.frameSignaled();
+                    boolean cameraDriven=!externalMenuOpen&&!panel.isOpen()&&(cinematic.enabled()||settings.lyricsEnabled()&&settings.lyricsMode()>0)&&frame!=null&&worldReader.frameSignaled();
                     if(cameraDriven&&frame.sameFrame(lastPresentedCamera)){
                         health.phase(HostWatchdog.Stage.IDLE);worldReader.awaitNext(frame,8_000_000L);continue;
                     }
@@ -223,7 +230,7 @@ public final class BedrockOverlay {
                     var drawingSettings=settings;
                     composition.beginFrame(frame,false);
                     drawFrame(panel,()->{
-                        renderPassiveOverlays(drawingSettings,frame!=null,cinematic.hideHud(),()->lyrics.render(drawingSettings,now,frame),player::renderHud);
+                        renderPassiveOverlays(drawingSettings,frame!=null,cinematic.hideHud(),externalMenuOpen,()->lyrics.render(drawingSettings,now,frame),player::renderHud);
                         if(!cinematic.hideHud()) {
                             SpeakerMarker.draw(SkijaHost.canvas(),frame,speaker.anchor(),SkijaHost.guiWidth(),SkijaHost.guiHeight(),
                                 com.muoniumplayer.core.ncm.music.acoustics.AcousticsSettings.isEnabled());
@@ -232,7 +239,7 @@ public final class BedrockOverlay {
                     });
                     long drawNanos=System.nanoTime()-drawStarted;
                     var depthCrop=lyrics.depthCrop();
-                    depthReader.request(frame,width,height,depthCrop,settings.enabled()&&settings.lyricsEnabled()&&settings.lyricsMode()==2&&settings.worldLyricsOcclusion()&&!panel.isOpen()&&!nativeMode);
+                    depthReader.request(frame,width,height,depthCrop,settings.enabled()&&settings.lyricsEnabled()&&settings.lyricsMode()==2&&settings.worldLyricsOcclusion()&&!externalMenuOpen&&!panel.isOpen()&&!nativeMode);
                     if(settings.worldLyricsOcclusion()&&now-lastDepthLog>5_000_000_000L){lastDepthLog=now;
                         System.out.println("DEPTH_CLIP received="+(depthFrame!=null)+" appliedRows="+lyrics.depthApplied()+" partialRows="+lyrics.depthPartial()+" reprojectedRows="+lyrics.depthReprojected()
                             +" sampleStep="+(depthFrame==null?0:depthFrame.sampleStep)+" requestedPixels="+(depthCrop==null?0:(long)depthCrop[2]*depthCrop[3]));}
@@ -264,7 +271,7 @@ public final class BedrockOverlay {
                     // One passive world presentation per available camera snapshot.
                     // Coalesced frames are skipped, never queued or replayed later.
                     if(cameraDriven){health.phase(HostWatchdog.Stage.IDLE);worldReader.awaitNext(frame,8_000_000L);continue;}
-                    long interval=OverlayCadence.interval(panel.isOpen(),(cinematic.active()||settings.lyricsEnabled()&&settings.lyricsMode()>0)&&frame!=null,
+                    long interval=OverlayCadence.interval(panel.isOpen()||externalMenuOpen,(cinematic.active()||settings.lyricsEnabled()&&settings.lyricsMode()>0)&&frame!=null,
                         frame==null?-1:frame.fps(),presenter.readbackPixels(),presenter.fullPixels(),drawNanos+presenter.lastPresentNanos());
                     long remaining=interval-(System.nanoTime()-now);
                     health.phase(HostWatchdog.Stage.IDLE);
@@ -335,10 +342,13 @@ public final class BedrockOverlay {
     static void renderPassiveOverlays(HostSettings s,boolean inWorld,Runnable lyrics,Runnable hud) {
         renderPassiveOverlays(s,inWorld,false,lyrics,hud);
     }
-    static void renderPassiveOverlays(HostSettings s,boolean inWorld,boolean cinematicHidden,Runnable lyrics,Runnable hud) {
+    static void renderPassiveOverlays(HostSettings s,boolean inWorld,boolean cinematicHidden,boolean externalMenuOpen,Runnable lyrics,Runnable hud) {
         if(!s.enabled())return;
-        if(s.lyricsEnabled()&&(!cinematicHidden||inWorld&&s.lyricsMode()==2))lyrics.run();
+        if(s.lyricsEnabled()&&!(externalMenuOpen&&s.lyricsMode()>0)&&(!cinematicHidden||inWorld&&s.lyricsMode()==2))lyrics.run();
         if(!cinematicHidden&&inWorld&&s.hudEnabled())hud.run();
+    }
+    static void renderPassiveOverlays(HostSettings s,boolean inWorld,boolean cinematicHidden,Runnable lyrics,Runnable hud) {
+        renderPassiveOverlays(s,inWorld,cinematicHidden,false,lyrics,hud);
     }
     static void applyHudSettings(HostSettings s,HostSettings previous) {
         // Apply only explicit changes, so the upstream settings screen can

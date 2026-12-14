@@ -24,6 +24,16 @@ def check_loader_manifest(manifest, edition):
 
 
 NATIVE_WORKSPACE_VERSIONS = {
+    # LL 26.60.14 ModMenu visibility state; original Configure route retained.
+    'b3964df4403c2feac066400bb36ae8cb0edb2b151d37263864a2dab46615124a': '0.21.0',
+    # LL 26.60.14 Lamium litematic / ModMenuBE review12 compatibility candidate.
+    '103bf88fab8f8e54870332fc050558ebdd73005af708ee4b6f20b6e038d1c380': '0.21.0',
+    # LL 26.60.14 verified DXGI stolen-instruction padding repair candidate.
+    'a4e536e72406a3684f32243567a04594e84cfbcacba11e587defebbf6e820596': '0.21.0',
+    # LL 26.60.14 FPSUnlocker shared-composition repair candidate.
+    '46c11eeee5ac950ffa7f909de38ad80495f49cbfcbf87e811346ae9a03089e56': '0.21.0',
+    # LL 26.60.14 compatibility candidate; native/JVM identity remains 0.21.0.
+    'c6e0ba3f31fef5a085829c1fb7a39569e7f0865e136fa5e7446039ae4209bcd2': '0.21.0',
     # Published 0.21.0: version-only promotion of the accepted test6 binaries.
     'e142f5040af1362797c0e8e4bb8cca19ad4b9355fdd1016f05f9d7e7aca49032': '0.21.0',
     '3b900de337f078298ef464cf81afa632b3239f0166d0e1776a1c5b58ecf21467': '0.21.0',

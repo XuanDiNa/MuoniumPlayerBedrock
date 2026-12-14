@@ -24,6 +24,7 @@ public:
     ~MenuBEBridge();
     MenuBEBridge(MenuBEBridge const&)=delete;
     void Step(HWND,bool);
+    bool IsOpen()const noexcept;
     void OpenSettings(){settingsRequested_=true;}
 };
 }

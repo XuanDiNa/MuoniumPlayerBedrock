@@ -1,27 +1,20 @@
-# MuoniumPlayerBedrock 0.21.0
+# MuoniumPlayerBedrock 0.21.1
 
-完全退出 Minecraft 後，選擇對應原版或 LeviLamina 套件並解壓至實例根目錄。
-首次安裝使用 full（含 Java 21）；已有完整環境使用 update。
-保留設定、帳號、歌單及快取。ModMenuBE 與載入器需另行安裝。
+完全退出 Minecraft，解壓至實例根目錄，保留設定、帳號、歌單與快取。
+已有完整 0.21.0 普通版或 LeviLamina 環境可使用共用 update：只更新播放器 JAR。
+首次安裝使用對應載入器的 full，含 Java 21。ModMenuBE 與載入器另行安裝。
 
-原版：1.26.45.01 / 1.26.51.01 / 1.26.52.03 / 1.26.60.05。
-LeviLamina：1.26.60.05 / LeviLamina Client 26.60.7。
+普通版：1.26.51.01 / 1.26.52.03 / 1.26.60.05。
+LeviLamina：1.26.60.05 / Client 26.60.14。
+ModMenuBE → MuoniumPlayerBedrock → 工作頁開啟播放器；Configure 開啟全局設定。
+全局設定 → 編輯 HUD 或快捷鍵；Apply 保存按鍵，Esc 返回。
+Lamium 不需更新；新版 Lamium 的運鏡相容未包含在本次更新。
 
-ModMenuBE → MuoniumPlayerBedrock → 工作頁：開啟播放器。
-Configure → 全局設定：調整外觀、HUD 或開啟快捷鍵設定。Esc 返回。
-工作頁需要 Workspace V1 API；快捷鍵預設未綁定。
+Exit Minecraft and extract into the instance root, preserving settings and user data.
+The common update needs an existing complete 0.21.0 installation and replaces only the player JAR.
+For a new installation, choose one matching full package. Install ModMenuBE and the loader separately.
 
-完整功能及使用方式：[發布說明](RELEASE-0.21.0.md)。
-
-## English
-
-Exit Minecraft, choose the vanilla or LeviLamina package and extract it into
-the instance root. Full includes Java 21; update needs an existing complete
-installation. Preserve settings, accounts, playlists and cache. Install
-compatible ModMenuBE and the loader separately.
-
-Open the player from ModMenuBE → MuoniumPlayerBedrock → Workspace.
-Configure opens global settings, including HUD and the shortcut-settings entry.
-Workspace requires the Workspace V1 API. Esc returns; shortcuts are unbound by default.
-
-See [release notes](RELEASE-0.21.0.md) for details.
+Player release: 0.21.1; upstream base: 2.7.5.
+The byte-frozen native bridge, manifest and Workspace identity remain 0.21.0.
+Keeping that identity is intentional; do not rename the plugin or change its manifest version.
+Source and notices: https://github.com/XuanDiNa/MuoniumPlayerBedrock/releases/tag/v0.21.1

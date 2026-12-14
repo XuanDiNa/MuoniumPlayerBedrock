@@ -30,6 +30,10 @@ This repository holds the unified four-version native-family source. The separat
 
 ## Upstream 2.7.3 candidate
 
+The newer opt-in candidate uses `-Pupstream275` with the separately verified
+`vendor/MuoniumPlayer-2.7.5/` tree. See [the synchronization notes](docs/UPSTREAM-275.md).
+It preserves the existing native packages and does not require a Lamium update.
+
 The separately pinned tree is `vendor/MuoniumPlayer-2.7.3/`. Build it explicitly;
 the ordinary build retains the accepted 2.6.1 adapter base:
 

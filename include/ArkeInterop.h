@@ -21,6 +21,12 @@ inline constexpr std::array<std::size_t,3> OriginalSlots{0x21ADB90,0x21ADB98,0x2
 inline constexpr char CurrentImageHash[]="83D23F334CC8258E7BDCCBC966FD82CBEC5B4DD7D97EDFE958B8657A4175B152";
 inline constexpr std::array<std::size_t,3> CurrentCallbacks{0x96240,0x96330,0x96420};
 inline constexpr std::array<std::size_t,3> CurrentOriginalSlots{0x21B11B0,0x21B11B8,0x21B11C0};
+// Arke 0.1.9 shipped for LeviLamina 26.60.14. Exact independently reviewed
+// registration, complete callback bodies and resident original-call slots.
+inline constexpr char Image19Hash[]="E17296714AAFC9291233FB6762671C075ADF135A840711D0E41E0BBC5DAF09E8";
+inline constexpr std::array<std::size_t,3> Callbacks19{0x9EF90,0x9F080,0x9F170};
+inline constexpr std::array<std::size_t,3> CallbackSizes19{182,192,59};
+inline constexpr std::array<std::size_t,3> OriginalSlots19{0x21D00B0,0x21D00B8,0x21D00C0};
 struct Slots {
     std::array<void* volatile*,3> addresses{};
     std::array<void*,3> originals{};
@@ -102,14 +108,16 @@ inline bool Inspect(Slots& result,std::string& reason){
     wchar_t path[32768]{};if(!GetModuleFileNameW(module,path,32768)){reason="arke-path";return false;}
     std::vector<unsigned char> image;if(!LoadImage(path,image)){reason="arke-image-hash";return false;}
     bool legacy=HashMatches(image),current=!legacy&&HashMatches(image,CurrentImageHash);
-    if(!legacy&&!current){reason="arke-image-hash";return false;}
-    auto const& callbacks=legacy?Callbacks:CurrentCallbacks;
-    auto const& slots=legacy?OriginalSlots:CurrentOriginalSlots;
-    Slots candidate;candidate.module=module;candidate.profile=legacy?ImageHash:CurrentImageHash;
+    bool newest=!legacy&&!current&&HashMatches(image,Image19Hash);
+    if(!legacy&&!current&&!newest){reason="arke-image-hash";return false;}
+    auto const& callbacks=newest?Callbacks19:legacy?Callbacks:CurrentCallbacks;
+    auto const& slots=newest?OriginalSlots19:legacy?OriginalSlots:CurrentOriginalSlots;
+    auto const& sizes=newest?CallbackSizes19:CallbackSizes;
+    Slots candidate;candidate.module=module;candidate.profile=newest?Image19Hash:legacy?ImageHash:CurrentImageHash;
     for(unsigned i=0;i<3;i++){
         auto callback=reinterpret_cast<std::byte*>(module)+callbacks[i];std::array<unsigned char,192> live{};
-        auto expected=ImageBytes(image,callbacks[i],CallbackSizes[i]);
-        if(!expected||!Read(callback,live.data(),CallbackSizes[i],true)||std::memcmp(live.data(),expected,CallbackSizes[i])){reason="arke-callback-body";return false;}
+        auto expected=ImageBytes(image,callbacks[i],sizes[i]);
+        if(!expected||!Read(callback,live.data(),sizes[i],true)||std::memcmp(live.data(),expected,sizes[i])){reason="arke-callback-body";return false;}
         auto slot=reinterpret_cast<void* volatile*>(reinterpret_cast<std::byte*>(module)+slots[i]);MEMORY_BASIC_INFORMATION memory{};
         if(!VirtualQuery(const_cast<void**>(slot),&memory,sizeof memory)||memory.State!=MEM_COMMIT||memory.AllocationBase!=module||
            (memory.Protect!=PAGE_READWRITE&&memory.Protect!=PAGE_WRITECOPY)){reason="arke-slot-page";return false;}
@@ -118,7 +126,7 @@ inline bool Inspect(Slots& result,std::string& reason){
         auto address=reinterpret_cast<std::uintptr_t>(original);
         for(unsigned j=0;j<3;j++){
             auto begin=reinterpret_cast<std::uintptr_t>(module)+callbacks[j];
-            if(address>=begin&&address<begin+CallbackSizes[j]){reason="arke-original-recursive";return false;}
+            if(address>=begin&&address<begin+sizes[j]){reason="arke-original-recursive";return false;}
         }
         candidate.addresses[i]=slot;candidate.originals[i]=original;candidate.callbacks[i]=callback;
     }

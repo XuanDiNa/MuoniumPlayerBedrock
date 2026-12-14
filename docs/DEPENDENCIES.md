@@ -2,8 +2,10 @@ Local4 update: see modmenube-migration.md for separate Workspace/Configure and l
 
 # Dependencies and corresponding source
 
-The active player is based on MuoniumPlayer 2.6.1 release commit on main at
-`4011d03b535cc40fa54b2cb8324cd5405eb9d6e0` (Apache-2.0).
+The opt-in synchronization candidate uses MuoniumPlayer 2.7.5 main commit
+`9068ce7c052a09e5563a2272ff79704e9d5d5c6c` (Apache-2.0).
+The 2.7.3 and 2.6.1 snapshots remain the content-pinned adapter merge bases;
+the default historical generator still uses the retained 2.6.1 tree.
 Curated source, resource manifests, Bedrock adapters and build tools are supplied
 in this repository and matching Release source ZIPs. Versions are declared in
 `jvm/build.gradle`. Dependency JARs are unmodified, with embedded notices retained
@@ -37,13 +39,13 @@ and collected under `licenses/dependencies/` with provenance.
 | LeviLamina 26.60.7 allocator interfaces/operators | LGPL-3.0; adapted headers/operators/build imports supplied; https://github.com/LiteLDev/LeviLamina/tree/v26.60.7 |
 | Microsoft GSL 4.2.0 | MIT; headers/notices supplied; https://github.com/microsoft/GSL/tree/v4.2.0 |
 
-## Upstream 2.7.3 candidate audio runtime
+## Upstream 2.7.5 candidate audio runtime
 
 The candidate embeds FFmpeg `8.1.2-1.5.14` / JavaCPP `1.5.14` as a private runtime
 resource. It includes the upstream Windows audio decoder and bounded software
 video-cover decoder. Dependency source URLs, source hashes, recipes, mandatory
 patches, native binary hashes and notices are retained under
-`vendor/MuoniumPlayer-2.7.3/native/ffmpeg/`. FFmpeg LGPL texts and JavaCPP notices
+`vendor/MuoniumPlayer-2.7.5/native/ffmpeg/`. FFmpeg LGPL texts and JavaCPP notices
 are also included inside `META-INF/muonium/ffmpeg/muonium-ffmpeg-audio.jar`.
 The runtime can be rebuilt using those sources and recipes; component terms
 continue to apply. Public Noto substitutions and their OFL notices remain.

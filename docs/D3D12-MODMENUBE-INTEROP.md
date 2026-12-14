@@ -5,6 +5,19 @@ It does not change Minecraft RVAs or loosen game-image admission.
 
 The supported x64 ModMenuBE image is exactly 2,215,936 bytes, SHA-256:
 `BB7CBE2C75AF8C63434B86D4D527A4FAD932CB50643D295159418015B935F7EC`.
+The review12 native-entry build of ModMenuBE 0.3.0 is also supported:
+2,201,088 bytes, SHA-256
+`A3104FD33B67EC209CFE12CEB2AD10A4982E501BDEB46755EC68A5EA2A52CAE2`.
+Its exact-image IDA review and live call-chain snapshot establish the following
+additional profile; a version string alone never selects it.
+
+| Callback | RVA | Verified body bytes | Original pointer RVA |
+| --- | --- | --- | --- |
+| Present | 0xB4BA0 | 128 | 0x209FE8 |
+| Present1 | 0xB4C30 | 144 | 0x209FF0 |
+| ResizeBuffers | 0xB4CD0 | 212 | 0x209FF8 |
+| ResizeBuffers1 | 0xB4DB0 | 589 | 0x20A000 |
+
 Other ModMenuBE builds retain the existing fallback unless separately verified.
 This DLL is not bundled with Muonium.
 

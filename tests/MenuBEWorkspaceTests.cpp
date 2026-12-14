@@ -34,6 +34,13 @@ int wmain(int argc,wchar_t** argv){try{
     auto state=Sym<mp::WorkspaceRequest(*)()>(owner,"OwnerState");auto phase=Sym<bool(*)(unsigned,unsigned)>(owner,"OwnerPhase");
     Need(state().request==0,"discovery cannot request Java or network work");
     Need(settingsOpens==0,"registration must not open settings");
+    auto menuOpen=Sym<bool(*)()>(owner,"OwnerMenuOpen");
+    Need(!menuOpen(),"closed ModMenu must not suppress world lyrics");
+    Sym<void(*)(bool)>(menu,"FixtureMenuOpen")(true);Pump(150);
+    Need(menuOpen(),"public ModMenu open state must reach the host without opening a player page");
+    Need(settingsOpens==0&&state().request==0,"observing ModMenu must not start an action");
+    Sym<void(*)(bool)>(menu,"FixtureMenuOpen")(false);Pump(150);
+    Need(!menuOpen(),"closing ModMenu must restore passive rendering eligibility");
     Need(Sym<bool(*)()>(menu,"FixtureInvoke")(),"explicit original Configure action");
     Need(settingsOpens==0,"Configure callback only queues the request");Pump(200);
     Need(settingsOpens==1&&lastAction==12,"Configure asynchronously opens original settings exactly once");
@@ -42,6 +49,7 @@ int wmain(int argc,wchar_t** argv){try{
     Need(!Sym<bool(*)()>(menu,"FixtureRegistered")(),"Shortcut settings must bypass external Configure while the passive page is open");
     Need(settingsOpens==1,"Opening shortcut settings cannot loop into original Configure");
     Need(Sym<int(*)()>(menu,"FixtureMenuVisible")()==1,"Shortcut settings must open the passive settings page");
+    Need(menuOpen(),"passive shortcut settings must also suppress world lyrics");
     Need(std::filesystem::exists(folder/"modmenu.settings.json"),"Shortcut settings must keep the root descriptor");
     Sym<void(*)(bool)>(menu,"FixtureMenuOpen")(false);Pump(350);
     Need(Sym<bool(*)()>(menu,"FixtureRegistered")(),"Configure restores when shortcut settings closes");

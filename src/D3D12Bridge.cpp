@@ -224,13 +224,14 @@ bool Install(){
         auto i=owned[on];auto status=MH_EnableHook(targets[i]);
         if(status!=MH_OK){InitFailure("hook-enable",names[i],S_OK,0,status);complete=false;break;}
     }
-    if(complete&&(interop.arke||interop.menu)){
+    if(complete&&(interop.arke||interop.menu||interop.fps)){
         complete=graphics_interop::Commit(interop,{callbacks[0],callbacks[1],callbacks[2],callbacks[3],callbacks[4]});
         if(!complete)InitFailure("interop-slot-conflict","verified-original-call-slots",E_ACCESSDENIED);
         else{
             if(interop.arke)Log(logs,std::string("D3D12 ARKE profile=")+interop.arkeProfile+" phase=after-arke-overlay existingHooks=preserved");
-            if(interop.menu)Log(logs,"D3D12 MODMENUBE profile=BB7CBE2C75AF8C63 phase=after-modmenube-overlay existingHooks=preserved");
-            if(interop.arke&&interop.menu)Log(logs,"D3D12 INTEROP revision=combined1 phase=after-all-reviewed-overlays originalSlots=5 loadOrder=verified");
+            if(interop.menu)Log(logs,std::string("D3D12 MODMENUBE profile=")+interop.menuProfile+" phase=after-modmenube-overlay existingHooks=preserved");
+            if(interop.fps)Log(logs,"D3D12 FPSUNLOCKER profile=1CE444340536813C phase=after-fps-settings existingHooks=preserved");
+            Log(logs,"D3D12 INTEROP revision=combined3 phase=after-all-reviewed-overlays arke="+std::to_string(interop.arke)+" modmenube="+std::to_string(interop.menu)+" fpsunlocker="+std::to_string(interop.fps)+" paddingProofs="+std::to_string(interop.paddingProofs)+" loadOrder=verified");
         }
     }
     if(complete)return true;

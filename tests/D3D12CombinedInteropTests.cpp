@@ -3,6 +3,7 @@
 #define MP_ARKE_FIXTURE_ONLY
 #include "D3D12ArkeInteropTests.cpp"
 #include <string_view>
+#include "ModMenuInteropFixture.h"
 static std::array<void* volatile*,4> menuSlots{};
 static unsigned menuPresents{},menuResizes{};
 static HRESULT WINAPI MenuPresent(IDXGISwapChain* s,UINT sync,UINT flags){
@@ -28,6 +29,7 @@ static void* Wrapper(void* target){
     DWORD previous{};Require(VirtualProtect(p,64,PAGE_EXECUTE_READ,&previous)!=FALSE,"owned wrapper protection");
     return p;
 }
+#ifndef MP_THREE_OWNER_FIXTURE_ONLY
 int main(int argc,char** argv){try{
     Require(argc>=3&&argc<=5,"exact current Arke and ModMenu images required");
     bool reverse=false,arkeOnly=false;std::string mode;
@@ -39,8 +41,12 @@ int main(int argc,char** argv){try{
     auto st=*reinterpret_cast<void***>(f.swap.Get()),qt=*reinterpret_cast<void***>(f.queue.Get());
     std::array<void*,5> targets{st[8],st[22],st[13],st[39],qt[10]},originals{};
     std::array<void*,3> arkeCallbacks{};std::array<void*,4> menuCallbacks{};
-    constexpr std::size_t ac[]{0x96240,0x96330,0x96420},as[]{0x21b11b0,0x21b11b8,0x21b11c0};
-    constexpr std::size_t mc[]{0xb8d40,0xb8dd0,0xb8e70,0xb8f50},ms[]{0x20db18,0x20db20,0x20db28,0x20db30};
+    // Fixture addresses are independent evidence, not production constants.
+    bool arke19=std::filesystem::file_size(argv[1])==36677120;
+    std::array<std::size_t,3> ac=arke19?std::array<std::size_t,3>{0x9ef90,0x9f080,0x9f170}:std::array<std::size_t,3>{0x96240,0x96330,0x96420};
+    std::array<std::size_t,3> as=arke19?std::array<std::size_t,3>{0x21d00b0,0x21d00b8,0x21d00c0}:std::array<std::size_t,3>{0x21b11b0,0x21b11b8,0x21b11c0};
+    auto menuFixture=ModMenuFixture(argv[2]);
+    auto mc=menuFixture.callbacks,ms=menuFixture.originals;
     for(unsigned i=0;i<3;i++){arkeCallbacks[i]=reinterpret_cast<std::byte*>(arke)+ac[i];activeSlots[i]=reinterpret_cast<void* volatile*>(reinterpret_cast<std::byte*>(arke)+as[i]);}
     if(menu)for(unsigned i=0;i<4;i++){menuCallbacks[i]=reinterpret_cast<std::byte*>(menu)+mc[i];menuSlots[i]=reinterpret_cast<void* volatile*>(reinterpret_cast<std::byte*>(menu)+ms[i]);}
     Require(MH_Initialize()==MH_OK,"fixture hook owner");
@@ -119,3 +125,4 @@ int main(int argc,char** argv){try{
         Require(MH_DisableHook(targets[i])==MH_OK,"only fixture disables its root hook");Require(MH_RemoveHook(targets[i])==MH_OK,"only fixture removes root hook");}
     std::cout<<"D3D12_COMBINED foreignCodeExecuted=false reverse="<<reverse<<" arkeOnly="<<arkeOnly<<" mode="<<mode<<" passed\n";return 0;
 }catch(std::exception const& e){std::cerr<<"FAIL "<<e.what()<<'\n';return 1;}}
+#endif

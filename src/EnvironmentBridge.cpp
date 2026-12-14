@@ -6,6 +6,7 @@
 #include <algorithm>
 #include <cmath>
 #include <cstring>
+#include <cstdio>
 namespace mp {
 namespace {
 NativeContract const* native{};
@@ -27,6 +28,26 @@ bool entitiesVerified{},entitiesFaulted{};
 EnvironmentEntityCounts lastEntities;
 EnvironmentEntityStatus entityStatus{EnvironmentEntityStatus::Invalid};
 std::uint64_t entitySamples{},entityRejected{};double entityMaxUs{};
+bool EnvironmentFailure(char const* reason,char const* group="environment",std::uint32_t rva=0) noexcept {
+    try{
+        char details[320]{};std::uintptr_t target{};
+        unsigned char code[6]{};SIZE_T read{};
+        if(rva&&ReadProcessMemory(GetCurrentProcess(),reinterpret_cast<void*>(image+rva),code,sizeof code,&read)&&read==sizeof code){
+            std::int32_t displacement{};
+            if(code[0]==0xe9){std::memcpy(&displacement,code+1,4);target=image+rva+5+displacement;}
+            else if(code[0]==0xff&&code[1]==0x25){
+                std::memcpy(&displacement,code+2,4);
+                ReadProcessMemory(GetCurrentProcess(),reinterpret_cast<void*>(image+rva+6+displacement),&target,sizeof target,&read);
+            }
+        }
+        char owner[MAX_PATH]{};HMODULE module{};
+        if(target&&GetModuleHandleExW(GET_MODULE_HANDLE_EX_FLAG_FROM_ADDRESS|GET_MODULE_HANDLE_EX_FLAG_UNCHANGED_REFCOUNT,reinterpret_cast<LPCWSTR>(target),&module))GetModuleFileNameA(module,owner,MAX_PATH);
+        auto filename=std::strrchr(owner,'\\');
+        std::snprintf(details,sizeof details,"ENVIRONMENT_VERIFY reason=%s group=%s rva=0x%X targetOwner=%s",reason,group,rva,filename?filename+1:*owner?owner:target?"private-code":"none");
+        Log(folder,details);
+    }catch(...){}
+    return false;
+}
 template<class T>T Read(void const* p,std::size_t off=0){T n;std::memcpy(&n,static_cast<std::byte const*>(p)+off,sizeof n);return n;}
 struct Pos {int x,y,z;};struct ChunkPos {int x,z;};
 void Publish(EnvironmentPacket& p){
@@ -211,19 +232,23 @@ bool OpenEnvironmentBridge(std::wstring const& prefix,std::filesystem::path cons
 }
 bool VerifyEnvironmentNative(std::uintptr_t base) noexcept {
     __try {
-        image=base;native=LoadedNativeContract(base);if(!native)return verified=false;
+        image=base;verified=false;entitiesVerified=false;textLow=textHigh=tableLow=tableHigh=0;
+        native=LoadedNativeContract(base);if(!native)return EnvironmentFailure("host-contract");
         auto dos=reinterpret_cast<IMAGE_DOS_HEADER*>(base);
         auto nt=reinterpret_cast<IMAGE_NT_HEADERS64*>(base+dos->e_lfanew);auto section=IMAGE_FIRST_SECTION(nt);
         for(unsigned i=0;i<nt->FileHeader.NumberOfSections;++i) {
             if(!std::memcmp(section[i].Name,".text",5)){textLow=base+section[i].VirtualAddress;textHigh=textLow+section[i].Misc.VirtualSize;}
             if(!std::memcmp(section[i].Name,".rdata",6)){tableLow=base+section[i].VirtualAddress;tableHigh=tableLow+section[i].Misc.VirtualSize;}
         }
-        if(!textLow||!tableLow)return verified=false;
-        for(auto const& g:VersionGuards(native->version,environmentGuards2645,environmentGuards2651,environmentGuards,environmentGuards2660))if(std::memcmp(reinterpret_cast<void*>(base+g.rva),g.bytes.data(),g.bytes.size()))return verified=false;
+        if(!textLow||!tableLow)return EnvironmentFailure("section-layout");
+        for(auto const& g:VersionGuards(native->version,environmentGuards2645,environmentGuards2651,environmentGuards,environmentGuards2660))if(std::memcmp(reinterpret_cast<void*>(base+g.rva),g.bytes.data(),g.bytes.size()))return EnvironmentFailure("changed-body","environment",g.rva);
         entitiesVerified=Read<std::uintptr_t>(reinterpret_cast<void*>(base+native->sourceTable),31*8)==base+native->entitySpan;
-        for(auto const& g:VersionGuards(native->version,entityGuards2645,entityGuards2651,entityGuards,entityGuards2660))if(std::memcmp(reinterpret_cast<void*>(base+g.rva),g.bytes.data(),g.bytes.size()))entitiesVerified=false;
+        if(!entitiesVerified){EnvironmentFailure("changed-source-slot","entity",native->sourceTable+31*8);}
+        for(auto const& g:VersionGuards(native->version,entityGuards2645,entityGuards2651,entityGuards,entityGuards2660))if(std::memcmp(reinterpret_cast<void*>(base+g.rva),g.bytes.data(),g.bytes.size())){
+            entitiesVerified=false;EnvironmentFailure("changed-body","entity",g.rva);
+        }
         return verified=true;
-    }__except(EXCEPTION_EXECUTE_HANDLER){return verified=false;}
+    }__except(EXCEPTION_EXECUTE_HANDLER){return EnvironmentFailure("unreadable-image");}
 }
 void ClearEnvironment(){
     if(!active)return;active=false;scan.clear();lastComplete=0;lastKnown=0;lastShapeCount=0;

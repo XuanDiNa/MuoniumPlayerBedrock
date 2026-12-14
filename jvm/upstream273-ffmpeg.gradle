@@ -11,7 +11,7 @@
 // colliding with any other mod bundling them.
 def ffmpegVersion = '8.1.2-1.5.14'
 def javaCppVersion = '1.5.14'
-def runtimeVersion = '8.1.2-1.5.14-media.1'
+def runtimeVersion = project.hasProperty('upstream275') ? '8.1.2-1.5.14-media.2' : '8.1.2-1.5.14-media.1'
 if (providers.gradleProperty('muoniumAudioRepository').isPresent()) {
     def localAudioRepository = repositories.maven { url = uri(providers.gradleProperty('muoniumAudioRepository').get()) }
     repositories.exclusiveContent {
@@ -32,7 +32,7 @@ sourceSets {
     ffmpegBridge {
         java {
             srcDirs = []
-            srcDir rootProject.file('../vendor/MuoniumPlayer-2.7.3/muonium-common/src/main/java')
+            srcDir new File(rootProject.ext.muoniumUpstreamRoot, 'muonium-common/src/main/java')
             include bridgePackage
         }
         resources.srcDirs = []
@@ -49,7 +49,7 @@ tasks.named('compileFfmpegBridgeJava').configure {
     dependsOn tasks.named('compileJava')
 }
 
-def windowsRoot = rootProject.file('../vendor/MuoniumPlayer-2.7.3/native/ffmpeg/prebuilt/windows-x86_64')
+def windowsRoot = new File(rootProject.ext.muoniumUpstreamRoot, 'native/ffmpeg/prebuilt/windows-x86_64')
 def windowsManifest = new File(windowsRoot, 'manifest.json')
 if (!windowsManifest.isFile()) throw new GradleException('Missing verified Windows FFmpeg native build input')
 def runtimeTask = tasks.register('bundleFfmpegAudio', Jar) {
@@ -75,7 +75,7 @@ def runtimeTask = tasks.register('bundleFfmpegAudio', Jar) {
     }
     from(windowsRoot) { include '**/*.dll'; into 'org/bytedeco' }
     from(windowsManifest) { into 'META-INF/muonium/ffmpeg/windows'; rename { 'build-manifest.json' } }
-    from(rootProject.file('../vendor/MuoniumPlayer-2.7.3/native/ffmpeg/licenses')) { into 'META-INF/muonium/ffmpeg/licenses'; exclude '.gitattributes' }
+    from(new File(rootProject.ext.muoniumUpstreamRoot, 'native/ffmpeg/licenses')) { into 'META-INF/muonium/ffmpeg/licenses'; exclude '.gitattributes' }
     inputs.file(windowsManifest)
     doFirst {
         def metadata = new groovy.json.JsonSlurper().parse(windowsManifest)
@@ -84,6 +84,15 @@ def runtimeTask = tasks.register('bundleFfmpegAudio', Jar) {
             if (!input.isFile() || input.length() != expected.bytes) throw new GradleException("Missing or incomplete FFmpeg native: ${relative}")
             def digest = java.security.MessageDigest.getInstance('SHA-256').digest(input.bytes).encodeHex().toString()
             if (digest != expected.sha256) throw new GradleException("FFmpeg native input hash mismatch: ${relative}")
+        }
+        if (project.hasProperty('upstream275')) {
+            def nativeDir = new File(windowsRoot, 'ffmpeg/windows-x86_64')
+            ['avutil-60.dll', 'swresample-6.dll', 'avcodec-62.dll', 'avformat-62.dll', 'swscale-9.dll'].each { name ->
+                if (new File(nativeDir, name).exists()) throw new GradleException("Stock FFmpeg DLL would collide: ${name}")
+            }
+            ['muoavutil.dll', 'muoresampler.dll', 'muocodec62.dll', 'muoformat62.dll', 'muoscale9.dll'].each { name ->
+                if (!new File(nativeDir, name).isFile()) throw new GradleException("Missing isolated FFmpeg DLL: ${name}")
+            }
         }
     }
     doLast { logger.lifecycle("Windows-slim FFmpeg audio runtime: ${archiveFile.get().asFile.length()} bytes; other platforms install on first use") }

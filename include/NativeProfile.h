@@ -40,7 +40,10 @@ inline constexpr HostIdentity HostIdentities[]{
     {GameVersion::V2660,"1.26.60.05-LeviLamina-player409","409C9597C5C973B3FA9B11204612850F4BAE8F83270C7692DCC783C491FCF04C",323855872,0x6AD79EE4,0x13847000},
     // Player report reproduced exactly from B554 with only PE Subsystem 3 -> 2.
     // Keep full-file admission exact; native and launcher sections are unchanged.
-    {GameVersion::V2660,"1.26.60.05-LeviLamina-player-gui","FCBCCAEC4E0EE3AB203146BDF45E41878AED7B42237E6DE2C5053F0730C6E10B",323855872,0x6AD79EE4,0x13847000}
+    {GameVersion::V2660,"1.26.60.05-LeviLamina-player-gui","FCBCCAEC4E0EE3AB203146BDF45E41878AED7B42237E6DE2C5053F0730C6E10B",323855872,0x6AD79EE4,0x13847000},
+    // LL 26.60.14 installation without the redundant .levildr section. The
+    // original eight sections, 61 guards, 48 bodies, 3 slots and .nimp match.
+    {GameVersion::V2660,"1.26.60.05-LeviLamina-26.60.14","5C1228980351EA78312B1BC772254C46371B472A8969EE57CF46E1A7198DB5D6",323853824,0x6AD79EE4,0x13846000}
 };
 constexpr HostIdentity const* MatchHostIdentity(std::string_view digest,std::uint64_t size) noexcept {
     for(auto const& p:HostIdentities)if(p.sha256==digest&&p.fileSize==size)return &p;

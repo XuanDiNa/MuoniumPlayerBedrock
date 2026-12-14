@@ -1,0 +1,5 @@
+target("D3D12ThreeOwnerInteropTests")
+    set_kind("binary")
+    add_files("tests/D3D12ThreeOwnerInteropTests.cpp", "src/CompositionBridge.cpp", "src/CompositionGpu.cpp", "src/CompositionProtocol.cpp", "src/D3D12Bridge.cpp", "src/D3D12Composition.cpp")
+    add_syslinks("d3d12", "dxgi", "user32", "bcrypt")
+target_end()
