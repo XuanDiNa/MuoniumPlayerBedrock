@@ -29,7 +29,7 @@ ModMenuBE 設定／快捷鍵入口、串流恢復與 Windows 媒體控制修正�
 | 1.26.60.05 / LeviLamina Client 26.60.14 | 獨立 levilamina 套件 |
 
 另行安裝相容的 [ModMenuBE](https://github.com/AFAlimru/ModMenuBE) 及載入器。
-首次安裝選 full，已有完整環境選 update。完全退出遊戲後解壓至實例根目錄，
+首次安裝或缺少 Java 21 選 full；已有舊版選對應載入器的 update，可直接升級，無須先下載 0.21.0。完全退出遊戲後解壓至實例根目錄，
 保留原有設定、帳號、歌單與快取；原版和 LeviLamina 套件擇一使用。
 
 ModMenuBE → MuoniumPlayerBedrock → 工作頁可開啟播放器與工具；
@@ -52,7 +52,7 @@ voice, music broadcast, downloads, configurable cache and multiple UI languages.
 
 Install compatible ModMenuBE and a loader separately. The three supported vanilla
 versions share one package; LeviLamina Client 26.60.14 uses a separate package.
-Full includes Java 21; update needs an existing complete installation. Exit the
+Full includes Java 21. Each loader-specific update contains all program files and upgrades older installations directly; it reuses the installed Java 21 runtime. No intermediate 0.21.0 download is needed. Exit the
 game before extraction and preserve user data. Configure opens global settings;
 Workspace opens the player and tools. See the [release notes](docs/RELEASE-0.21.1.md).
 

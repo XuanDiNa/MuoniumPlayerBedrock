@@ -190,5 +190,14 @@
     "errors": 0,
     "skipped": 0
   },
-  "installedPlayerTest": "User requested log review and publication after testing; no errors observed in the matching 2.7.5 JAR session."
+  "installedPlayerTest": "User requested log review and publication after testing; no errors observed in the matching 2.7.5 JAR session.",
+  "packagingRepair": {
+    "revision": 2,
+    "behaviorChanges": false,
+    "nativeAndJavaBinariesUnchanged": true,
+    "completeLoaderSpecificUpdates": true,
+    "intermediateModReleaseRequired": false,
+    "javaRuntimeIncludedInUpdate": false,
+    "userDataIncluded": false
+  }
 }

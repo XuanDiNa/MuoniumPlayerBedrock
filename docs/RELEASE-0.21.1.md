@@ -14,13 +14,12 @@ Windows x64 的 Minecraft Bedrock 客戶端音樂播放器，移植自 [MuoniumP
 
 **平台：Windows x64。** 請另外安裝相容的 [ModMenuBE](https://github.com/AFAlimru/ModMenuBE) 與載入器。工作頁需要 Workspace V1 API。
 
-| 套件 | 用途 |
-| --- | --- |
-| [共用更新包](https://github.com/XuanDiNa/MuoniumPlayerBedrock/releases/download/v0.21.1/MuoniumPlayerBedrock-0.21.1-update.zip) | 已有完整 0.21.0 普通版或 LeviLamina 環境，只更新播放器；保留原生 DLL、設定和資料 |
-| [普通版完整包](https://github.com/XuanDiNa/MuoniumPlayerBedrock/releases/download/v0.21.1/MuoniumPlayerBedrock-0.21.1-vanilla-mc26.51-26.52-26.60-full.zip) | Minecraft 1.26.51.01／1.26.52.03／1.26.60.05，含 Java 21 |
-| [LeviLamina 完整包](https://github.com/XuanDiNa/MuoniumPlayerBedrock/releases/download/v0.21.1/MuoniumPlayerBedrock-0.21.1-levilamina-mc26.60-full.zip) | Minecraft 1.26.60.05／LeviLamina Client 26.60.14，含 Java 21 |
+| 環境 | 首次安裝（含 Java 21） | 從舊版直接升級 |
+| --- | --- | --- |
+| 普通版 1.26.51.01／1.26.52.03／1.26.60.05 | [完整包](https://github.com/XuanDiNa/MuoniumPlayerBedrock/releases/download/v0.21.1/MuoniumPlayerBedrock-0.21.1-vanilla-mc26.51-26.52-26.60-full.zip) | [更新包](https://github.com/XuanDiNa/MuoniumPlayerBedrock/releases/download/v0.21.1/MuoniumPlayerBedrock-0.21.1-vanilla-mc26.51-26.52-26.60-update.zip) |
+| 1.26.60.05／LeviLamina Client 26.60.14 | [完整包](https://github.com/XuanDiNa/MuoniumPlayerBedrock/releases/download/v0.21.1/MuoniumPlayerBedrock-0.21.1-levilamina-mc26.60-full.zip) | [更新包](https://github.com/XuanDiNa/MuoniumPlayerBedrock/releases/download/v0.21.1/MuoniumPlayerBedrock-0.21.1-levilamina-mc26.60-update.zip) |
 
-完全退出 Minecraft 後解壓至實例根目錄，保留設定、帳號、歌單與快取。完整包依載入器擇一使用；不需更新 Lamium。
+完全退出 Minecraft 後解壓至實例根目錄，保留設定、帳號、歌單與快取。更新包包含全部程式、依賴 JAR、語音元件與工作頁宣告，僅不含 Java 21；可直接覆蓋舊版本，無須先安裝 0.21.0。缺少 Java 21 時選完整包。依載入器擇一使用；不需更新 Lamium。
 
 ### 使用
 
@@ -49,7 +48,7 @@ Client-side music player for Minecraft Bedrock on Windows x64, ported from [Muon
 ### Install and use
 
 1. Install compatible **ModMenuBE** and the loader separately. Workspace requires the Workspace V1 API.
-2. Existing complete **0.21.0** installations can use the **common update** above for either loader. New installations use the vanilla full package for **1.26.51.01 / 1.26.52.03 / 1.26.60.05**, or the LeviLamina full package for **1.26.60.05 / Client 26.60.14**. Full includes Java 21.
+2. Choose the **matching vanilla or LeviLamina update** above to upgrade directly from an older installation. Each update contains the native bridge, all 46 dependency JARs, voice components and Workspace declarations; only Java 21 is omitted. **Installing 0.21.0 first is not required.** If Java 21 is missing, use a full package. Vanilla supports **1.26.51.01 / 1.26.52.03 / 1.26.60.05**, and LeviLamina supports **1.26.60.05 / Client 26.60.14**. Full includes Java 21.
 3. Exit Minecraft, extract to the instance root and preserve settings, accounts, playlists and caches. Lamium does not need to be updated.
 4. **ModMenuBE → MuoniumPlayerBedrock → Workspace** opens the player. **Configure** opens global settings; **Edit HUD** adjusts lyrics and HUD, and **Shortcuts** opens key bindings. Apply bindings and use Esc to go back.
 5. For voice, open **Listen together → Direct room → Room voice**. Choose input/output devices, gain and distance effects. The host must stay online; cross-network rooms need a reachable address or tunnel. No Minecraft server plugin is required.

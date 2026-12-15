@@ -26,11 +26,12 @@ build and does not change Lamium, ModMenuBE or game executables.
 
 ## Use
 
-Exit Minecraft and extract into the instance root. The common update replaces
-only `mods/MuoniumPlayerBedrock/jvm/lib/MuoniumBedrockHost.jar` and works with
-the current 0.21.0 ordinary and LeviLamina hosts. It preserves the installed
-native DLL, settings and loader metadata. Use the matching ordinary or
-LeviLamina full package when installing the complete bundled Java runtime.
+Exit Minecraft and extract the matching loader package into the instance root.
+An update contains the matching native bridge, all JARs, helpers and Workspace
+declarations. It upgrades an older installation directly; no intermediate
+0.21.0 download is required. Only the bundled Java 21 runtime is omitted.
+Use a full package for a new installation or when Java 21 is missing. User
+settings, accounts, playlists and cache are preserved.
 
 Ordinary: Minecraft 1.26.51.01 / 1.26.52.03 / 1.26.60.05, Windows x64.
 LeviLamina: Minecraft 1.26.60.05 / LeviLamina Client 26.60.14, Windows x64.
