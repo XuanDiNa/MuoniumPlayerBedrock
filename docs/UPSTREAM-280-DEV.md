@@ -1,6 +1,6 @@
-# MuoniumPlayerBedrock 0.22.0-beta10
+# MuoniumPlayerBedrock 0.22.0
 
-這是 Bedrock 內測版，基於 MuoniumPlayer 2.8 開發分支的 `f3cfb499`。Classic 介面可繼續使用 0.21.1。
+Bedrock 0.22.0 基於 MuoniumPlayer 2.8 開發分支的 `f3cfb499`。Classic 介面可繼續使用 0.21.1。
 
 ## 多音軌修正
 
@@ -10,7 +10,7 @@
 
 開啟多音軌並開始四軌或六軌分離後，切歌會沿用所選模式。新曲準備分軌時會先播放原聲。取消分軌、返回雙聲道或關閉多音軌即可停止自動接續。
 
-beta6 修正 768 MiB 遊戲內 Java 堆積下，一般長度的歌曲未達模型處理階段就因舊門檻退出分軌的問題。播放器按分軌 PCM 實際配置量檢查餘裕，並記錄等待快取、開始分軌和處理結果。
+播放器按分軌 PCM 實際配置量檢查餘裕，讓一般長度的歌曲能在遊戲內 768 MiB Java 堆積上限下分軌，並記錄等待快取、開始分軌和處理結果。
 
 房間語音在裝置中斷後會處理清理期間收到的重新開啟操作。
 
@@ -26,7 +26,7 @@ beta6 修正 768 MiB 遊戲內 Java 堆積下，一般長度的歌曲未達模�
 - 音效工作台新增隨身多音軌。相容曲目可在背景分離音軌，分別調整位置、增益與靜音。首次使用視模型安裝狀態下載推理所需檔案。
 - 調整播放器設定、音源與歌單版面，延後載入歌單愛心動畫。保留音源的地區提示與依介面語言排序。
 - 同步原版好友房間的中繼流程。中繼需可用的服務；Bedrock 的直連房間、語音與代理設定可照常使用。
-- 保留 beta2 的 YouTube 喜歡歌曲歌單與汽水後端啟動修正。
+- 修正 YouTube 喜歡歌曲歌單與汽水後端啟動。
 
 Bedrock 診斷射線使用世界疊加層，牆後線段也可能可見。Java 版的世界雙箱／六箱佈置與聽音位校準仍待移植。遊戲內音效、帳號與實際中繼服務待驗收。
 
@@ -39,7 +39,7 @@ Bedrock 診斷射線使用世界疊加層，牆後線段也可能可見。Java �
 
 ## English
 
-Bedrock beta based on MuoniumPlayer 2.8 development commit `f3cfb499`. Version 0.21.1 remains available for the Classic UI.
+Bedrock 0.22.0 is based on MuoniumPlayer 2.8 development commit `f3cfb499`. Version 0.21.1 remains available for the Classic UI.
 
 Progressive playback reuses its completed cache file for stem separation. Requests made during the download start automatically once the cache is ready, and can be cancelled without stopping playback. Portable stems also support progressive stereo sources that preserve a native sample rate such as 44.1 kHz.
 

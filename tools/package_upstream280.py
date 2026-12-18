@@ -1,4 +1,4 @@
-"""Package the 2.8 beta with frozen native hosts and complete direct upgrades."""
+"""Package the 2.8 port with frozen native hosts and complete direct upgrades."""
 from pathlib import Path
 import argparse,hashlib,io,json,subprocess,tempfile,zipfile,xml.etree.ElementTree as ET
 from package_upstream273 import read_archive,check_manifest,archive,PREFIX
@@ -70,7 +70,7 @@ def verification(evidence,dev):
         assert version.encode() in z.read('com/muoniumplayer/MuoniumPlayerClient.class')
         assert all(int.from_bytes(z.read(n)[6:8],'big')==65 for n in z.namelist() if n.endswith('.class'))
     deferred=['New Lamium camera compatibility','Full-frame GPU readback performance']
-    if dev:deferred.extend(['Native world depth for diagnostic rays','World speaker placement and multi-speaker calibration UI'])
+    if dev:deferred.extend(['Native world depth for diagnostic rays','Multi-speaker placement and calibration UI'])
     hotfixes=['YouTube liked-playlist browse ID and URL normalization',
               'Atomic Qishui process start and ownership across lifecycle and installer',
               'Background Qishui recommendation readiness wait']
@@ -110,7 +110,7 @@ def source_tree(base,proof,dev,notes_path):
                  'docs/UPSTREAM-280.md',notes_path]:
         files[name]=(ROOT/name).read_bytes()
     profile='upstream280Dev' if dev else 'upstream280'
-    files['BUILD-UPSTREAM-280.md']=(f'Build the beta with gradle -p jvm -P{profile} --no-daemon installDist.\n'
+    files['BUILD-UPSTREAM-280.md']=(f'Build the player with gradle -p jvm -P{profile} --no-daemon installDist.\n'
         f'The native hosts are frozen. See {notes_path}.\n').encode()
     files['README.md']=(ROOT/notes_path).read_bytes()
     files['docs/PLAYER-VERSION.md']=(f"Player {proof['version']}; upstream {proof['upstreamVersion']} ({proof['upstreamCommit']}).\n"
@@ -125,7 +125,7 @@ def upgrade_check(full,update,old_root,evidence,edition,dev):
     if dev:upgrades.extend([('0.22.0-beta2','0.22.0-beta2-20261216'),('0.22.0-beta3','0.22.0-beta3-20261217'),
                             ('0.22.0-beta5','0.22.0-beta5-20261217'),('0.22.0-beta6','0.22.0-beta6-20261217'),
                             ('0.22.0-beta7','0.22.0-beta7-20261217'),('0.22.0-beta8','0.22.0-beta8-20261218'),
-                            ('0.22.0-beta9','0.22.0-beta9-20261218')])
+                            ('0.22.0-beta9','0.22.0-beta9-20261218'),('0.22.0-beta10','0.22.0-beta10-20261218')])
     for version,folder in upgrades:
         old=next((old_root/folder).glob('*'+edition+'*-update.zip'));previous=read_archive(old)
         with tempfile.TemporaryDirectory(prefix='MuoniumBetaUpgrade-') as temp:

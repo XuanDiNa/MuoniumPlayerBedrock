@@ -20,7 +20,7 @@ PIN='d5779d226dc9dd66c94060c6a2a7f50d3eac4536'
 VERSION='0.22.0-beta2'
 DEV=ROOT/'vendor/MuoniumPlayer-2.8.0-dev'
 DEV_PIN='f3cfb499a68f38fdf27ad7b57e21b7b183fb37a5'
-DEV_VERSION='0.22.0-beta10'
+DEV_VERSION='0.22.0'
 DEV_RESOLVED=ROOT/'jvm/src/upstream280Dev'
 
 def digest(text):return hashlib.sha256(text.encode()).hexdigest()
