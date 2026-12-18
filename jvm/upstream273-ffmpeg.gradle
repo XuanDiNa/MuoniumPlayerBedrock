@@ -11,7 +11,8 @@
 // colliding with any other mod bundling them.
 def ffmpegVersion = '8.1.2-1.5.14'
 def javaCppVersion = '1.5.14'
-def runtimeVersion = project.hasProperty('upstream275') ? '8.1.2-1.5.14-media.2' : '8.1.2-1.5.14-media.1'
+def isolatedWindowsRuntime = project.hasProperty('upstream275') || project.hasProperty('upstream280')
+def runtimeVersion = isolatedWindowsRuntime ? '8.1.2-1.5.14-media.2' : '8.1.2-1.5.14-media.1'
 if (providers.gradleProperty('muoniumAudioRepository').isPresent()) {
     def localAudioRepository = repositories.maven { url = uri(providers.gradleProperty('muoniumAudioRepository').get()) }
     repositories.exclusiveContent {
@@ -85,7 +86,7 @@ def runtimeTask = tasks.register('bundleFfmpegAudio', Jar) {
             def digest = java.security.MessageDigest.getInstance('SHA-256').digest(input.bytes).encodeHex().toString()
             if (digest != expected.sha256) throw new GradleException("FFmpeg native input hash mismatch: ${relative}")
         }
-        if (project.hasProperty('upstream275')) {
+        if (isolatedWindowsRuntime) {
             def nativeDir = new File(windowsRoot, 'ffmpeg/windows-x86_64')
             ['avutil-60.dll', 'swresample-6.dll', 'avcodec-62.dll', 'avformat-62.dll', 'swscale-9.dll'].each { name ->
                 if (new File(nativeDir, name).exists()) throw new GradleException("Stock FFmpeg DLL would collide: ${name}")

@@ -1,0 +1,1814 @@
+package com.muoniumplayer.core.screens.ncm.panels;
+
+import lombok.Getter;
+import com.muoniumplayer.core.screens.ncm.NCMPanel;
+import com.muoniumplayer.core.ncm.music.BodianMusicService;
+import com.muoniumplayer.core.ncm.music.HomeRecommendations;
+import com.muoniumplayer.core.ncm.music.HomeRequests;
+import com.muoniumplayer.core.ncm.music.NeteaseMusicService;
+import com.muoniumplayer.core.ncm.music.MusicPlatform;
+import com.muoniumplayer.core.ncm.music.UnifiedMusicSearchService;
+import com.muoniumplayer.core.ncm.music.dto.Music;
+import com.muoniumplayer.core.ncm.music.dto.PlayList;
+import com.muoniumplayer.core.rendering.TextureManager;
+import com.muoniumplayer.core.rendering.font.CFontRenderer;
+import com.muoniumplayer.core.rendering.texture.Textures;
+import com.muoniumplayer.core.rendering.ui.AbstractWidget;
+import com.muoniumplayer.core.rendering.ui.container.Panel;
+import com.muoniumplayer.core.rendering.ui.container.ScrollPanel;
+import com.muoniumplayer.core.rendering.ui.widgets.RoundedImageWidget;
+import com.muoniumplayer.core.screens.ncm.PlaylistCoverHero;
+import com.muoniumplayer.core.screens.ncm.NCMScreen;
+import com.muoniumplayer.core.screens.ncm.SPlayerStyle;
+import com.muoniumplayer.core.rendering.SPlayerIcons;
+import com.muoniumplayer.core.ncm.music.DailyRecommendService;
+import com.muoniumplayer.core.utils.Location;
+import com.muoniumplayer.core.utils.other.multithreading.MultiThreadingUtil;
+
+import java.util.ArrayList;
+import java.util.Collections;
+import java.util.List;
+import java.util.LinkedHashMap;
+import java.util.Map;
+import java.util.function.Supplier;
+
+/**
+ */
+public class HomePanel extends NCMPanel {
+
+
+    private MusicPlatform platform;
+    private String platformAccountId;
+    /** 固定结果集由播放器内歌单搜索使用，而不触碰首页缓存。 */
+    private List<PlayList> fixedPlaylists;
+    private String fixedRecommendationTitle;
+    private String searchPlaylistQuery;
+    private final Map<Long, Runnable> fixedPlaylistActions;
+    private final Supplier<AsyncCardsResult> asyncCardsLoader;
+    private final String asyncEmptyIcon;
+    private final String asyncEmptyMessage;
+    private SPlayerContentSlot asyncContentSlot;
+    private long asyncCardsGeneration;
+    private volatile boolean asyncCardsLoading;
+    private String asyncLoadedTitle;
+    /** Only the client thread publishes/takes UI intent; workers retain a request ticket. */
+    private final UiMailbox<PendingHomeData> pendingUi = new UiMailbox<>();
+    private UiTicket requestTicket;
+    private long layoutRequestGeneration = -1L;
+    // 推荐缓存重发同一份只读列表，固定页则在换源后替换列表。只复用真正落地的那一份。
+    private List<PlayList> laidOutPlaylists;
+    private boolean hostClosed;
+    private boolean prewarming;
+    /** The host pumps even when it draws a cached page; onRender must not spend a second batch. */
+    private boolean pumpedBeforeRender;
+
+    public HomePanel() {
+        this(null, null, Collections.emptyMap());
+    }
+
+    /**
+     * 构建一个只读的歌单卡片页，当前被网易云发现/搜索页使用。
+     * 该结果不拥有全局缓存，因此返回首页总是恢复普通推荐页。
+     */
+    public HomePanel(List<PlayList> playlists, String recommendationTitle) {
+        this(playlists, recommendationTitle, Collections.emptyMap());
+    }
+
+    /**允许数字专辑等发现卡片保持歌单卡片外观，而
+     * 打开它们的提供方特定详情操作，而不是将专辑当作歌单处理。 */
+    public HomePanel(List<PlayList> playlists, String recommendationTitle, Map<Long, Runnable> cardActions) {
+        this(playlists, recommendationTitle, cardActions, null, null, null);
+    }
+
+    private HomePanel(List<PlayList> playlists, String recommendationTitle, Map<Long, Runnable> cardActions,
+                      Supplier<AsyncCardsResult> asyncCardsLoader, String asyncEmptyIcon, String asyncEmptyMessage) {
+        super();
+        this.platform = NeteaseMusicService.getCurrentPlatform();
+        this.platformAccountId = this.platform == MusicPlatform.BODIAN
+                ? BodianMusicService.getAccountId() : "";
+        this.fixedPlaylists = playlists == null ? null : new ArrayList<>(playlists);
+        this.fixedRecommendationTitle = recommendationTitle;
+        this.fixedPlaylistActions = cardActions == null ? Collections.emptyMap() : new LinkedHashMap<>(cardActions);
+        this.asyncCardsLoader = asyncCardsLoader;
+        this.asyncEmptyIcon = asyncEmptyIcon;
+        this.asyncEmptyMessage = asyncEmptyMessage;
+    }
+
+    /** Async card-wall result (rankings, purchased albums, radio wall). */
+    public static final class AsyncCardsResult {
+        public final List<PlayList> playlists;
+        public final String title;
+        public final Map<Long, Runnable> cardActions;
+
+        public AsyncCardsResult(List<PlayList> playlists, String title) {
+            this(playlists, title, Collections.emptyMap());
+        }
+
+        public AsyncCardsResult(List<PlayList> playlists, String title, Map<Long, Runnable> cardActions) {
+            this.playlists = playlists == null ? Collections.emptyList() : new ArrayList<>(playlists);
+            this.title = title;
+            this.cardActions = cardActions == null ? Collections.emptyMap() : new LinkedHashMap<>(cardActions);
+        }
+    }
+
+    /** Distributed async card wall: mounts persistent header immediately and loads cards inside SPlayerContentSlot. */
+    public static HomePanel asyncCards(String initialTitle, String emptyIcon, String emptyMessage,
+                                     Supplier<AsyncCardsResult> loader) {
+        return new HomePanel(Collections.emptyList(), initialTitle, Collections.emptyMap(),
+                loader, emptyIcon, emptyMessage);
+    }
+
+    /** 构建带有搜索关键词标记的歌单搜索结果页，供切换音源后原位重搜同一关键词。 */
+    public static HomePanel playlistSearch(List<PlayList> playlists, String title, String query) {
+        HomePanel panel = new HomePanel(playlists, title, Collections.emptyMap(), null, null, null);
+        panel.searchPlaylistQuery = query == null ? null : query.trim();
+        return panel;
+    }
+
+    public boolean isPlaylistSearchPage() {
+        return this.searchPlaylistQuery != null && !this.searchPlaylistQuery.isEmpty();
+    }
+
+    /** 切换音源后停留在歌单搜索结果页并按新音源自动重搜同一关键词。 */
+    public void reloadPlaylistSearchForCurrentSource() {
+        if (!this.isPlaylistSearchPage()) return;
+        final String query = this.searchPlaylistQuery;
+        final MusicPlatform targetPlatform = NeteaseMusicService.getCurrentPlatform();
+        final String targetAccountId = targetPlatform == MusicPlatform.BODIAN ? BodianMusicService.getAccountId() : "";
+        this.platform = targetPlatform;
+        this.platformAccountId = targetAccountId;
+        if (!UnifiedMusicSearchService.supportsPlaylistSearch(targetPlatform)) {
+            this.fixedPlaylists = Collections.emptyList();
+            this.fixedRecommendationTitle = targetPlatform.getDisplayName() + " 暂不支持歌单搜索 · " + query;
+            this.onInit();
+            return;
+        }
+        this.requestTicket = this.pendingUi.begin(NCMScreen.getInstance().getContentHostGeneration());
+        this.layoutPlaceholder("正在从 " + targetPlatform.getDisplayName() + " 搜索歌单…", true, false);
+        final UiTicket ticket = this.requestTicket;
+        MultiThreadingUtil.runAsync(() -> {
+            List<PlayList> results = UnifiedMusicSearchService.searchPlaylistsForPlatform(targetPlatform, query);
+            String title = UnifiedMusicSearchService.playlistSearchTitle(targetPlatform, query, results.size());
+            this.publishCallback(ticket, () -> {
+                this.fixedPlaylists = new ArrayList<>(results);
+                this.fixedRecommendationTitle = title;
+                if (results.isEmpty()) {
+                    this.layoutPlaceholder("未在 " + targetPlatform.getDisplayName() + " 找到相关歌单", false, false);
+                } else {
+                    this.requestLayout(this.fixedPlaylists, title);
+                    this.applyPendingLayout();
+                }
+            });
+        });
+    }
+
+    @Override
+    public boolean isContentLoading() {
+        return this.asyncCardsLoading;
+    }
+
+    /** True only for the platform recommendation home, not a fixed result/discovery page. */
+    public boolean isDefaultHomePage() {
+        return this.fixedPlaylists == null;
+    }
+
+    /** A short-lived visual snapshot is safe only after construction and scroll motion settle. */
+    public boolean isTransitionSnapshotReady() {
+        return this.pendingCards == null && this.pendingHomeTracks == null && this.pendingUi.pending == null
+                && !this.revealQueue.isRevealing() && !this.reshape.isRunning() && this.scrollPanel != null
+                && !this.scrollPanel.isScrollActive();
+    }
+
+    private HomeRequests.Subscription recommendations;
+
+    // ─────────────────────────── W2 主页网格几何 ───────────────────────────
+    /** 页面左右内边距（SPlayer 主页 {@code px-6}）：页头与网格共用。 */
+    private static final double PAGE_MARGIN = SPlayerStyle.px(24);
+    /** 占位页（加载中/失败）里转子的起始 y：在页头标题之下。 */
+    private static final double CONTENT_TOP = SPlayerStyle.px(24) + SPlayerStyle.px(36) + SPlayerStyle.px(24);
+    /** 内容底部留白（{@code pb-10}）。 */
+    private static final double CONTENT_BOTTOM_PADDING = SPlayerStyle.px(16);
+    /** 卡片栅格间距（SPlayer CoverList {@code gap 16}；ScrollPanel 的横竖间距共用这一个值）。 */
+    private static final double GRID_GAP = SPlayerStyle.px(16);
+    /** 封面铺满卡片宽（SPlayer 的悬停是遮罩 + 播放键，不再外扩封面），所以不预留外扩量。 */
+    private static final double COVER_HOVER_EXPANSION = 0.0;
+    /** 一列的基准宽 = CoverList 的 {@code minSize 140} + 间距。 */
+    private static final double GRID_COLUMN_PITCH = SPlayerStyle.px(140) + GRID_GAP;
+    /**
+     * 网格量化单位：1/64 L。
+     *
+     * <p>{@link ScrollPanel} 用 {@code offsetX + width > 视口宽} 判断换行，浮点累加只要多出
+     * 1e-13，每行最后一格就会被挤到下一行。把卡片宽量化到 1/64 L 后，累加是精确的，
+     * 且总量保证不超过视口宽；右侧余下的最大 1/64 L 肉眼不可见，左右边距仍然相等。</p>
+     */
+    private static final double GRID_QUANTUM = 64.0;
+
+    @Override
+    public void onInit() {
+        closeRecommendations();
+        this.hostClosed = false;
+        this.requestTicket = this.pendingUi.begin(NCMScreen.getInstance().getContentHostGeneration());
+        if (this.asyncCardsLoader != null) {
+            this.initAsyncCardsShell();
+            return;
+        }
+        if (fixedPlaylists != null) {
+            requestLayout(fixedPlaylists, fixedRecommendationTitle == null || fixedRecommendationTitle.trim().isEmpty()
+                    ? "歌单搜索" : fixedRecommendationTitle);
+            if (this.prewarming) {
+                applyPendingLayout();
+                buildPendingCards();
+            } else {
+                showInitialPlaceholder();
+            }
+            return;
+        }
+        loadRecommendations();
+        showInitialPlaceholder();
+    }
+
+    private void showInitialPlaceholder() {
+        if (!this.getChildren().isEmpty()) return;
+        PendingHomeData data = this.pendingUi.pending;
+        // 结果在建页之前就已经到了（而且是失败/空）时，沿用那条数据：文案、是否在转、是否失败。
+        final boolean settled = data != null && data.playlists == null;
+        layoutPlaceholder(settled ? data.title : "正在加载…",
+                data == null || data.playlists != null || data.spinning,
+                settled && data.failed);
+    }
+
+    /** End UI ownership without cancelling recommendation work that still populates shared caches. */
+    public void onHostClosed() {
+        this.hostClosed = true;
+        // 关屏会丢弃尚未构建的行，下一次必须重新补全，不能把半页当成完整缓存。
+        if (this.pendingCards != null || this.pendingHomeTracks != null) this.laidOutPlaylists = null;
+        closeRecommendations();
+        this.pendingUi.close();
+        this.pendingCards = null;
+        this.pendingCardIndex = 0;
+        this.pendingHomeTracks = null;
+        this.pendingHomeTrackPlaylist = null;
+        this.pendingHomeTrackIndex = 0;
+        this.pendingCardActions = Collections.emptyMap();
+        this.pumpedBeforeRender = false;
+    }
+
+    /** Only a real host reopen refreshes the retained page; history navigation does not re-request. */
+    public void onHostOpened() {
+        if (this.hostClosed) this.onInit();
+    }
+
+    private void publishCallback(UiTicket ticket, Runnable callback) {
+        MultiThreadingUtil.runOnMainThread(() -> {
+            if (this.hostClosed || !this.pendingUi.isCurrent(ticket,
+                    NCMScreen.getInstance().getContentHostGeneration())) return;
+            if (NeteaseMusicService.getCurrentPlatform() != this.platform) return;
+            if (this.platform == MusicPlatform.BODIAN
+                    && !this.platformAccountId.equals(BodianMusicService.getAccountId())) return;
+            // Publishing data while navigated away is safe. Only the active page pump builds UI.
+            callback.run();
+        });
+    }
+
+    private void requestLayout(List<PlayList> playlists, String title) {
+        queueHomeData(new PendingHomeData(playlists, title, false, false, false));
+    }
+
+    /** 请求仍在进行：页头 + 居中的转子。 */
+    private void requestPlaceholder(String message, boolean spinning) {
+        queueHomeData(new PendingHomeData(null, message, spinning, false, false));
+    }
+
+    /**
+     * 请求失败：页头 + 错误态（警示三角 + 原因 + 重试）。
+     *
+     * <p>和「空」分开记，不靠文案里有没有「失败」二字去猜 —— 那样改一句提示就会把错误态变成空状态。</p>
+     */
+    private void requestFailure(String message) {
+        queueHomeData(new PendingHomeData(null, message, false, false, true));
+    }
+
+    private void requestQishuiProgress(List<PlayList> playlists) {
+        if (!playlists.isEmpty()) queueHomeData(new PendingHomeData(
+                playlists, qishuiRecommendationTitle(playlists.size()), false, true, false));
+    }
+
+    private void queueHomeData(PendingHomeData data) {
+        if (this.pendingUi.publish(this.requestTicket,
+                NCMScreen.getInstance().getContentHostGeneration(), data)) {
+            NCMScreen.getInstance().invalidateTransitionContent();
+        }
+    }
+
+    private void applyPendingLayout() {
+        PendingHomeData data = this.pendingUi.take(this.requestTicket,
+                NCMScreen.getInstance().getContentHostGeneration());
+        if (data == null) return;
+        if (data.playlists == null) {
+            if (data.spinning && scrollPanel != null && !scrollPanel.getChildren().isEmpty()) return;
+            layoutPlaceholder(data.title, data.spinning, data.failed);
+            this.layoutRequestGeneration = -1L;
+        } else if (this.scrollPanel != null && this.laidOutPlaylists == data.playlists
+                && java.util.Objects.equals(this.recommendationsText, data.title)) {
+            // 保留已显示的网格、滚动位置及入场进度，同时让新订阅继续接收增量。
+            this.layoutRequestGeneration = this.requestTicket.generation;
+            if (this.dailyHero != null) {
+                DailyRecommendService.ensureLoaded(platform, () -> NCMScreen.getInstance().invalidateTransitionContent());
+            }
+            return;
+        } else if (data.progressive && this.cardsPanel != null
+                && this.layoutRequestGeneration == this.requestTicket.generation) {
+            appendQishuiCards(data.playlists);
+            this.laidOutPlaylists = data.playlists;
+        } else {
+            layout(data.playlists, data.title);
+            this.laidOutPlaylists = data.playlists;
+            this.layoutRequestGeneration = this.requestTicket.generation;
+        }
+        NCMScreen.getInstance().invalidateTransitionContent();
+    }
+
+    /**
+     * Client-thread update point, called once by the host even when motion draws cached content.
+     * Motion/handoff/settle grace retain the old shell; existing cards still use the one-item budget.
+     */
+    public void pumpPendingUi() {
+        pumpPendingUiInternal();
+        this.pumpedBeforeRender = true;
+    }
+
+    private void pumpPendingUiInternal() {
+        NCMScreen screen = NCMScreen.getInstance();
+        if (!screen.isContentPanelActive(this)) return;
+        if (this.requestTicket != null
+                && this.requestTicket.hostGeneration != screen.getContentHostGeneration()) {
+            // A historical page may not have been current when the previous host closed.
+            this.onHostClosed();
+        }
+        this.onHostOpened();
+        if (this.hostClosed) return;
+        if (recommendations != null && recommendations.invalidated()) {
+            if (scrollPanel != null) restoreScroll = scrollPanel.actualScrollOffset;
+            this.getChildren().clear();
+            this.scrollPanel = null;
+            this.onHostClosed();
+            this.onInit();
+        }
+        if (screen.isContentLayoutReady()) applyPendingLayout();
+        this.refreshGridLayout();
+        this.reshape.tick();
+        buildPendingCards();
+        if (restoreScroll > 0 && scrollPanel != null) {
+            if (scrollPanel.isScrollActive()) restoreScroll = 0;
+            else {
+                scrollPanel.actualScrollOffset = scrollPanel.targetScrollOffset = restoreScroll;
+                if (pendingCards == null && pendingHomeTracks == null) restoreScroll = 0;
+            }
+        }
+    }
+
+    private static final class UiTicket {
+        private final long generation;
+        private final long hostGeneration;
+
+        private UiTicket(long generation, long hostGeneration) {
+            this.generation = generation;
+            this.hostGeneration = hostGeneration;
+        }
+    }
+
+    /** A single latest-data dirty slot, owned exclusively by the client thread. */
+    private static final class UiMailbox<T> {
+        private long generation;
+        private boolean closed;
+        private T pending;
+
+        private UiTicket begin(long hostGeneration) {
+            this.closed = false;
+            this.pending = null;
+            return new UiTicket(++this.generation, hostGeneration);
+        }
+
+        private boolean isCurrent(UiTicket ticket, long hostGeneration) {
+            return !this.closed && ticket != null && ticket.generation == this.generation
+                    && ticket.hostGeneration == hostGeneration;
+        }
+
+        private boolean publish(UiTicket ticket, long hostGeneration, T data) {
+            if (!isCurrent(ticket, hostGeneration)) return false;
+            this.pending = data;
+            return true;
+        }
+
+        private T take(UiTicket ticket, long hostGeneration) {
+            if (!isCurrent(ticket, hostGeneration)) return null;
+            T data = this.pending;
+            this.pending = null;
+            return data;
+        }
+
+        private void close() {
+            this.closed = true;
+            ++this.generation;
+            this.pending = null;
+        }
+    }
+
+    private static final class PendingHomeData {
+        private final List<PlayList> playlists;
+        private final String title;
+        private final boolean spinning;
+        private final boolean progressive;
+        /** 这是一次失败（而不是「还没好」或「没内容」）；见 {@link #requestFailure}。 */
+        private final boolean failed;
+
+        private PendingHomeData(List<PlayList> playlists, String title, boolean spinning, boolean progressive,
+                                boolean failed) {
+            this.playlists = playlists;
+            this.title = title;
+            this.spinning = spinning;
+            this.progressive = progressive;
+            this.failed = failed;
+        }
+    }
+
+    /**
+     * 无副作用地预热主页这条内容页链路的类与控件构造。
+     *
+     * <p>首次打开播放器时 {@code new HomePanel()} 加载的是一整棵<b>只在首开才碰到</b>的类树
+     * （卡片、标题控件、滚动网格、加载转子），类加载加首次构造全落在换页动画的帧预算里，
+     * 是「第一次打开会卡一下」的主要来源之一。这里在 HUD 空闲期（紧跟
+     * {@code NCMScreen#prewarmLayout}）用一张<b>假卡片</b>把同样的构造跑一遍：</p>
+     *
+     * <ul>
+     *   <li>走 {@code fixedPlaylists != null} 的固定结果页分支——{@link #onInit} 只做布局，
+     *       <b>不发任何网络请求</b>（推荐页的请求只在 {@code fixedPlaylists == null} 时发出）；</li>
+     *   <li>封面下载只挂在封面控件的 beforeRenderCallback 上，本实例永不渲染，不会触发；</li>
+     *   <li>{@link #layoutPlaceholder} 也走一遍：冷缓存首开先看到的就是那个转子，
+     *       {@code PanelLoadingWidget} 同样是首开才加载的类；</li>
+     *   <li>实例用完即弃，不进任何缓存，也不挂到 {@code NCMScreen} 上。</li>
+     * </ul>
+     */
+    public static void prewarm() {
+        try {
+            HomePanel dummy = new HomePanel(Collections.singletonList(
+                    new PlayList(-1L, "prewarm", "", 0, 0L, null, null, 0L)), "prewarm");
+            dummy.prewarming = true;
+            dummy.layoutPlaceholder("prewarm", true, false);
+            dummy.onInit();
+        } catch (Throwable t) {
+            // 预热只买「首开不卡」这一份收益；失败时完整路径在真正打开时照常执行。
+            System.err.println("[MuoniumPlayer] 主页预热失败: " + t);
+        }
+    }
+
+    /**
+     * 首页问候语。
+     *
+     * <p>抽成一处是因为占位布局与正式布局都要用它，而两处如果不一致，加载中和加载完的标题会跳一下。</p>
+     */
+    private static String welcomeTextFor(MusicPlatform platform) {
+        if (platform == MusicPlatform.QQ) return "欢迎使用 QQ 音乐!";
+        if (platform == MusicPlatform.KUGOU) return "欢迎使用 酷狗音乐!";
+        if (platform == MusicPlatform.YOUTUBE) return "欢迎使用 YouTube Music!";
+        if (platform == MusicPlatform.BILIBILI) return "欢迎使用 哔哩哔哩!";
+        if (platform == MusicPlatform.QISHUI) return "欢迎使用 汽水音乐!";
+        if (platform == MusicPlatform.BODIAN) return "欢迎使用 波点音乐!";
+        return "欢迎来到 MuoniumPlayer!";
+    }
+
+    /**
+     * 首页只有<b>标题 + 一枚转子</b>的过渡布局。
+     *
+     * <p>冷启动时推荐歌单缓存是空的，原来这段等待里 {@code getChildren()} 也是空的 ——
+     * 页面整片空白，看不出是在加载还是坏了。{@link #layout} 开头就 {@code getChildren().clear()}，
+     * 所以数据回来时这份占位会被自然覆盖，不需要额外清理。</p>
+     *
+     * <h3>三种状态按 SPlayer 的规格画</h3>
+     * <p>加载中是标准的圆弧转子 +「加载中」；获取失败是警示三角 +「加载失败」+ 带图标的「重试」；
+     * 没有内容是图标 + 一行字。页头（问候语）三种状态下都在，位置与正式页头一致。</p>
+     *
+     * <p>说明：SPlayer 的首页本身没有整页的加载/失败状态 —— 它是页头立刻画出来、各区块数据到了
+     * 才出现。本仓的首页是一整面推荐卡片墙，做不到逐区块渐进，所以这里对齐的是它<b>状态</b>的
+     * 规格（转子、错误态、空态长什么样），而不是它首页的版式。</p>
+     *
+     * @param message 状态文案：失败时是原因，空状态时是提示；加载中不用它
+     * @param failed   {@code true} = 获取失败（带重试）；{@code false} 时由 {@code spinning} 决定加载中还是空
+     */
+    private void layoutPlaceholder(String message, boolean spinning, boolean failed) {
+        this.laidOutPlaylists = null;
+        this.getChildren().clear();
+        this.scrollPanel = null;
+        this.trackMenu = null;
+        // 占位布局把网格整个丢掉，还没建完的那些卡片也就没有落点了：一起清掉，
+        // 否则它们会在下一次 layout 时被追加到新网格上（连的是上一份数据）。
+        this.cardsPanel = null;
+        this.pendingCards = null;
+        this.pendingHomeTracks = null;
+        this.pendingHomeTrackPlaylist = null;
+        this.pendingHomeTrackIndex = 0;
+        this.pendingCardActions = Collections.emptyMap();
+        this.recommendationsText = null;
+        this.directFeedHeader = null;
+        this.displayedCardIds.clear();
+        this.layoutGeneration++;
+        final String welcomeText = this.fixedPlaylists == null ? HomeSections.greeting(platform)
+                : welcomeTextFor(platform);
+
+        // 加载中的占位页也是 SPlayer 页头：text-3xl 粗体标题，位置与正式页头一致，数据到达时不跳。
+        Panel lblWelcome = new Panel() {
+            @Override
+            public void onRender(double mouseX, double mouseY) {
+                this.setBounds(PAGE_MARGIN, 0, Math.max(1.0, HomePanel.this.getWidth() - PAGE_MARGIN * 2.0),
+                        CONTENT_TOP);
+                SPlayerStyle.text(SPlayerStyle.text3xl(), welcomeText, this.getX(),
+                        this.getY() + SPlayerStyle.px(24) + SPlayerStyle.px(18), this.getWidth(),
+                        SPlayerStyle.a(SPlayerStyle.onSurface(), 1.0, this.getAlpha()));
+            }
+        };
+        lblWelcome.setClickable(false);
+        this.addChild(lblWelcome);
+
+        // 占位内容与正式网格从同一个 y 起排：数据回来换成网格时页面不会跳一下。
+        final PanelStateWidget state = new PanelStateWidget();
+        state.setClickable(false);
+        state.setBeforeRenderCallback(() -> state.setBounds(PAGE_MARGIN, CONTENT_TOP,
+                Math.max(1.0, this.getWidth() - PAGE_MARGIN * 2.0),
+                Math.max(1.0, this.getHeight() - CONTENT_TOP - 30.0)));
+        this.addChild(state);
+        if (failed) {
+            // 重试统一走 onInit：它按当前平台重新分发到对应的加载入口，并发新票根让旧请求作废
+            //（onHostOpened 已经这么用）。各平台的三十多处失败点不必各带一个重试动作。
+            state.error(message, this::onInit);
+        } else if (spinning) {
+            state.loading(null);
+        } else {
+            state.empty(SPlayerIcons.MUSIC, message);
+        }
+    }
+
+    private void loadRecommendations() {
+        UiTicket ticket = requestTicket;
+        if (platform == MusicPlatform.BODIAN) platformAccountId = BodianMusicService.getAccountId();
+        requestPlaceholder("正在获取" + platform.getDisplayName() + "推荐…", true);
+        recommendations = HomeRecommendations.subscribe(platform,
+                task -> publishCallback(ticket, task), page -> {
+                    if (page.failed()) requestFailure(page.title());
+                    else if (platform == MusicPlatform.QISHUI) requestQishuiProgress(page.playlists());
+                    else if (page.placeholder()) requestPlaceholder(page.title(), false);
+                    else requestLayout(page.playlists(), page.title());
+                });
+    }
+
+    private void closeRecommendations() {
+        if (recommendations != null) recommendations.close();
+        recommendations = null;
+    }
+
+    /**
+     * 把新到的歌单追加进现有网格。
+     *
+     * <p>只补新卡片，<b>不 clear、不重建、不重播入场</b>：首屏已经在屏幕上了，重建会让用户
+     * 看到整屏闪一下，而这里要表达的只是「又多了一批」。新增的部分同样走分批队列 ——
+     * 一次追加一百来张也不该在一帧里建完。</p>
+     */
+    private void appendQishuiCards(List<PlayList> cards) {
+        // 卡片必须直接挂在网格 ScrollPanel 下：封面接力拿 getParent() 当裁剪视口，
+        // 挂在中间层上它就不再是「谁裁住我」的那一层了（见 PlaylistCoverHero）。
+        if (this.cardsPanel == null || this.cardsPanel != this.scrollPanel) return;
+        List<PlayList> fresh = new ArrayList<>();
+        for (PlayList playlist : cards) {
+            if (playlist == null) continue;
+            // 按歌单 id 判重：渐进发布是累积快照，前后两批必然重叠。
+            if (this.displayedCardIds.add(playlist.getId())) fresh.add(playlist);
+        }
+        if (fresh.isEmpty()) return;
+        this.recommendationsText = qishuiRecommendationTitle(this.displayedCardIds.size());
+        this.pendingCardActions = this.fixedPlaylistActions;
+        if (this.pendingCards != null) {
+            this.pendingCards.addAll(fresh);
+        } else {
+            this.pendingCards = new ArrayList<>(fresh);
+            this.pendingCardIndex = 0;
+        }
+    }
+
+    private static String qishuiRecommendationTitle(int count) {
+        return count > 0 ? "汽水音乐 · 推荐歌单 · " + count : "汽水音乐 · 推荐歌单";
+    }
+    public ScrollPanel scrollPanel;
+    private double restoreScroll;
+
+    /** 主页网格几何（列宽/封面边长）：每帧 O(1) 刷新，所有卡片共享同一份。 */
+    private final GridMetrics grid = new GridMetrics();
+    /** 尺寸变化时卡片重排的补间：全网格共享一条时钟（见 {@link GridReshape}）。 */
+    private final GridReshape reshape = new GridReshape();
+    /**
+     * 触发重排补间所需的最小几何跳变（布局单位，按卡片宽变化量算）。
+     *
+     * <p>1.5L 的意义：内置「播放器大小」缩放时，面板在十几帧里从 100% 平滑逼近 90%，
+     * 每帧卡片宽的变化通常只有零点几 L，远低于这个阈值 —— 那种情况卡片直接跟随网格，
+     * 观感才连贯。而窗口 resize / 切换 GUI Scale 是一步到位的大跳变（往往几十 L），
+     * 这时才值得用补间把「瞬移」抹平成「滑过去」。</p>
+     */
+    private static final double RESHAPE_MIN_STEP = 1.5;
+    /**
+     * 「几何刚变过」标记：宽度停止变化的第一帧给在跑的重排补间一个快速收尾，
+     * 不让 240ms 的尾巴拖在已经静止的画面上（见 {@link #refreshGridLayout}）。
+     */
+    private boolean reshapeAwaitingSettle;
+
+    /**
+     * 把当前网格几何立刻推给所有已构建卡片（绕过「等卡片自己 onRender 时再套用」的旧时序）。
+     *
+     * <p>只在列宽/封面边长变化的那几帧被调；卡片侧 {@code applyGridGeometry} 有 revision
+     * 快速路径，几何没变的卡片在这里只是一次 long 比较。</p>
+     */
+    private void applyGridGeometryToCards() {
+        if (this.scrollPanel == null) return;
+        for (AbstractWidget<?> child : this.scrollPanel.getChildren()) {
+            if (child instanceof PlaylistWidget) {
+                ((PlaylistWidget) child).applyGridGeometryNow();
+            }
+        }
+    }
+
+    private void layout(List<PlayList> displayedPlayLists, String recommendationsText) {
+        if (scrollPanel != null) restoreScroll = scrollPanel.actualScrollOffset;
+        this.getChildren().clear();
+        // 首页曲目行右键菜单的宿主：随这棵树一起重建，onRender 每帧把它放回最上层。
+        this.trackMenu = new DropdownMenu();
+        this.addChild(this.trackMenu);
+        final String welcomeText = welcomeTextFor(platform);
+        final PlayList trackFeed = singleTrackFeed(displayedPlayLists);
+        final boolean directTrackFeed = trackFeed != null;
+
+        // 页头几何改成固定 token：欢迎语 (12,12)、副标题 (12,39)、内容从 60 起。
+        // 以前副标题的 y 是由字体量出来的，字体图集没就绪时的负高度会让它上下跳；
+        // 固定值之后占位布局与正式布局共用同一个 contentTop，数据到达时网格不再整体跳一下。
+        scrollPanel = new ScrollPanel();
+        this.addChild(scrollPanel);
+
+        scrollPanel.setScrollStrength(44);
+        if (directTrackFeed) {
+            scrollPanel.setSpacing(0)
+                    .setUniformVerticalItemHeight(30.0)
+                    .setAlignment(ScrollPanel.Alignment.VERTICAL);
+        } else {
+            scrollPanel.setSpacing(GRID_GAP)
+                    .setAlignment(ScrollPanel.Alignment.VERTICAL_WITH_HORIZONTAL_FILL)
+                    .setIndexedVerticalLayout();
+        }
+        // 网格视口的 bounds 不在这里挂 beforeRender：几何由 HomePanel#onRender 每帧 O(1) 刷新，
+        // 那里跑在子控件之前，本帧新补的卡片在构造时就能拿到当帧列宽。
+        // 账号身份已经挪到侧栏的账号行（那里本来就有头像和昵称），主页下方不再需要给它留位置。
+
+        // SPlayer 主页整页滚动：页头与各板块是网格里占满一整行的子项，和歌单卡片一起滚。
+        // 直接曲目流（YouTube/Spotify/Apple 的个人推荐）是等高行的快速列表，塞不进不等高的板块，
+        // 那时页头钉在列表上方（directFeedHeader），列表从它下面开始。
+        this.recommendationsText = recommendationsText;
+        final boolean defaultHome = this.fixedPlaylists == null;
+        HomeSections.Greeting greeting = new HomeSections.Greeting(scrollPanel,
+                () -> defaultHome ? HomeSections.greeting(platform) : this.recommendationsText,
+                defaultHome ? () -> "音乐已就绪，挑一首开始吧" : null, defaultHome);
+        if (directTrackFeed) {
+            this.directFeedHeader = greeting;
+            this.addChild(greeting);
+            greeting.primeSize();
+        } else {
+            this.directFeedHeader = null;
+            List<AbstractWidget<?>> sections = new ArrayList<>();
+            sections.add(greeting.primeSize());
+            if (defaultHome) {
+                DailyRecommendService.ensureLoaded(platform, () -> NCMScreen.getInstance().invalidateTransitionContent());
+                this.dailyHero = new HomeSections.DailyHero(scrollPanel, platform);
+                sections.add(this.dailyHero.primeSize());
+                sections.add(new HomeSections.QuickActions(scrollPanel, platform).primeSize());
+                sections.add(new HomeSections.RepeatListening(scrollPanel).primeSize());
+                sections.add(new HomeSections.GridTitle(scrollPanel, () -> this.recommendationsText,
+                        () -> "为你量身定制的歌单精选").primeSize());
+            } else {
+                this.dailyHero = null;
+            }
+            scrollPanel.addChild(sections);
+        }
+
+        //
+        // 卡片按网格顺序错峰落进来，和歌单页的曲目行用的是同一套动作（PanelItemEntrance）：
+        // 主页以前完全没有进场，切回主页就是整屏内容凭空出现，和旁边那些有动画的页面比很突兀。
+        // 号是卡片第一次被渲染时领的（网格同样是 ScrollPanel，视口外的卡片不渲染），所以往下滚
+        // 露出来的那几行也会补一次进场，而不是只有首屏有动画。
+        this.revealQueue.restart();
+        // 卡片不在这里一口气建完：整张网格最多 240 张卡（每张封面 + 标题 + 若干回调），
+        // 一次性构造会把换页/数据到达那一帧撑长成一次可见的顿挫。交给 onRender 每帧补一批，
+        // 首屏先出来，其余在随后几帧内到齐（见 buildPendingCards）。
+        // 不逐张 addChild 的理由不变：CopyOnWriteArrayList 逐张 add 会为每张卡复制整个数组，
+        // 一批一次 addAll 只发布一个快照。这些 card 仍直接挂在网格 ScrollPanel 下，
+        // 所以接力的视口认领关系不变。
+        this.cardsPanel = scrollPanel;
+        this.pendingCards = directTrackFeed ? null : new ArrayList<>(displayedPlayLists);
+        this.pendingCardIndex = 0;
+        this.pendingCardActions = fixedPlaylistActions;
+        this.pendingHomeTracks = directTrackFeed
+                ? new ArrayList<>(trackFeed.musics == null ? Collections.emptyList() : trackFeed.musics)
+                : null;
+        this.pendingHomeTrackPlaylist = directTrackFeed ? trackFeed : null;
+        this.pendingHomeTrackIndex = 0;
+        // 记下这一代网格上面有哪些卡片，并给这一代布局一个新号码：之后到的追加批
+        // 只在这一代还活着时落笔（用户中途换来源/重排，号码就对不上了）。
+        this.displayedCardIds.clear();
+        for (PlayList playlist : displayedPlayLists) {
+            if (playlist != null) this.displayedCardIds.add(playlist.getId());
+        }
+        this.layoutGeneration++;
+        // The shell is small; expensive card construction has one budget at the host pump.
+        // Do not spend another batch here on a callback/layout turn.
+
+    }
+
+    /**
+     * 每帧 O(1) 地刷新网格几何与滚动视口 bounds。
+     *
+     * <p>放在 {@link #onRender} 里而不是卡片里：onRender 跑在所有子控件之前，
+     * 本帧新补的卡片在构造时就能拿到当帧列宽；列宽没变时 {@link GridMetrics#update}
+     * 只是一次 double 比较，连除法都不做。</p>
+     */
+    private void refreshGridLayout() {
+        // update 只在几何真的变了才返回 true（宽度没变时连列数除法都不做）。
+        if (this.grid.update(this.getWidth())) {
+            // 关键时序：先把新卡宽推给所有已构建卡片，再失效容器布局。
+            //
+            // 顺序反了的话（先失效、卡片在自己的 onRender 里才改宽），ScrollPanel 的
+            // alignChildren 会用「上一帧的旧卡宽」摆位 —— 本帧排出来就是错的；下一帧
+            // 宽度不再变、失效不再发生，布局签名命中，这份错位摆位被冻结，直到一滚动
+            // （偏移入签）才重排。表现正是「缩放堆叠抽搐 / 切到排行榜间隙错位，滚动自愈」。
+            // 卡片侧有 revision 快速路径，非本代的卡片在这里只是一次 long 比较，240 张可忽略。
+            this.applyGridGeometryToCards();
+            // 卡片宽变了 = 子项尺寸变了，网格容器必须重排。显式失效比让容器每帧
+            // 遍历 240 个子项求和便宜得多。
+            if (this.scrollPanel != null) this.scrollPanel.invalidateLayout();
+            // 连续缩放（内置「播放器大小」）与离散跳变（窗口 resize）必须分开对待：
+            // 前者面板本身正在十几帧里平滑逼近目标，卡片只要老老实实跟着网格走就是顺的；
+            // 再叠一层补间会和面板运动打架，表现成抽搐与闪烁。
+            // 判据是「这一步卡片宽变了多少」——连续缩放每步通常远小于 1L。
+            // 例外是跨列：那一步的宽度变化可能很小，但整行卡片会换行，必须补一次。
+            if (this.grid.lastStepDelta >= RESHAPE_MIN_STEP || this.grid.columnsChanged) {
+                this.reshape.restart();
+            } else {
+                // 小步跟随：立刻收掉任何在跑的补间，卡片直接落在网格算好的位置上。
+                this.reshape.finishImmediately();
+            }
+            // 记下「几何刚变过」：宽度停止变化的第一帧（下一行）要给在跑的补间一个快速收尾。
+            this.reshapeAwaitingSettle = true;
+        } else if (this.reshapeAwaitingSettle) {
+            // resize 结束帧：几何不再变，若补间还在跑，把行程砍到只剩 30% 立刻收拢 ——
+            // 否则 240ms 的尾巴会拖在已经静止的画面上，像卡片慢半拍才想起来归位。
+            this.reshapeAwaitingSettle = false;
+            this.reshape.settleSoon();
+        }
+        if (this.asyncContentSlot == null && this.scrollPanel != null) {
+            double top = 0.0;
+            if (this.directFeedHeader != null) {
+                this.directFeedHeader.setPosition(PAGE_MARGIN, 0);
+                top = this.directFeedHeader.getHeight();
+            }
+            this.scrollPanel.setBounds(
+                    PAGE_MARGIN,
+                    top,
+                    Math.max(1.0, this.getWidth() - PAGE_MARGIN * 2.0),
+                    Math.max(1.0, this.getHeight() - top - CONTENT_BOTTOM_PADDING));
+            // 每日推荐没到（或这个音源没有）时整块隐藏：隐藏的子项不进网格排版，也就不留一行空白。
+            // 显隐由这里驱动 —— 被隐藏的控件自己的回调不再执行，没法把自己显示回来。
+            if (this.dailyHero != null) {
+                boolean hidden = DailyRecommendService.peek(platform) == null;
+                if (this.dailyHero.isHidden() != hidden) {
+                    this.dailyHero.setHidden(hidden);
+                    this.scrollPanel.invalidateLayout();
+                }
+            }
+        }
+    }
+
+    private void initAsyncCardsShell() {
+        this.getChildren().clear();
+        this.cardsPanel = null;
+        this.scrollPanel = null;
+        this.pendingCards = null;
+        this.pendingCardIndex = 0;
+        this.directFeedHeader = null;
+        this.dailyHero = null;
+        this.trackMenu = new DropdownMenu();
+        this.addChild(this.trackMenu);
+
+        ScrollPanel gridScroll = new ScrollPanel();
+        this.scrollPanel = gridScroll;
+        this.cardsPanel = gridScroll;
+        gridScroll.setScrollStrength(44);
+        gridScroll.setSpacing(GRID_GAP)
+                .setAlignment(ScrollPanel.Alignment.VERTICAL_WITH_HORIZONTAL_FILL)
+                .setIndexedVerticalLayout();
+        gridScroll.setBeforeRenderCallback(() -> gridScroll.setMargin(0));
+
+        HomeSections.Greeting header = new HomeSections.Greeting(
+                gridScroll,
+                () -> this.asyncLoadedTitle != null ? this.asyncLoadedTitle : this.fixedRecommendationTitle,
+                () -> this.asyncCardsLoading ? "正在获取…" : "",
+                false);
+        this.addChild(header);
+        header.primeSize();
+
+        this.asyncContentSlot = new SPlayerContentSlot();
+        this.asyncContentSlot.stateWidget().deferSpinner();
+        this.addChild(this.asyncContentSlot);
+        this.asyncContentSlot.contentHost().addChild(gridScroll);
+        this.asyncContentSlot.setBeforeRenderCallback(() -> {
+            header.setPosition(PAGE_MARGIN, 0);
+            double top = header.getHeight();
+            this.asyncContentSlot.setBounds(
+                    PAGE_MARGIN,
+                    top,
+                    Math.max(1.0, this.getWidth() - PAGE_MARGIN * 2.0),
+                    Math.max(1.0, this.getHeight() - top - CONTENT_BOTTOM_PADDING));
+        });
+
+        this.startAsyncCardsLoad();
+    }
+
+    private void startAsyncCardsLoad() {
+        if (this.asyncCardsLoader == null || this.asyncContentSlot == null) return;
+        final long generation = ++this.asyncCardsGeneration;
+        final long hostGeneration = NCMScreen.getInstance().getContentHostGeneration();
+        this.asyncCardsLoading = true;
+        this.asyncContentSlot.showLoading(null);
+        MultiThreadingUtil.runAsync(() -> {
+            AsyncCardsResult loaded = null;
+            Throwable failure = null;
+            try {
+                loaded = this.asyncCardsLoader.get();
+            } catch (Throwable throwable) {
+                failure = throwable;
+                System.err.println("[Music] 卡片页异步加载失败: " + throwable);
+            }
+            final AsyncCardsResult result = loaded;
+            final Throwable error = failure;
+            MultiThreadingUtil.runOnMainThread(() -> {
+                NCMScreen screen = NCMScreen.getInstance();
+                if (generation != this.asyncCardsGeneration
+                        || hostGeneration != screen.getContentHostGeneration()
+                        || !screen.isContentPanelActive(this)) {
+                    if (generation == this.asyncCardsGeneration) resumeLoadOnReturn(() -> {
+                        if (generation == this.asyncCardsGeneration) startAsyncCardsLoad();
+                    });
+                    return;
+                }
+                this.asyncCardsLoading = false;
+                if (error != null) {
+                    String detail = error.getMessage() == null || error.getMessage().trim().isEmpty()
+                            ? error.getClass().getSimpleName() : error.getMessage().trim();
+                    this.asyncContentSlot.showError(detail, this::startAsyncCardsLoad);
+                    return;
+                }
+                if (result == null || result.playlists.isEmpty()) {
+                    this.asyncContentSlot.showEmpty(this.asyncEmptyIcon, this.asyncEmptyMessage);
+                    return;
+                }
+                this.asyncLoadedTitle = result.title;
+                this.scrollPanel.getChildren().clear();
+                this.displayedCardIds.clear();
+                for (PlayList p : result.playlists) {
+                    if (p != null) this.displayedCardIds.add(p.getId());
+                }
+                this.pendingCards = new ArrayList<>(result.playlists);
+                this.pendingCardIndex = 0;
+                this.pendingCardActions = result.cardActions;
+                this.buildPendingCards();
+                this.asyncContentSlot.showContent();
+            });
+        });
+    }
+
+    /** 攒着还没建完的卡片源（{@link #buildPendingCards} 每帧消耗一批）。 */
+    private List<PlayList> pendingCards;
+    /** 首页曲目行右键菜单的宿主；随 {@link #layout} 重建，占位布局里为 {@code null}。 */
+    private DropdownMenu trackMenu;
+    private int pendingCardIndex;
+    private List<Music> pendingHomeTracks;
+    private PlayList pendingHomeTrackPlaylist;
+    private int pendingHomeTrackIndex;
+    private Map<Long, Runnable> pendingCardActions = Collections.emptyMap();
+    /** 这一批卡片最终挂到哪个网格上。网格本身在 {@link #layout} 里换新，所以每帧读它。 */
+    private ScrollPanel cardsPanel;
+    /**
+     * 每次 {@link #layout} 递增。渐进发布用它认出「我铺的那一代布局还在不在」——
+     * 中间用户换了来源、或数据重排过一次，旧的一批追加就该作废。
+     */
+    private volatile long layoutGeneration;
+    /** 网格上现有卡片的歌单 id。追加时据此判重：渐进发布是累积快照，前后必然重叠。 */
+    private final java.util.Set<Long> displayedCardIds = java.util.concurrent.ConcurrentHashMap.newKeySet();
+    /** 「推荐歌单 · N」那一行的文字。渐进追加后就地改数字，而不是重建整页。 */
+    private volatile String recommendationsText;
+    /** 直接曲目流时钉在列表上方的页头（网格模式下页头在网格里，这里是 null）。 */
+    private HomeSections.Greeting directFeedHeader;
+    /** 每日推荐大卡：没有数据时从网格里隐藏，不留一行空白。 */
+    private HomeSections.DailyHero dailyHero;
+
+    /**
+     * 每帧只构建一小批卡片。
+     *
+     * <p>与歌单页的 {@code PlaylistPanel#buildPendingMusicWidgets} 同一形状：真正昂贵的是
+     * {@link PlaylistWidget} 及其子控件树的创建与首次布局，把它摊到渲染帧之间，避免首开、
+     * 换源、数据到达这些时刻出现长帧。分批不影响入场观感 —— 进场号是卡片第一次被渲染时
+     * 才向 {@link #revealQueue} 领的，分批只是让它们晚一两帧领号。</p>
+     */
+    private void buildPendingCards() {
+        if (this.cardsPanel == null) return;
+        if (this.pendingHomeTracks != null) {
+            buildPendingRecommendationRows();
+            return;
+        }
+        if (this.pendingCards == null) return;
+
+        int total = this.pendingCards.size();
+        int batchSize = com.muoniumplayer.core.screens.ncm.PlayerIslandTransition.needsFrameBudget()
+                || !NCMScreen.getInstance().isContentLayoutReady() ? 1 : CARD_BUILD_BATCH;
+        int end = Math.min(total, this.pendingCardIndex + batchSize);
+        if (this.pendingCardIndex < end) {
+            long startedAt = System.nanoTime();
+            List<AbstractWidget<?>> batch = new ArrayList<>(end - this.pendingCardIndex);
+            while (this.pendingCardIndex < end) {
+                PlayList playList = this.pendingCards.get(this.pendingCardIndex++);
+                if (playList == null) continue;
+                PlaylistWidget card = new PlaylistWidget(playList,
+                        this.pendingCardActions.get(playList.getId()), this.grid, this.reshape,
+                        this.cardsPanel);
+                card.setShouldOverrideMouseCursor(true);
+                card.setEntranceAnimation(this.revealQueue);
+                batch.add(card);
+                if (System.nanoTime() - startedAt >= CARD_BUILD_BUDGET_NANOS) break;
+            }
+            this.cardsPanel.addChild(batch);
+            // 子项数量变了，排版签名必须失效：否则容器会以为上一帧的排布仍然有效。
+            this.cardsPanel.invalidateLayout();
+            if (!batch.isEmpty()) NCMScreen.getInstance().invalidateTransitionContent();
+        }
+
+        if (this.pendingCardIndex >= total) {
+            this.pendingCards = null;
+            this.pendingCardActions = Collections.emptyMap();
+        }
+    }
+
+    private void buildPendingRecommendationRows() {
+        int total = this.pendingHomeTracks.size();
+        int batchSize = com.muoniumplayer.core.screens.ncm.PlayerIslandTransition.needsFrameBudget()
+                || !NCMScreen.getInstance().isContentLayoutReady() ? 1 : MUSIC_ROW_BUILD_BATCH;
+        int end = Math.min(total, this.pendingHomeTrackIndex + batchSize);
+        if (this.pendingHomeTrackIndex < end) {
+            long startedAt = System.nanoTime();
+            List<AbstractWidget<?>> batch = new ArrayList<>(end - this.pendingHomeTrackIndex);
+            while (this.pendingHomeTrackIndex < end) {
+                int index = this.pendingHomeTrackIndex++;
+                MusicWidget row = new MusicWidget(this.pendingHomeTracks.get(index),
+                        this.pendingHomeTrackPlaylist, index);
+                row.setShouldOverrideMouseCursor(true);
+                row.setEntranceAnimation(this.revealQueue);
+                row.setContextMenuHost(this.trackMenu);
+                batch.add(row);
+                if (System.nanoTime() - startedAt >= MUSIC_ROW_BUILD_BUDGET_NANOS) break;
+            }
+            this.cardsPanel.addChild(batch);
+            this.cardsPanel.invalidateLayout();
+            if (!batch.isEmpty()) NCMScreen.getInstance().invalidateTransitionContent();
+        }
+        if (this.pendingHomeTrackIndex >= total) {
+            this.pendingHomeTracks = null;
+            this.pendingHomeTrackPlaylist = null;
+        }
+    }
+
+    private static final int MUSIC_ROW_BUILD_BATCH = 16;
+    private static final long MUSIC_ROW_BUILD_BUDGET_NANOS = 750_000L;
+
+    private static PlayList singleTrackFeed(List<PlayList> playlists) {
+        if (playlists == null || playlists.size() != 1) return null;
+        PlayList candidate = playlists.get(0);
+        if (candidate == null || candidate.musics == null || candidate.musics.isEmpty()) return null;
+        String id = candidate.getPlatformPlaylistId();
+        return "youtube-home-personal-fm".equals(id)
+                || "spotify-for-you".equals(id)
+                || "apple-home-personalized".equals(id)
+                || "apple-home-chart".equals(id) ? candidate : null;
+    }
+
+    /** 数量与耗时双上限：冷字体/低配设备构建一张慢卡片后不继续挤占这一帧。 */
+    private static final int CARD_BUILD_BATCH = 32;
+    private static final long CARD_BUILD_BUDGET_NANOS = 750_000L;
+
+    /** 卡片进场的错峰发号器，见 {@link PanelItemEntrance.RevealQueue}。 */
+    private final PanelItemEntrance.RevealQueue revealQueue = PanelItemEntrance.RevealQueue.progressive();
+
+    @Override
+    public void onRender(double mouseX, double mouseY) {
+        // No frame API is needed: the host calls the public pump, then may draw a cached page.
+        if (!this.pumpedBeforeRender) pumpPendingUiInternal();
+        this.pumpedBeforeRender = false;
+        if (this.trackMenu != null) this.trackMenu.toFront(this);
+        this.revealQueue.beginFrame();
+        this.revealQueue.setAnimationsSuppressed(this.scrollPanel != null && this.scrollPanel.isScrollActive());
+        super.onRender(mouseX, mouseY);
+    }
+
+    /**
+     * 窗口/播放器尺寸变化时，卡片重排的补间状态（全网格共享一份）。
+     *
+     * <p>问题：列宽一变，{@link GridMetrics} 当场改写几何，{@code ScrollPanel} 下一帧就把每张卡
+     * 摆到新位置 —— 整屏卡片在<b>同一帧</b>瞬移，缩放窗口时看起来像画面被硬切了一下。</p>
+     *
+     * <p>做法：几何变化的那一刻记下「这一次重排」的起点，之后若干毫秒内每张卡片在<b>渲染期</b>
+     * 把「旧位置 - 新位置」的差值按缓动补掉（走矩阵 translate，真实布局边界不动，滚动与点击
+     * 判定完全不受影响）。补间结束偏移归零，之后每帧只付一次 long 比较。</p>
+     *
+     * <p>为什么不做成「每张卡各自一段动画」：拖窗口时列宽每帧都在变，各自起动画会互相打断、
+     * 越拖越乱。这里用一条共享时钟，连续拖动时<b>只续命不重启</b>，卡片始终朝最新几何收敛。</p>
+     */
+    private static final class GridReshape {
+
+        /** 一次重排的时长。比换页(≈140ms)略长：这是「跟随尺寸变化」而不是「切换页面」。 */
+        private static final long DURATION_MILLIS = 240L;
+        /** 单帧毫秒上限，挡切后台回来那种断档（同 ScrollPanel 的口径）。 */
+        private static final double MAX_FRAME_MS = 64.0;
+
+        /** 这一次重排开始的时刻；0 = 当前没有重排在进行。 */
+        private long startedAtNanos;
+        /** 上一次推进时的缓动值，用来判断是否还在动。 */
+        private double eased = 1.0;
+        /**
+         * 本帧的缓动值。由面板每帧推进一次（{@link #tick()}），卡片只读它 ——
+         * 几十张卡各推进一次会把共享时钟推飞。
+         */
+        private double frameEased = 1.0;
+        /**
+         * 拖动窗口期间列宽会连续变化：每变一次就把时钟往前推一小段，
+         * 让补间始终「还有一点没走完」，卡片于是平滑地跟着走而不是一顿一顿。
+         */
+        private boolean active;
+        /**
+         * 第几次几何变化。卡片据此判断「我手上的差值是不是这一代的」——
+         * 连续拖动时每次几何变化都会换基准，旧差值必须作废重算。
+         */
+        private long generation;
+
+        /** 本帧卡片应当使用的缓动值（只读）。 */
+        private double frameEased() {
+            return this.frameEased;
+        }
+
+        /** 几何变化时调用：开始或续期一次重排。 */
+        private void restart() {
+            // 续期而不是重置：正在拖窗口时保持同一条时钟，卡片不会每次都从 0 重新起步。
+            if (!this.active) {
+                this.startedAtNanos = System.nanoTime();
+                this.eased = 0.0;
+                this.frameEased = 0.0;
+                this.active = true;
+            } else {
+                // 已经在动：把起点往近处拉一点，等价于「再给 40% 的行程」，
+                // 连续变化时曲线不会因为每次重置而卡在第一格。
+                final long now = System.nanoTime();
+                final long total = DURATION_MILLIS * 1_000_000L;
+                final long minStart = now - (long) (total * .60);
+                if (this.startedAtNanos < minStart) this.startedAtNanos = minStart;
+            }
+            // 每次几何变化都让这一代的补间从头计：卡片的 reshapeDx/Dy 是相对「上一次排版位置」的
+            // 差值，几何一改差值就换了基准，缓动必须同步归零才不会把旧差值按旧进度画出去。
+            this.generation++;
+        }
+
+        /** 推进到本帧，返回 0..1 的缓动值；没有重排在跑时恒为 1。 */
+        private double tick() {
+            if (!this.active) {
+                this.frameEased = 1.0;
+                return 1.0;
+            }
+
+            final long now = System.nanoTime();
+            final long elapsedNanos = now - this.startedAtNanos;
+            final double totalNanos = DURATION_MILLIS * 1_000_000.0;
+            final double progress = Math.max(0.0, Math.min(1.0, elapsedNanos / totalNanos));
+
+            // 三次缓出：起步快、收尾缓，缩放窗口时卡片「滑过去」而不是「弹过去」。
+            this.eased = 1.0 - Math.pow(1.0 - progress, 3.0);
+            if (progress >= 1.0) {
+                this.active = false;
+                this.eased = 1.0;
+            }
+            this.frameEased = this.eased;
+            return this.eased;
+        }
+
+        /** 是否还有卡片需要按偏移绘制（决定要不要挂矩阵变换）。 */
+        private boolean isRunning() {
+            return this.active;
+        }
+
+        /** 立刻收尾（页面被换下去 / 进场被打断时用，避免留下半程偏移）。 */
+        private void finishImmediately() {
+            this.active = false;
+            this.eased = 1.0;
+            this.frameEased = 1.0;
+        }
+
+        /**
+         * 快速收尾：从「当前视觉位置」重新起步，用 30% 时长滑完剩余距离。
+         *
+         * <p>resize 结束的第一帧调它：几何已经不再变，与其放任 240ms 全程跑完（尾巴拖在
+         * 静止画面上），也与其硬切 {@link #finishImmediately()}，不如重算一次差值、
+         * 用一段短补间从当前画面位置优雅滑到终点。</p>
+         *
+         * <p>「重新起步」必须换代：卡片的 reshapeDx/Dy 定格于换代时刻的位置差，若只压时钟
+         * 不换代，进度从已走的 5% 跳到 97%，画面瞬移。generation++ 让每张卡下一帧重新定格
+         * 「当前位置 → 新位置」的差值（此刻两者已非常接近，差值只剩尾巴那一截），配合
+         * 短时钟正好是一条短而准的收尾曲线。</p>
+         */
+        private void settleSoon() {
+            if (!this.active) return;
+            final long now = System.nanoTime();
+            final long total = DURATION_MILLIS * 1_000_000L;
+            // 剩余不足三成就顺其自然走完，不值得再折腾一代。
+            final double elapsed = (double) (now - this.startedAtNanos) / total;
+            if (elapsed >= .70) return;
+            this.startedAtNanos = now - (long) (total * .70);
+            this.eased = 1.0 - Math.pow(1.0 - .70, 3.0);
+            this.frameEased = this.eased;
+            this.generation++;
+        }
+    }
+
+    /**
+     * 主页网格的当前几何（列宽 / 封面边长）。
+     *
+     * <p>只在面板宽度变化时由 {@link HomePanel#refreshGridLayout()} 改写；所有卡片共享同一份
+     * 实例，每帧只比较一次 {@link #revision}，命中就完全跳过 —— 不测量文本、不分配对象。</p>
+     */
+    private static final class GridMetrics {
+        /** 上一次计算用的网格视口宽度；-1 表示还没算过。 */
+        private double viewportWidth = -1.0;
+        /** 当前卡片宽（已含 hover 外扩的 5L 预留）。 */
+        private double cardWidth = 105.0;
+        /** 封面静态边长 = cardWidth - 5。 */
+        private double coverSize = 100.0;
+        /** 每次几何变化 +1：卡片据此判断要不要重挂宽度、重算折行。 */
+        private long revision;
+        /** 上一次的卡片宽：用来算这一步变化了多大幅度（见 {@link #lastStepDelta}）。 */
+        private double lastCardWidth = 105.0;
+        /**
+         * 最近一次几何变化中卡片宽改变了多少。
+         *
+         * <p>这个值决定要不要给卡片加重排补间：面板连续缩放时每一步都很小（内置缩放是
+         * 每帧逼近目标，一步常常不到 1L），此时补间会和面板自身的平滑运动叠加成抽搐；
+         * 而窗口 resize 是一步到位的大跳变，补间才有意义。</p>
+         */
+        private double lastStepDelta;
+        /** 上一次的列数：跨列（6 列变 5 列）会让整行卡片换行，是必须补一次的拐点。 */
+        private int lastColumns = -1;
+        /** 这一次几何变化是否跨过了列数边界。 */
+        private boolean columnsChanged;
+
+        /**
+         * 用面板宽度刷新几何。O(1)；宽度没变时连列数除法都不做。
+         *
+         * @return 几何是否发生变化
+         */
+        private boolean update(double panelWidth) {
+            // 首帧之前面板宽还是 0：保留上一份几何，别把卡片排成一根 1px 的柱子。
+            if (panelWidth <= 0.0) {
+                return false;
+            }
+            final double viewport = Math.max(1.0, panelWidth - PAGE_MARGIN * 2.0);
+            if (viewport == this.viewportWidth) {
+                return false;
+            }
+            this.viewportWidth = viewport;
+
+            // 密度公式沿用旧版：一列按 117L（105 卡片 + 12 间距）折算。
+            final int columns = Math.max(1,
+                    (int) Math.floor((viewport + GRID_GAP) / GRID_COLUMN_PITCH));
+            // 以 1/64 L 为单位做整数分配：保证 cols*cardW + (cols-1)*gap ≤ 视口宽，
+            // 且 ScrollPanel 里的累加是精确的 —— 浮点残差会把每行最后一格挤到下一行。
+            final long viewportUnits = (long) Math.floor(viewport * GRID_QUANTUM);
+            final long gapUnits = Math.round(GRID_GAP * GRID_QUANTUM);
+            final long cardUnits = Math.max(1L, (viewportUnits - (columns - 1L) * gapUnits) / columns);
+            final double cardWidth = Math.max(1.0, (double) cardUnits / GRID_QUANTUM);
+            final double coverSize = Math.max(1.0, cardWidth - COVER_HOVER_EXPANSION);
+
+            this.viewportWidth = viewport;
+            // 宽度只有零点几个 L 的变化常常量化到同一个卡片宽：这时不要 bump revision，
+            // 否则拖动窗口的每一帧都会让所有可见卡片重算一次折行。
+            if (cardWidth == this.cardWidth && coverSize == this.coverSize) {
+                return false;
+            }
+            this.cardWidth = cardWidth;
+            this.coverSize = coverSize;
+            // 记下这一次几何变化相对上一次的幅度。调用方据此区分两种完全不同的情况：
+            //   · 幅度很小 → 面板正在连续缩放（内置「播放器大小」每帧逼近目标，十几帧才停），
+            //     这时卡片必须<b>直接跟随</b>，任何补间都会和面板自身的平滑运动打架，表现就是抽搐；
+            //   · 幅度很大 → 真正的离散跳变（窗口 resize 一次到位），这时才值得补间。
+            this.lastStepDelta = Math.abs(cardWidth - this.lastCardWidth);
+            this.lastCardWidth = cardWidth;
+            // 列数变化是网格重排的本质拐点：整行卡片会换行。哪怕这一步的宽度变化很小
+            // （连续缩放刚好跨过 117L 的整数倍），也值得补一次，否则会看到一行卡片突然跳位。
+            this.columnsChanged = columns != this.lastColumns;
+            this.lastColumns = columns;
+            this.revision++;
+            return true;
+        }
+    }
+
+    private static class PlaylistWidget extends AbstractWidget<PlaylistWidget> {
+
+        /** 标题两行之间的空隙（{@code leading-snug}）。 */
+        private static final double NETEASE_TITLE_LINE_GAP = SPlayerStyle.px(2);
+        private static final double DEFAULT_TITLE_LINE_GAP = SPlayerStyle.px(2);
+        /** 封面铺满卡片宽：SPlayer 的封面贴着卡片边，没有内缩。 */
+        private static final double COVER_INSET = 0.0;
+        /** 信息区内边距（{@code px-2.5 py-2.5}）。 */
+        private static final double INFO_PADDING = SPlayerStyle.px(10);
+        private static final double COVER_TITLE_SPACING = INFO_PADDING;
+        private static final double COVER_RADIUS = SPlayerStyle.RADIUS_XL;
+        /** 标题超过两行时第二行的收尾省略号。 */
+        private static final String TITLE_ELLIPSIS = "\u2026";
+
+        @Getter
+        private final PlayList playList;
+        private final Runnable customAction;
+        /** 共享的网格几何（HomePanel 每帧 O(1) 刷新，列宽/封面边长只有一份）。 */
+        private final GridMetrics grid;
+        /** 共享的重排补间（与 {@link #grid} 同一模式：静态嵌套类拿不到外部实例，只能显式传）。 */
+        private final GridReshape reshape;
+        /** 网格所在的滚动容器：卡高变化时据此让布局签名失效（见 applyGridGeometry）。 */
+        private final ScrollPanel container;
+        private final CFontRenderer titleFont;
+        private final double titleLineGap;
+        private final PlaylistTitleWidget titleWidget;
+        /** 安全化后的标题，构建期算一次；渲染热路径不再 trim / 判空。 */
+        private final String titleText;
+        /** 上次套用的网格几何 revision：没变就完全跳过尺寸与折行重算。 */
+        private long appliedGridRevision = -1L;
+        /** 上次套用时的字体度量代次：换字体/热重建后标题 y 与折行要跟着重挂。 */
+        private long appliedMetrics = -1L;
+        /** 本卡片当前的列宽与封面边长（共享几何的本地快照）。 */
+        private double cardWidth = 105.0;
+        private double coverSize = 100.0;
+        /**
+         * 上一次排版时卡片左上角在网格里的位置（相对父级）。重排补间用它算「从哪儿滑过来」。
+         * 用 {@code Double.NaN} 表示还没排过版 —— 那时不该有任何偏移。
+         */
+        private double lastLayoutX = Double.NaN;
+        private double lastLayoutY = Double.NaN;
+        /** 本帧要补的重排位移（旧位置 - 新位置）；补间推进时按 (1-eased) 缩小到 0。 */
+        private double reshapeDx;
+        private double reshapeDy;
+        /** 这份位移取自哪一代几何：几何又变了就作废重算（见 {@link GridReshape#generation}）。 */
+        private long reshapeGeneration = -1L;
+        /** 折行缓存：只有 cover 宽度、字形就绪状态或字体度量代次变了才重算（文本每张卡固定）。 */
+        private String[] titleLines;
+        private double titleLinesWidth = -1.0;
+        private boolean titleLinesGlyphsReady;
+        private long titleLinesMetrics = -1L;
+        /** 标题当前主题色；每帧只比 int，变主题时才 setColor —— 避免每帧 new Color。 */
+        private int titleColor = Integer.MIN_VALUE;
+
+        /** 卡片封面。接力起飞那一帧要问它现在真正落在哪儿。 */
+        private RoundedImageWidget coverWidget;
+
+        double emphasizeAnim = 0;
+
+        boolean coverLoaded = false;
+        private long retryAtNanos;
+
+        /** 与曲目行同一套进场：淡入 + 从下方落进来 + 微微放大。 */
+        private final PanelItemEntrance entrance = new PanelItemEntrance();
+        private double entranceEased = 1.0;
+        /** 第一次被渲染（= 刚滚进网格视口）时向它领一个错峰号。 */
+        private PanelItemEntrance.RevealQueue entranceQueue;
+        /** 矩阵变换当前是否已挂上（进场与重排共用同一个槽位，见 {@link #syncTransformations()}）。 */
+        private boolean transformationsAttached;
+
+        /** 由 {@code HomePanel} 在建网格时挂上：号是卡片第一次被渲染那一帧领的，不是现在发好的。 */
+        void setEntranceAnimation(PanelItemEntrance.RevealQueue queue) {
+            this.entranceQueue = queue;
+            this.entranceEased = 0.0;
+            this.setAlpha(0f);
+            // 变换不在建卡时就挂：第一帧真正渲染前由 syncTransformations 统一决定。
+            // 这里只把状态摆好，避免「挂上了但几何还没算」那一帧用错中心点。
+            this.transformationsAttached = false;
+            this.setTransformations(null);
+        }
+
+        public PlaylistWidget(PlayList playList, Runnable customAction, GridMetrics grid,
+                              GridReshape reshape, ScrollPanel container) {
+            this.playList = playList;
+            this.customAction = customAction;
+            this.grid = grid;
+            this.reshape = reshape;
+            this.container = container;
+            this.titleText = safePlaylistTitle(playList.getName());
+            this.titleFont = SPlayerStyle.textSm(false);
+            this.titleLineGap = playList.getPlatform() == MusicPlatform.NETEASE
+                    ? NETEASE_TITLE_LINE_GAP : DEFAULT_TITLE_LINE_GAP;
+
+            // 先用占位的一行文本把标题控件建出来：真正的两行折行在构建末尾的
+            // applyGridGeometry 里按当帧封面宽度做一次，之后由缓存键守住，滚动时一帧都不重量。
+            this.titleWidget = new PlaylistTitleWidget(new String[]{this.titleText},
+                    this.titleFont, this.titleLineGap, Math.max(1.0, this.grid.cardWidth - INFO_PADDING * 2.0));
+
+            // 封面先用 1×1 建出来；真实几何在构建末尾落一次，之后只在网格列宽变化时重挂。
+            RoundedImageWidget cover = new RoundedImageWidget(this::getCoverLocation, 0, 0, 1.0, 1.0);
+
+            this.addChild(cover);
+            this.coverWidget = cover;
+
+            // 接力飞行期间这张封面让位：把纹理供给换成 null，而不是 setHidden —— 后者会让
+            // renderWidget 直接 return，控件自己的回调再也跑不到，也就没人把它取消隐藏。
+            cover.setLocImg(() -> PlaylistCoverHero.coversYield(this) ? null : this.getCoverLocation());
+
+            cover
+                    .setClickable(false)
+                    .fadeOnArrival(alpha -> SPlayerStyle.approach((float) alpha, 1f))
+                    .setLinearFilter(true)
+                    .setBeforeRenderCallback(() -> {
+
+                        if (PlaylistCoverHero.consumeHandoff(this)) {
+                            cover.setAlpha(1.0f);
+                        }
+                        // 封面加载带重试：首次当帧立即发起（计数器初值就是临界值），
+                        // 之后 URL 异步就绪或上次下载失败时，每隔约 1/3 秒再问一次。
+                        // 节拍而不是每帧——loadCover 未就绪时虽是廉价判断，重试语义不该
+                        // 依赖渲染帧率；首次不节拍——冷下载晚 1/3 秒是肉眼可感的空白。
+                        if (!coverLoaded && (retryAtNanos == 0 || SPlayerStyle.frameNanos() >= retryAtNanos)) {
+                            retryAtNanos = SPlayerStyle.frameNanos() + 333_000_000L;
+                            coverLoaded = this.loadCover();
+                        }
+
+                        // SPlayer CoverCard 的悬停：整卡 bg-primary/10、封面压暗、右下角浮出播放键。
+                        this.emphasizeAnim = SPlayerStyle.approach((float) this.emphasizeAnim,
+                                this.isHovering() || cover.isHovering() ? 1f : 0f);
+
+                        final double size = this.coverSize * (.985 + .015 * this.entranceEased)
+                                + Math.min(4, this.coverSize * .035) * emphasizeAnim;
+                        final double inset = (this.cardWidth - size) * .5;
+                        // 尺寸真的变了才重设 bounds：静止的封面不该每帧重录一次圆角裁剪。
+                        if (cover.getWidth() != size || cover.getRelativeX() != inset) {
+                            cover.setBounds(inset, inset, size, size).setRadius(COVER_RADIUS);
+                        }
+
+                        // 回程的落点：从歌单页按返回时，飞回来的那张封面要落在同一首歌单的这张卡片上。
+                        // 视口就是本卡片的父级（网格那块 ScrollPanel），卡片被滚出去一半时这里不认领，
+                        // 接力会在第一帧自己收手 —— 落点得是屏幕上真实存在的那块矩形，不然飞回来的
+                        // 封面会画到列表视口之外的页眉带上。
+                        PlaylistCoverHero.setTarget(this, this.playList, cover.getX(), cover.getY(),
+                                cover.getWidth(), cover.getRadius(), getParent());
+                    });
+
+            PlaylistTitleWidget lblName = this.titleWidget;
+            this.addChild(lblName);
+            lblName.setClickable(false);
+            // 位置/宽度只在网格几何变化时改（applyGridGeometry）；这里每帧只同步主题色，
+            // 且仅在颜色真的变了时才 setColor —— 否则每帧都会 new 一个 Color。
+            lblName.setBeforeRenderCallback(() -> {
+                float titleAlpha = (float) Math.min(1, .72 + .28 * this.entranceEased);
+                if (lblName.getWidgetAlpha() != titleAlpha) lblName.setAlpha(titleAlpha);
+                final int color = NCMScreen.getColor(NCMScreen.ColorType.PRIMARY_TEXT);
+                if (this.titleColor != color) {
+                    this.titleColor = color;
+                    lblName.setColor(color);
+                }
+            });
+
+            this.setOnClickCallback((relativeX, relativeY, mouseButton) -> {
+
+                if (mouseButton == 0) {
+                    if (customAction != null) customAction.run();
+                    else {
+                        // 接力要赶在换页之前交起点：那一刻卡片还画在它自己的位置上，矩形才是准的。
+                        // 落点也在这里点名 —— 面板已经构造出来了，只有它能把这张封面接走，
+                        // 上一页（同样是卡片在回报）抢不走。
+                        // 视口交给接力自己判：卡片被网格滚出视口一半时，这张封面的绝对矩形已经在
+                        // 列表上方那条页眉带里了，照它起飞就是一条盖住页眉的巨型封面。
+                        // 起点矩形一律读封面控件当帧的 bounds（悬停时它已经胀大过），不能拿常量。
+                        PlaylistPanel panel = new PlaylistPanel(playList);
+                        PlaylistCoverHero.begin(this, panel, playList, this.getCoverLocation(),
+                                cover.getX(), cover.getY(), cover.getWidth(), cover.getRadius(),
+                                getParent());
+                        NCMScreen.getInstance().setCurrentPanel(panel);
+                    }
+                }
+
+                return true;
+            });
+
+            // 首帧渲染前就把卡片宽度/标题位置/折行落到共享几何上：网格第一次排版就是对的。
+            // 构建期 container 已可用（构造器传入），此时让卡高失效也无害——容器还没排过版。
+            this.applyGridGeometry(this.container);
+        }
+
+
+        @Override
+        public void onRender(double mouseX, double mouseY) {
+            if (!entrance.isStarted()) {
+                // 第一次被渲染 = 刚被网格让进视口。号在这里领，往下滚露出来的卡片才有进场。
+                if (this.entranceQueue != null) {
+                    entrance.begin(this.entranceQueue, this.entranceQueue.nextDelayMillis());
+                }
+            }
+            if (!entrance.isFinished() && !this.transformationsAttached) {
+                this.entranceEased = entrance.tick();
+                this.setAlpha((float) this.entranceEased);
+            }
+
+            // 列宽/封面边长只在共享几何 revision 变化时重挂；折行缓存的键含这个宽度与
+            // 字形就绪状态，滚动、悬停期间这里只是一次 long 比较加两次 double 比较。
+            // 容器传给 applyGridGeometry 供卡高变化时失效布局签名（正常路径是一帧一次 null 判断）。
+            this.applyGridGeometry(this.container);
+            this.updateTitleLines(this.titleWidth());
+
+            // 进场与重排共用同一个矩阵通道：任一条还在动就挂上合成变换，两条都停了才摘掉。
+            // 摘掉之后停住的卡片每帧只付一次 null 判断，不再有 pushMatrix。
+            this.syncTransformations();
+
+            // 封面底板：图还没到时先给一块 ELEMENT_BACKGROUND 圆角占位，避免那个位置是个黑洞；
+            // 图到了自然被封面完全盖住。直接画在子控件之前（=封面下面），不新增控件树，
+            // 也不参与命中测试。
+            if (this.emphasizeAnim > .004) {
+                SPlayerStyle.fill(this.getX(), this.getY(), this.getWidth(), this.getHeight(), COVER_RADIUS,
+                        SPlayerStyle.a(SPlayerStyle.primary(), .10 * this.emphasizeAnim, this.getAlpha()));
+            }
+            this.roundedRect(this.getX() + COVER_INSET, this.getY() + COVER_INSET,
+                    this.coverSize, this.coverSize, COVER_RADIUS,
+                    SPlayerStyle.a(SPlayerStyle.onSurface(), .08, this.getAlpha()));
+
+            // 记下本帧的真实排版位置，供下一帧判「有没有被重排」。
+            // 重排补间进行中<b>不更新</b>：补间的基准必须固定成「换代那一刻的位置」，
+            // 若每帧都刷新，差值会恒等于零、动画失效，而且滚动混进来时会把卡片拖偏。
+            if (this.reshape.frameEased() >= 1.0) {
+                this.lastLayoutX = this.getX();
+                this.lastLayoutY = this.getY();
+            }
+        }
+
+        /**
+         * 悬停遮罩画在封面之上：{@code brightness-80} 的压暗与右下角 {@code size-9 bg-white/50} 的播放键，
+         * 播放键从下方 6px 滑上来。点卡片本身仍是打开歌单（播放键只是视觉提示，与 SPlayer 一致）。
+         */
+        @Override
+        protected void afterRenderChildren(double mouseX, double mouseY) {
+            final double hover = this.emphasizeAnim;
+            if (hover <= .004 || PlaylistCoverHero.coversYield(this)) return;
+            final float alpha = this.getAlpha();
+            double size = this.coverSize * (.985 + .015 * this.entranceEased)
+                    + Math.min(4, this.coverSize * .035) * hover;
+            final double x = this.getX() + COVER_INSET;
+            final double y = this.getY() + COVER_INSET;
+            double inset = (cardWidth - size) * .5;
+            SPlayerStyle.fill(x + inset, y + inset, size, size, COVER_RADIUS,
+                    SPlayerStyle.a(0x000000, .20 * hover, alpha));
+            final double button = SPlayerStyle.px(36);
+            final double margin = SPlayerStyle.px(8);
+            final double centerX = x + this.coverSize - margin - button * .5;
+            final double centerY = y + this.coverSize - margin - button * .5 + SPlayerStyle.px(6) * (1.0 - hover);
+            SPlayerStyle.circle(centerX, centerY, button * .5, SPlayerStyle.a(0xFFFFFF, .50 * hover, alpha));
+            SPlayerIcons.draw(SPlayerIcons.PLAY, centerX + SPlayerStyle.px(1), centerY, SPlayerStyle.px(18),
+                    SPlayerStyle.a(0xFFFFFF, hover, alpha), true);
+        }
+
+        /**
+         * 合成这一帧的矩阵变换：先补重排位移，再套进场（位移+缩放）。
+         *
+         * <p>为什么必须合成而不能各挂各的：{@code AbstractWidget} 只有一个
+         * {@code transformations} 槽位，后挂的会覆盖先挂的。进场动画原来在这里独占它，
+         * 重排如果直接抢走，卡片就会在缩放窗口时丢掉「落进来」那一段。</p>
+         *
+         * <p>重排位移读的是<b>父级共享时钟</b>（{@link GridReshape}），所以整屏卡片同一条进度，
+         * 不会各走各的；偏移量由「上一次排版位置 - 当前位置」算出来，补间走完自然归零。</p>
+         */
+        private void syncTransformations() {
+            // 只有在「几何换代」时才取差值：滚动同样会让 getX()/getY() 每帧变化，
+            // 若按「位置变了就补」来判断，滚动会被误当成重排，卡片会一路拖着残影走。
+            // 代次由 HomePanel 在列宽/封面边长真的变化时递增（见 GridReshape#restart）。
+            if (this.reshapeGeneration != this.reshape.generation) {
+                if (!Double.isNaN(this.lastLayoutX)) {
+                    // 这一帧的新位置已经由 ScrollPanel 排好，旧位置是上一帧记下的。
+                    // 差值必须在补间推进之前定格，否则推进一次差值就变小了。
+                    // 定格后整个补间期间不再重算：重算会让差值恒等于「上一帧 - 当前帧」≈ 0，
+                    // 动画直接失效。
+                    this.reshapeDx = this.lastLayoutX - this.getX();
+                    this.reshapeDy = this.lastLayoutY - this.getY();
+                } else {
+                    // 这张卡还没排过版（刚构建）：没有「从哪儿来」，不该有偏移。
+                    this.reshapeDx = 0.0;
+                    this.reshapeDy = 0.0;
+                }
+                this.reshapeGeneration = this.reshape.generation;
+            }
+            final boolean reshaping = this.reshape.frameEased() < 1.0
+                    && (this.reshapeDx != 0.0 || this.reshapeDy != 0.0);
+            final boolean entering = !entrance.isFinished();
+            if (!reshaping && !entering) {
+                if (this.transformationsAttached) {
+                    this.setTransformations(null);
+                    this.transformationsAttached = false;
+                }
+                return;
+            }
+            if (!this.transformationsAttached) {
+                this.setTransformations(this::applyCompositeTransform);
+                this.transformationsAttached = true;
+            }
+        }
+
+        /**
+         * 矩阵合成：重排位移（旧位置 → 新位置）+ 进场（下落 + 轻微放大）。
+         *
+         * <p>重排补的是「还在路上的那部分距离」：{@code (旧 - 新) * (1 - eased)}。
+         * 缓动到 1 时它变成 0，卡片正好落在网格排好的位置上。</p>
+         */
+        private void applyCompositeTransform() {
+            // 只读父级本帧推进好的值：每张卡都 tick 一次会把共享时钟推进几十遍。
+            final double eased = this.reshape.frameEased();
+            if (eased < 1.0) {
+                final double dx = this.reshapeDx * (1.0 - eased);
+                final double dy = this.reshapeDy * (1.0 - eased);
+                if (dx != 0.0 || dy != 0.0) {
+                    api.getGLStateManager().translate(dx, dy, 0.0);
+                }
+            }
+            if (!this.entrance.isFinished()) {
+                this.entranceEased = this.entrance.tick();
+                this.setAlpha((float) this.entranceEased);
+            }
+            if (this.entranceEased < 1.0) {
+                PanelItemEntrance.applyTransform(this.entranceEased);
+            }
+        }
+
+        private void finishEntranceAnimation() {
+            this.entrance.finishImmediately();
+            this.entranceEased = 1.0;
+            this.setAlpha(1f);
+            // 重排偏移也一并收掉：这一帧之后卡片不再需要任何矩阵。
+            this.lastLayoutX = this.getX();
+            this.lastLayoutY = this.getY();
+            this.setTransformations(null);
+            this.transformationsAttached = false;
+        }
+
+        @Override
+        public void onViewportExit() {
+            if (!this.entrance.isFinished()) {
+                this.finishEntranceAnimation();
+            }
+        }
+
+        /** Finish the card before its parent page is dropped by an interrupted navigation. */
+        @Override
+        public void finishTransientAnimations() {
+            this.finishEntranceAnimation();
+            this.entranceQueue = null;
+            super.finishTransientAnimations();
+        }
+
+        /**
+         * 套用共享网格几何。
+         *
+         * <p>两类变化的感知路径不同，<b>都不能早退</b>：</p>
+         * <ul>
+         *   <li><b>列宽/封面边长</b>（{@code grid.revision}）：只在列宽变化那几帧重挂，
+         *       平时是一次 long 比较；</li>
+         *   <li><b>字体度量</b>（{@code metricsRevision}）：换字体/渲染层热重建会改行进与
+         *       字宽，但不改列宽、不 bump revision。标题 y、折行、卡高全部派生自度量，
+         *       必须跟着它走 —— 否则换字体后标题停在旧行进的位置、折行用旧字宽，
+         *       文字溢出压到封面与相邻卡片上（截图里「文字叠在封面下缘」正是它）。</li>
+         * </ul>
+         *
+         * <p>度量变化的自愈是一帧的事：metricsRevision 变 → 折行重算 + 卡高变化 → 容器
+         * 签名失效 → 下一帧容器重排。之后每帧只付「两次 revision 比较 + 一次高度比较」。</p>
+         *
+         * @param container 网格所在的 ScrollPanel，卡高变化时让它的布局签名失效
+         */
+        private void applyGridGeometry(final ScrollPanel container) {
+            final boolean metricsChanged = this.appliedMetrics != this.titleFont.metricsRevision();
+            final boolean gridChanged = this.appliedGridRevision != this.grid.revision;
+
+            if (gridChanged) {
+                this.appliedGridRevision = this.grid.revision;
+                this.cardWidth = this.grid.cardWidth;
+                this.coverSize = this.grid.coverSize;
+                // 封面静态几何也落一次：首帧在网格视口里排版前就有正确宽度（悬停动画随后覆盖它）。
+                this.coverWidget.setBounds(COVER_INSET, COVER_INSET, this.coverSize, this.coverSize)
+                        .setRadius(COVER_RADIUS);
+            }
+
+            // titleY/newHeight 必须在 coverSize 快照刷新<b>之后</b>计算：字段初值 100 与
+            // 真实列宽（100~123 视视口而定）差的那十几像素恰好是一个行进 —— 先算后刷的话，
+            // 标题被 setPosition 到旧快照的位置、压进封面下缘，且此后不再重挂，错误永久冻结。
+            final double titleY = COVER_INSET + this.coverSize + COVER_TITLE_SPACING;
+            final double newHeight = titleY + this.titleWidget.getBlockHeight() + INFO_PADDING;
+            final boolean heightChanged = Math.abs(this.getHeight() - newHeight) > .01;
+
+            if (gridChanged || metricsChanged) {
+                this.titleWidget.setPosition(INFO_PADDING, titleY);
+                this.updateTitleLines(this.titleWidth());
+            }
+
+            this.setBounds(this.cardWidth, newHeight);
+            if ((heightChanged || metricsChanged) && container != null) {
+                container.invalidateLayout();
+            }
+            if (metricsChanged) {
+                this.appliedMetrics = this.titleFont.metricsRevision();
+            }
+        }
+
+        /** 标题可用宽度：卡片宽减去信息区左右内边距。 */
+        private double titleWidth() {
+            return Math.max(1.0, this.cardWidth - INFO_PADDING * 2.0);
+        }
+
+        /** HomePanel 在列宽变化的那几帧统一调用（时序在容器摆位之前，见 refreshGridLayout）。 */
+        void applyGridGeometryNow() {
+            this.applyGridGeometry(this.container);
+        }
+
+        /**
+         * 标题折行结果缓存：只有 cover 宽度、字形就绪状态或字体度量代次变化时才重算。
+         *
+         * <p>文本每张卡固定，构建期已经安全化过一次，这里既不 trim 也不判空；
+         * 命中缓存时一帧一分钱都不花，滚动与 hover 都不会触发文本测量。</p>
+         */
+        private void updateTitleLines(double coverWidth) {
+            final boolean glyphsReady = titleFont.areGlyphsLoaded(titleText);
+            // 缓存键用「量化后的宽度」而不是精确值：内置「播放器大小」缩放时面板每帧都在
+            // 平滑逼近目标，封面宽每帧都可能差零点几 L。若按精确值比，缓存每帧失效，
+            // 于是每张卡每帧都重新 fitWidth + 贪心删字符 —— 240 张卡就是每帧几百次文本测量，
+            // 这正是缩放时卡顿的主因。
+            //
+            // 量化到 1L：折行结果在 1L 之内的差别肉眼不可见（一行少一个字的边界情况除外，
+            // 那种情况本来也会在真正跨过边界时重算），但缓存命中率从「每帧失效」变成「稳定」。
+            // 度量代次（用户换字体时递增）必须在键里：宽度没变、度量变了，旧折行就是错的。
+            final long metrics = titleFont.metricsRevision();
+            final double quantized = Math.floor(coverWidth);
+            if (this.titleLines != null && this.titleLinesWidth == quantized
+                    && this.titleLinesGlyphsReady == glyphsReady
+                    && this.titleLinesMetrics == metrics) {
+                // 命中缓存：连 setLines 都不调 —— 它内部会 clone 数组并重设 bounds，
+                // 240 张卡每帧各来一次就是白白的 240 次分配。
+                // 但宽度确实变了（量化后仍在同一档）：只更新排版宽度，不重算折行。
+                if (this.titleWidget.getMaxWidth() != Math.max(1.0, coverWidth)) {
+                    this.titleWidget.setMaxWidth(coverWidth);
+                }
+                return;
+            }
+            this.titleLines = wrapTwoLineTitle(titleFont, titleText, coverWidth);
+            this.titleLinesWidth = quantized;
+            this.titleLinesGlyphsReady = glyphsReady;
+            this.titleLinesMetrics = metrics;
+            this.titleWidget.setLines(this.titleLines, coverWidth);
+        }
+
+        private static String safePlaylistTitle(String title) {
+            String safe = title == null ? "" : title.trim();
+            return safe.isEmpty() ? "未命名歌单" : safe;
+        }
+
+        /**
+         * 标题最多两行：先按封面宽度自然折行；超过两行时取前两行，第二行用「…」收尾
+         * （贪心删字符，直到「前缀 + …」放得下）。
+         *
+         * <p>只在 {@link #updateTitleLines} 的缓存失效时调用，渲染热路径里不会执行。</p>
+         */
+        private static String[] wrapTwoLineTitle(CFontRenderer font, String title, double width) {
+            if (width <= 1.0) {
+                return new String[]{""};
+            }
+            final String[] fitted = font.fitWidth(title, width);
+            if (fitted == null || fitted.length == 0) {
+                return new String[]{""};
+            }
+            if (fitted.length <= 2) {
+                return fitted;
+            }
+
+            String second = fitted[1];
+            while (!second.isEmpty() && font.getStringWidthD(second + TITLE_ELLIPSIS) > width) {
+                second = second.substring(0, second.length() - 1);
+            }
+            // 贪心删字符可能停在空格上，省略号前不该留它。
+            while (!second.isEmpty() && second.charAt(second.length() - 1) == ' ') {
+                second = second.substring(0, second.length() - 1);
+            }
+            if (second.isEmpty()) {
+                // 极窄窗口连「…」都放不下：宁可只留第一行，也不画出超宽文本。
+                return new String[]{fitted[0]};
+            }
+            return new String[]{fitted[0], second + TITLE_ELLIPSIS};
+        }
+        /**
+         * 封面加载：纹理已在内存、或下载已受理（入队）= true；URL 还没就绪 = false。
+         *
+         * <p>与曲目行（{@code MusicWidget#loadCover}）同一口径 —— 覆盖的是「URL 异步就绪晚」
+         * 这一段：返回 false 的卡下轮重试。注意「已受理」只代表进了下载闸门，HTTP 失败后
+         * 闸门虽会释放（Textures.PENDING_DOWNLOADS 移除），但本卡的 coverLoaded 已经为 true、
+         * 不会再发 —— 这一层与曲目行完全一致，若将来要真正的失败重试，需要 Textures 暴露
+         * 失败回调来清 coverLoaded。</p>
+         */
+        private boolean loadCover() {
+
+            TextureManager textureManager = TextureManager.getInstance();
+            Location coverLoc = this.getCoverLocation();
+            if (textureManager.getTexture(coverLoc) != null)
+                return true;
+
+            String coverUrl = playList.getCoverUrl();
+            if (coverUrl == null || coverUrl.trim().isEmpty()) return false;
+            String secureUrl = coverUrl.replace("http://", "https://");
+            String requestUrl = playList.getPlatform() == MusicPlatform.QQ || playList.getPlatform() == MusicPlatform.QISHUI || playList.isSearchMode()
+                    ? secureUrl
+                    : secureUrl + "?param=256y256";
+            // 入队（下载闸门在 Textures.PENDING_DOWNLOADS 里去重）。已经在下/已下载的
+            // 第二次调用会在闸门处被吞掉，按「已受理」返回 true。
+            Textures.downloadTextureAndLoadAsync(requestUrl, coverLoc);
+            return true;
+
+        }
+
+        private Location getCoverLocation() {
+            return this.playList.getCoverLocation();
+        }
+
+    }
+
+    /**
+     * 显式绘制每条歌单标题行，使网易云卡片能用略宽松的
+     * 行前进，而不改变全局字体渲染器。
+     */
+    private static final class PlaylistTitleWidget extends AbstractWidget<PlaylistTitleWidget> {
+        /** 标题块固定按两行预留高度：卡片高度不随标题长短变化，栅格行高才统一。 */
+        private static final int BLOCK_LINES = 2;
+
+        private String[] lines;
+        private final CFontRenderer font;
+        private final double lineGap;
+        private double maxWidth;
+
+        private PlaylistTitleWidget(String[] lines, CFontRenderer font, double lineGap, double maxWidth) {
+            this.font = font;
+            this.lineGap = lineGap;
+            setLines(lines, maxWidth);
+        }
+
+        /** 行数组与标题宽一起换；高度恒为两行，短标题不会把卡片撑矮。 */
+        private void setLines(String[] lines, double maxWidth) {
+            this.lines = lines == null || lines.length == 0 ? new String[]{""} : lines.clone();
+            this.maxWidth = Math.max(1.0, maxWidth);
+            setBounds(this.maxWidth, getBlockHeight());
+        }
+
+        /** 当前排版宽度。 */
+        private double getMaxWidth() {
+            return this.maxWidth;
+        }
+
+        /**
+         * 只更新排版宽度，不动行数组。
+         *
+         * <p>连续缩放时折行结果没变（量化后仍同一档），但卡片宽确实变了：
+         * 这时只需要把 bounds 跟上，不必重新 clone 行数组、更不必重新测量文本。</p>
+         */
+        private void setMaxWidth(double maxWidth) {
+            this.maxWidth = Math.max(1.0, maxWidth);
+            setBounds(this.maxWidth, getBlockHeight());
+        }
+
+        /** 两行标题块的高度（固定值，与当前实际画几行无关）。 */
+        private double getBlockHeight() {
+            return lineAdvance(font, lineGap) * BLOCK_LINES;
+        }
+
+        @Override
+        public void onRender(double mouseX, double mouseY) {
+            // 行高、宽度、行数组都在 setLines 里定死；这里只画，不再每帧重设 bounds。
+            final double advance = lineAdvance(font, lineGap);
+            for (int index = 0; index < lines.length; index++) {
+                font.drawString(lines[index], getX(), getY() + advance * index, getHexColor());
+            }
+        }
+
+        private static double lineAdvance(CFontRenderer font, double lineGap) {
+            // 在首次字形上传前，CFontRenderer 报告负高度。
+            // 配置的字号在测量就绪前是安全预留。
+            double glyphHeight = Math.max(font.sizePx + 2.0, font.getFontHeight());
+            return glyphHeight + Math.max(0.0, lineGap);
+        }
+    }
+
+}

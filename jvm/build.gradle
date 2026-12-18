@@ -2,10 +2,12 @@ plugins { id 'java'; id 'application' }
 
 // The player remains Java. Reuse the pinned source roots; do not recreate its
 // music model, queues, lyric state machines or widget implementation in C++.
-def sync275 = project.hasProperty('upstream275')
+def sync280Dev = project.hasProperty('upstream280Dev')
+def sync280 = project.hasProperty('upstream280') || sync280Dev
+def sync275 = project.hasProperty('upstream275') || sync280
 def sync273 = project.hasProperty('upstream273') || sync275
-def modernSuffix = sync275 ? '275' : '273'
-def reference = file(sync275 ? '../vendor/MuoniumPlayer-2.7.5' : (sync273 ? '../vendor/MuoniumPlayer-2.7.3' : '../vendor/MuoniumPlayer-2.5.2'))
+def modernSuffix = sync280Dev ? '280dev' : (sync280 ? '280' : (sync275 ? '275' : '273'))
+def reference = file(sync280Dev ? '../vendor/MuoniumPlayer-2.8.0-dev' : (sync280 ? '../vendor/MuoniumPlayer-2.8.0-beta' : (sync275 ? '../vendor/MuoniumPlayer-2.7.5' : (sync273 ? '../vendor/MuoniumPlayer-2.7.3' : '../vendor/MuoniumPlayer-2.5.2'))))
 ext.muoniumUpstreamRoot = reference
 def legacyLibraries = file('../vendor/MuoniumPlayer-reference/26.3/libs')
 def commonRoot = new File(reference, 'muonium-common/src/main/java')
@@ -48,6 +50,11 @@ tasks.withType(JavaCompile).configureEach {
     options.compilerArgs += ['-Xmaxerrs', '1500']
 }
 tasks.withType(Test).configureEach {
+    if (sync280) {
+        systemProperty 'muonium.accounts.instanceOnly', 'true'
+        systemProperty 'muonium.ci.skipSkijaNative', 'false'
+        testLogging { exceptionFormat = 'full' }
+    }
     systemProperty 'muonium.upstreamFixtureRoot', reference.absolutePath
     systemProperty 'muonium.bedrock.offlineTest', 'true'
     if (project.hasProperty('bundledRuntime')) executable = file('../build/bundled-runtime-21/bin/java.exe').absolutePath
@@ -96,7 +103,12 @@ def reusedSources = files(
                 exclude 'com/muoniumplayer/core/screens/MuoniumConfigNotice.java'
             })
 tasks.register('preparePlatform', Exec) {
-    commandLine 'py', sync273 ? "../tools/prepare_upstream${modernSuffix}.py" : '../tools/prepare_jvm_sources.py'
+    commandLine 'py', sync273 ? "../tools/prepare_upstream${sync280Dev ? '280' : modernSuffix}.py" : '../tools/prepare_jvm_sources.py'
+    if (sync280Dev) {
+        args '--dev'
+        inputs.dir '../vendor/MuoniumPlayer-2.8.0-beta'
+        inputs.dir 'src/upstream280Dev'
+    }
     if(sync273) {
         inputs.file '../tools/prepare_upstream273.py'
         inputs.file '../tools/upstream273_host_overlay.py'
@@ -106,6 +118,11 @@ tasks.register('preparePlatform', Exec) {
             inputs.file '../tools/prepare_upstream275.py'
             inputs.dir '../vendor/MuoniumPlayer-2.7.3'
             inputs.dir 'src/upstream275'
+            if (sync280) {
+                inputs.file '../tools/prepare_upstream280.py'
+                inputs.dir '../vendor/MuoniumPlayer-2.7.5'
+                inputs.dir 'src/upstream280'
+            }
         }
     }
     inputs.dir reference
@@ -147,6 +164,7 @@ sourceSets {
                 entry.file.name in ['CacheManagerScreen.java', 'HostToolsScreen.java', 'RoomProxyScreen.java', 'RoomVoice.java'] }
         resources.srcDirs = []
         resources.srcDir 'src/main/resources'
+        if (sync280) resources.srcDir 'src/upstream280/resources'
         resources.srcDir(new File(reference, 'muonium-common/src/main/resources'))
 
 
@@ -955,5 +973,79 @@ if (sync275) {
         systemProperty 'muonium.skija.autoDownload', 'false'
         workingDir layout.buildDirectory.dir('upstream275-tests/upstream275Test')
         doFirst { workingDir.mkdirs() }
+    }
+}
+
+if (sync280) {
+    def betaCases = [
+        'AutomixHandoverTest', 'CoverPipelineTest', 'HomeRequestsTest', 'LyricCursorTest',
+        'LyricDisplayTest', 'LyricRequestsTest', 'MediaCacheTest', 'OnlinePlaybackTest',
+        'PlaybackClockTest', 'PlaybackControlsTest', 'PlayNextLedgerTest', 'QueueReorderIdentityTest',
+        'SpectrumCaptureTest', 'IslandNoticeQueueTest', 'ScrollInputTest', 'TooltipPlacementTest',
+        'CoverFlightTest', 'CoverflowAlbumsTest', 'PlayerIslandExposureTest', 'SPlayerButtonMotionTest',
+        'SPlayerRouteTransitionTest', 'SearchUxFocusAndSourceSwitchTest', 'VolumeControlTest',
+        'DetailTextLineTest', 'PlaylistViewportTest', 'SPlayerContentSlotTest', 'SidebarLayoutMotionTest',
+        'HudConfigWritesTest', 'StoragePathsTest', 'BackgroundWorkTest', 'LatestWorkTest',
+        'BlossomLayoutTest', 'IslandTextTest', 'LyricWordRunTest', 'MusicCardTextTest',
+        'MemoryProgressiveSampleTest', 'QishuiBackendPushTest', 'QishuiInstallSweepTest'
+    ]
+    if (sync280Dev) {
+        betaCases += [
+            'Acoustic261Test', 'AcousticPassageTest', 'AcousticRayFieldTest', 'AcousticsRuntimeTest',
+            'PortableMixTest', 'RoomAcousticTransitionTest', 'SceneAcousticsRegressionTest',
+            'SceneRayBudgetTest', 'SpeakerDirectivityTest', 'StreamingStemsTest', 'ViPEREngineTest',
+            'WorldSpeakerTest'
+        ]
+    }
+    sourceSets.test.java {
+        betaCases.each { include "**/${it}.java" }
+        include '**/Upstream280*Test.java'
+        include '**/NativeFileFixtures.java', '**/NativeAudioPreparationTest.java'
+        include '**/CoverPerformanceProbe.java'
+    }
+    tasks.register('upstream280Test', Test) {
+        useJUnitPlatform()
+        testClassesDirs = sourceSets.test.output.classesDirs
+        classpath = sourceSets.test.runtimeClasspath
+        betaCases.each { include "**/${it}.class" }
+        include '**/Upstream280*Test.class', 'com/muoniumplayer/core/lyrics3d/*Test.class'
+        include 'com/muoniumplayer/core/screens/hudstudio/*Test.class'
+        forkEvery = 1
+        systemProperty 'muonium.skija.autoDownload', 'false'
+    }
+    tasks.register('upstream280HostTest', Test) {
+        useJUnitPlatform()
+        testClassesDirs = sourceSets.test.output.classesDirs
+        classpath = sourceSets.test.runtimeClasspath
+        include '**/Upstream273RenderTest.class', '**/TrackMenuRenderTest.class'
+        include '**/QueueInputRenderTest.class', '**/QueueScreenRenderTest.class'
+        include '**/InstallNoticeLifecycleTest.class', '**/CacheManagerRenderTest.class'
+        forkEvery = 1
+        systemProperty 'muonium.skija.autoDownload', 'false'
+    }
+    tasks.register('upstream280CandidateTest', Test) {
+        useJUnitPlatform()
+        if (!project.hasProperty('candidateJar')) dependsOn tasks.named('jar')
+        testClassesDirs = sourceSets.test.output.classesDirs
+        def candidate = file(project.findProperty('candidateJar') ?: 'build/libs/MuoniumBedrockHost.jar')
+        inputs.file candidate
+        classpath = files(candidate) + (sourceSets.test.runtimeClasspath - sourceSets.main.output)
+        include '**/Upstream280CanvasTest.class', '**/PlaybackRetryTest.class', '**/HostWorkspaceTest.class'
+        include '**/Upstream275StreamTest.class', '**/QueueInputRenderTest.class', '**/Upstream273RenderTest.class'
+        forkEvery = 1
+        jvmArgs '-Xverify:all'
+        systemProperty 'muonium.skija.autoDownload', 'false'
+    }
+    tasks.register('upstream280HotfixTest', Test) {
+        useJUnitPlatform()
+        if (!project.hasProperty('candidateJar')) dependsOn tasks.named('jar')
+        testClassesDirs = sourceSets.test.output.classesDirs
+        def candidate = file(project.findProperty('candidateJar') ?: 'build/libs/MuoniumBedrockHost.jar')
+        inputs.file candidate
+        classpath = files(candidate) + (sourceSets.test.runtimeClasspath - sourceSets.main.output)
+        include '**/Upstream280YouTubePlaylistTest.class', '**/Upstream280QishuiStartupTest.class'
+        forkEvery = 1
+        jvmArgs '-Xverify:all'
+        systemProperty 'muonium.skija.autoDownload', 'false'
     }
 }

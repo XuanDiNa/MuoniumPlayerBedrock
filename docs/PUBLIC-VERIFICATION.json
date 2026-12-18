@@ -1,56 +1,32 @@
 {
-  "version": "0.21.1",
-  "nativeVersion": "0.21.0",
-  "upstreamVersion": "2.7.5",
-  "upstreamCommit": "9068ce7c052a09e5563a2272ff79704e9d5d5c6c",
-  "testedCandidateJarSha256": "7456dc11c76e3c3fb6f680ca2ef27ae6b64e2ed78b23f72ab0fe7a01dab0c482",
-  "publishedJarSha256": "b70c0222d6c8b0ac7af1666931ab97e1d8c4b7fdf3e249bf3ac3204857493401",
-  "versionOnlyClasses": [
-    {
-      "path": "com/muoniumplayer/bedrock/BedrockOverlay.class",
-      "utf8Replacements": 1
+  "version": "0.22.0-beta10",
+  "upstreamVersion": "2.8.0-dev",
+  "upstreamCommit": "f3cfb499a68f38fdf27ad7b57e21b7b183fb37a5",
+  "tests": {
+    "upstream280Test": {
+      "tests": 751,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
     },
-    {
-      "path": "com/muoniumplayer/bedrock/HostWatchdog.class",
-      "utf8Replacements": 1
+    "upstream280HotfixTest": {
+      "tests": 6,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
     },
-    {
-      "path": "com/muoniumplayer/bedrock/OverlayDiagnostics.class",
-      "utf8Replacements": 1
+    "upstream280CandidateTest": {
+      "tests": 21,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
     },
-    {
-      "path": "com/muoniumplayer/core/MuoniumPlayerExtension.class",
-      "utf8Replacements": 1
+    "upstream280HostTest": {
+      "tests": 13,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
     },
-    {
-      "path": "com/muoniumplayer/core/preset/PresetService.class",
-      "utf8Replacements": 1
-    },
-    {
-      "path": "com/muoniumplayer/core/screens/hud/HudSettingsModel.class",
-      "utf8Replacements": 1
-    },
-    {
-      "path": "com/muoniumplayer/core/screens/ncm/SPlayerSettingsSheet.class",
-      "utf8Replacements": 1
-    },
-    {
-      "path": "com/muoniumplayer/core/screens/onboarding/steps/WelcomeStep.class",
-      "utf8Replacements": 1
-    },
-    {
-      "path": "com/muoniumplayer/MuoniumPlayerClient.class",
-      "utf8Replacements": 1
-    },
-    {
-      "path": "com/muoniumplayer/party/MpPartyClient.class",
-      "utf8Replacements": 1
-    }
-  ],
-  "classMethodBodiesUnchanged": true,
-  "allOtherJarEntriesUnchanged": true,
-  "nativeDllsUnchanged": true,
-  "candidateCampaigns": {
     "upstream275Test": {
       "tests": 95,
       "failures": 0,
@@ -69,12 +45,6 @@
       "errors": 0,
       "skipped": 0
     },
-    "upstream273RenderTest": {
-      "tests": 1,
-      "failures": 0,
-      "errors": 0,
-      "skipped": 0
-    },
     "trackMenuRenderTest": {
       "tests": 8,
       "failures": 0,
@@ -82,7 +52,7 @@
       "skipped": 0
     },
     "languageTest": {
-      "tests": 89,
+      "tests": 91,
       "failures": 0,
       "errors": 0,
       "skipped": 0
@@ -106,7 +76,7 @@
       "skipped": 0
     },
     "progressiveRegressionTest": {
-      "tests": 74,
+      "tests": 75,
       "failures": 0,
       "errors": 0,
       "skipped": 0
@@ -158,46 +128,57 @@
       "failures": 0,
       "errors": 0,
       "skipped": 0
+    },
+    "upstream261RenderTest": {
+      "tests": 18,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
     }
   },
-  "candidateSkippedTests": [
+  "skippedTests": [
     {
       "task": "upstream275DecoderTest",
-      "className": "com.muoniumplayer.core.audio.ffmpeg.FfmpegNetworkInputTest",
       "test": "httpsRejectsUntrustedCertificateAndAcceptsExplicitCa()"
     },
     {
       "task": "upstream275DecoderTest",
-      "className": "com.muoniumplayer.core.audio.ffmpeg.FfmpegNetworkInputTest",
       "test": "httpsHlsPropagatesCaAndHeadersToNestedPlaylistAesKeyAndSegments()"
     }
   ],
-  "localLogReview": {
-    "date": "2026-12-15",
-    "candidateJarMatched": true,
-    "crashOrPlaybackFailure": false,
-    "d3d12Failures": 0,
-    "shortBufferRecoveredMs": 263,
-    "worldSessionObserved": false,
-    "knownExcludedIssue": "New Lamium camera entry refused; adaptation deliberately deferred"
-  },
+  "hostJarSha256": "16C23C41626131967BFB8A299C0C4FF760D098E60EC89067061B768A9E6DEDCB",
+  "nativeHostVersion": "0.21.0",
+  "nativeDllsRebuilt": false,
+  "nativeHooksChanged": false,
+  "gameExecutablesChanged": false,
   "lamiumModified": false,
   "modMenuModified": false,
-  "installedFilesModified": false,
-  "versionPromotionChecks": {
-    "tests": 39,
-    "failures": 0,
-    "errors": 0,
-    "skipped": 0
-  },
-  "installedPlayerTest": "User requested log review and publication after testing; no errors observed in the matching 2.7.5 JAR session.",
-  "packagingRepair": {
-    "revision": 2,
-    "behaviorChanges": false,
-    "nativeAndJavaBinariesUnchanged": true,
-    "completeLoaderSpecificUpdates": true,
-    "intermediateModReleaseRequired": false,
-    "javaRuntimeIncludedInUpdate": false,
-    "userDataIncluded": false
-  }
+  "installedFilesModifiedByTask": false,
+  "externalCompanionChanges": [],
+  "manualMinecraftAcceptance": "pending",
+  "githubPublication": false,
+  "classicPlayer": "Keep release 0.21.1",
+  "hotfixes": [
+    "YouTube liked-playlist browse ID and URL normalization",
+    "Atomic Qishui process start and ownership across lifecycle and installer",
+    "Background Qishui recommendation readiness wait",
+    "Progressive playback supplies its complete cache file to the stem separator at the correct timeline rate",
+    "Portable six-stem allocation admits normal songs under the Bedrock host heap limit",
+    "Portable stem separation continues on the next playing track without requiring prefetch",
+    "Stem lookahead can use ordinary next-track audio with Smart Mix disabled",
+    "Portable dynamic presets and orbit speed survive manual track changes during stem separation",
+    "Scene acoustics can draw sampled reflection, return and opening paths in the Bedrock world overlay",
+    "Scene Acoustics has buttons for placing, moving and removing the Bedrock world sound source"
+  ],
+  "deferred": [
+    "New Lamium camera compatibility",
+    "Full-frame GPU readback performance",
+    "Native world depth for diagnostic rays",
+    "World speaker placement and multi-speaker calibration UI"
+  ],
+  "platformPolicy": [
+    "Java 21 portable mapped PCM; no Java 25 FFM",
+    "Bedrock owned GL context and native D3D11/D3D12 composition retained",
+    "New Lamium camera compatibility remains deferred"
+  ]
 }
